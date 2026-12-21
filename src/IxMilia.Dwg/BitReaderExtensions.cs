@@ -85,6 +85,81 @@ namespace IxMilia.Dwg
             return Tuple.Create(reader.Read_BD(), reader.Read_BD(), reader.Read_BD());
         }
 
+        /// <summary>
+        /// Bit extrusion (R2000+).  A single set bit indicates the default extrusion of (0, 0, 1).
+        /// </summary>
+        public static Tuple<double, double, double> Read_BE(this BitReader reader)
+        {
+            if (reader.Read_B())
+            {
+                return Tuple.Create(0.0, 0.0, 1.0);
+            }
+
+            return reader.Read_3BD();
+        }
+
+        /// <summary>
+        /// Bit thickness (R2000+).  A single set bit indicates the default thickness of 0.0.
+        /// </summary>
+        public static double Read_BT(this BitReader reader)
+        {
+            if (reader.Read_B())
+            {
+                return 0.0;
+            }
+
+            return reader.Read_BD();
+        }
+
+        /// <summary>
+        /// Bit double with default (R2000+).
+        /// </summary>
+        public static double Read_DD(this BitReader reader, double defaultValue)
+        {
+            var twoBits = reader.Read_BB();
+            switch (twoBits)
+            {
+                case 0b00:
+                    return defaultValue;
+                case 0b01:
+                    {
+                        var bytes = BitConverter.GetBytes(defaultValue);
+                        EnsureLittleEndian(bytes);
+                        for (int i = 0; i < 4; i++)
+                        {
+                            bytes[i] = reader.ReadByte();
+                        }
+
+                        EnsureLittleEndian(bytes);
+                        return BitConverter.ToDouble(bytes, 0);
+                    }
+                case 0b10:
+                    {
+                        var bytes = BitConverter.GetBytes(defaultValue);
+                        EnsureLittleEndian(bytes);
+                        bytes[4] = reader.ReadByte();
+                        bytes[5] = reader.ReadByte();
+                        for (int i = 0; i < 4; i++)
+                        {
+                            bytes[i] = reader.ReadByte();
+                        }
+
+                        EnsureLittleEndian(bytes);
+                        return BitConverter.ToDouble(bytes, 0);
+                    }
+                default:
+                    return reader.ReadDouble();
+            }
+        }
+
+        private static void EnsureLittleEndian(byte[] bytes)
+        {
+            if (!BitConverter.IsLittleEndian)
+            {
+                Array.Reverse(bytes);
+            }
+        }
+
         public static byte Read_EC(this BitReader reader)
         {
             return reader.Read_RC();

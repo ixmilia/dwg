@@ -117,6 +117,91 @@ namespace IxMilia.Dwg
             return writer;
         }
 
+        /// <summary>
+        /// Bit extrusion (R2000+).
+        /// </summary>
+        public static BitWriter Write_BE(this BitWriter writer, Tuple<double, double, double> value)
+        {
+            if (value.Item1 == 0.0 && value.Item2 == 0.0 && value.Item3 == 1.0)
+            {
+                writer.Write_B(true);
+            }
+            else
+            {
+                writer.Write_B(false);
+                writer.Write_3BD(value);
+            }
+
+            return writer;
+        }
+
+        /// <summary>
+        /// Bit thickness (R2000+).
+        /// </summary>
+        public static BitWriter Write_BT(this BitWriter writer, double value)
+        {
+            if (value == 0.0)
+            {
+                writer.Write_B(true);
+            }
+            else
+            {
+                writer.Write_B(false);
+                writer.Write_BD(value);
+            }
+
+            return writer;
+        }
+
+        /// <summary>
+        /// Bit double with default (R2000+).
+        /// </summary>
+        public static BitWriter Write_DD(this BitWriter writer, double value, double defaultValue)
+        {
+            var valueBytes = BitConverter.GetBytes(value);
+            var defaultBytes = BitConverter.GetBytes(defaultValue);
+            if (!BitConverter.IsLittleEndian)
+            {
+                Array.Reverse(valueBytes);
+                Array.Reverse(defaultBytes);
+            }
+
+            bool BytesMatch(int start, int end)
+            {
+                for (int i = start; i < end; i++)
+                {
+                    if (valueBytes[i] != defaultBytes[i])
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+            }
+
+            if (BytesMatch(0, 8))
+            {
+                writer.Write_BB(0b00);
+            }
+            else if (BytesMatch(4, 8))
+            {
+                writer.Write_BB(0b01);
+                writer.WriteBytes(valueBytes[0], valueBytes[1], valueBytes[2], valueBytes[3]);
+            }
+            else if (BytesMatch(6, 8))
+            {
+                writer.Write_BB(0b10);
+                writer.WriteBytes(valueBytes[4], valueBytes[5], valueBytes[0], valueBytes[1], valueBytes[2], valueBytes[3]);
+            }
+            else
+            {
+                writer.Write_BB(0b11);
+                writer.WriteDouble(value);
+            }
+
+            return writer;
+        }
+
         public static BitWriter Write_EC(this BitWriter writer, byte value)
         {
             return writer.Write_RC(value);
