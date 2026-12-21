@@ -81,9 +81,9 @@ namespace IxMilia.Dwg.Objects
 
                 _objectSize = 0;
                 tempWriter.Write_BS(typeCode);
-                var objectSizeOffset = WriteCommonDataStart(tempWriter, appIdMap);
+                var objectSizeOffset = WriteCommonDataStart(tempWriter, version, appIdMap);
                 WriteSpecific(tempWriter, version);
-                WriteCommonDataEnd(tempWriter);
+                WriteCommonDataEnd(tempWriter, version);
                 WritePostData(tempWriter, version);
                 var tempBytes = tempWriter.AsBytes();
 
@@ -144,9 +144,9 @@ namespace IxMilia.Dwg.Objects
 
             var type = (DwgObjectType)typeCode;
             var obj = CreateObject(type);
-            obj.ReadCommonDataStart(reader);
+            obj.ReadCommonDataStart(reader, version);
             obj.ParseSpecific(reader, objectBitOffsetStart, version);
-            obj.ReadCommonDataEnd(reader);
+            obj.ReadCommonDataEnd(reader, version);
             obj.ReadPostData(reader, version);
 
             if (!obj._objectSizeVerified)
@@ -195,15 +195,24 @@ namespace IxMilia.Dwg.Objects
             }
         }
 
-        internal virtual void ReadCommonDataStart(BitReader reader)
+        internal virtual void ReadCommonDataStart(BitReader reader, DwgVersionId version)
         {
+            if (version >= DwgVersionId.R2000)
+            {
+                _objectSize = reader.Read_RL();
+            }
+
             Handle = reader.Read_H().AsDeclarationHandle();
             _xdataMap = DwgXData.Parse(reader);
-            _objectSize = reader.Read_RL();
+            if (version <= DwgVersionId.R14)
+            {
+                _objectSize = reader.Read_RL();
+            }
+
             _reactorCount = reader.Read_BL();
         }
 
-        internal virtual void ReadCommonDataEnd(BitReader reader)
+        internal virtual void ReadCommonDataEnd(BitReader reader, DwgVersionId version)
         {
         }
 
@@ -211,17 +220,35 @@ namespace IxMilia.Dwg.Objects
         {
         }
 
-        internal virtual int WriteCommonDataStart(BitWriter writer, IDictionary<string, DwgHandle> appIdMap)
+        internal virtual int WriteCommonDataStart(BitWriter writer, DwgVersionId version, IDictionary<string, DwgHandle> appIdMap)
         {
+            var objectSizeOffset = WriteObjectSizeIfVersion(writer, version, isPreHandle: true);
             writer.Write_H(MakeHandleReference(DwgHandleReferenceCode.Declaration));
             XData.Write(writer, appIdMap);
+            objectSizeOffset = WriteObjectSizeIfVersion(writer, version, isPreHandle: false) ?? objectSizeOffset;
+            writer.Write_BL(_reactorCount);
+            return objectSizeOffset!.Value;
+        }
+
+        /// <summary>
+        /// The object size is written before the object's handle in R2000+ and after the extended data in R13/R14.
+        /// </summary>
+        internal int? WriteObjectSizeIfVersion(BitWriter writer, DwgVersionId version, bool isPreHandle)
+        {
+            var shouldWrite = isPreHandle
+                ? version >= DwgVersionId.R2000
+                : version <= DwgVersionId.R14;
+            if (!shouldWrite)
+            {
+                return null;
+            }
+
             var objectSizeOffset = writer.BitCount;
             writer.Write_RL(_objectSize);
-            writer.Write_BL(_reactorCount);
             return objectSizeOffset;
         }
 
-        internal virtual void WriteCommonDataEnd(BitWriter writer)
+        internal virtual void WriteCommonDataEnd(BitWriter writer, DwgVersionId version)
         {
         }
 

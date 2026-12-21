@@ -23,6 +23,16 @@ namespace IxMilia.Dwg.Objects
         internal DwgHandleReference LayerHandleReference { get; set; }
         public DwgLineType? LineType { get; set; }
         internal DwgHandleReference LineTypeHandleReference { get; set; }
+
+        /// <summary>
+        /// The entity's line weight.  Only persisted in R2000 and later files.
+        /// </summary>
+        public DwgLineWeight LineWeight { get; set; } = DwgLineWeight.ByLayer;
+
+        // R2000+ only: 0 = BYLAYER, 1 = BYBLOCK, 2 = CONTINUOUS, 3 = handle present
+        internal int _lineTypeFlags;
+        internal int _plotStyleFlags;
+        internal DwgHandleReference PlotStyleHandleReference { get; set; }
         internal DwgHandleReference PreviousEntityHandle { get; set; } = new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0);
         internal DwgHandleReference NextEntityHandle { get; set; } = new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0);
 
@@ -40,8 +50,13 @@ namespace IxMilia.Dwg.Objects
         {
         }
 
-        internal override void ReadCommonDataStart(BitReader reader)
+        internal override void ReadCommonDataStart(BitReader reader, DwgVersionId version)
         {
+            if (version >= DwgVersionId.R2000)
+            {
+                _objectSize = reader.Read_RL();
+            }
+
             Handle = reader.Read_H().AsDeclarationHandle();
             _xdataMap = DwgXData.Parse(reader);
             _isGraphicPresent = reader.Read_B();
@@ -51,17 +66,36 @@ namespace IxMilia.Dwg.Objects
                 _graphicsData = reader.Read_Bytes(graphicsSize);
             }
 
-            _objectSize = reader.Read_RL();
+            if (version <= DwgVersionId.R14)
+            {
+                _objectSize = reader.Read_RL();
+            }
+
             _entityMode = reader.Read_BB();
             _reactorCount = reader.Read_BL();
-            _isLineTypeByLayer = reader.Read_B();
+            if (version <= DwgVersionId.R14)
+            {
+                _isLineTypeByLayer = reader.Read_B();
+            }
+
             _noLinks = reader.Read_B();
             Color = DwgColor.FromRawValue(reader.Read_BS());
             LineTypeScale = reader.Read_BD();
+            if (version >= DwgVersionId.R2000)
+            {
+                _lineTypeFlags = reader.Read_BB();
+                _plotStyleFlags = reader.Read_BB();
+                _isLineTypeByLayer = _lineTypeFlags != 3;
+            }
+
             _invisibility = reader.Read_BS();
+            if (version >= DwgVersionId.R2000)
+            {
+                LineWeight = Converters.LineWeight(reader.Read_RC());
+            }
         }
 
-        internal override void ReadCommonDataEnd(BitReader reader)
+        internal override void ReadCommonDataEnd(BitReader reader, DwgVersionId version)
         {
             if (_entityMode == 0)
             {
@@ -74,10 +108,13 @@ namespace IxMilia.Dwg.Objects
             }
 
             _xDictionaryObjectHandleReference = reader.Read_H();
-            LayerHandleReference = reader.Read_H();
-            if (!_isLineTypeByLayer)
+            if (version <= DwgVersionId.R14)
             {
-                LineTypeHandleReference = reader.Read_H();
+                LayerHandleReference = reader.Read_H();
+                if (!_isLineTypeByLayer)
+                {
+                    LineTypeHandleReference = reader.Read_H();
+                }
             }
 
             if (_noLinks)
@@ -90,10 +127,25 @@ namespace IxMilia.Dwg.Objects
                 PreviousEntityHandle = reader.Read_H();
                 NextEntityHandle = reader.Read_H();
             }
+
+            if (version >= DwgVersionId.R2000)
+            {
+                LayerHandleReference = reader.Read_H();
+                if (_lineTypeFlags == 3)
+                {
+                    LineTypeHandleReference = reader.Read_H();
+                }
+
+                if (_plotStyleFlags == 3)
+                {
+                    PlotStyleHandleReference = reader.Read_H();
+                }
+            }
         }
 
-        internal override int WriteCommonDataStart(BitWriter writer, IDictionary<string, DwgHandle> appIdMap)
+        internal override int WriteCommonDataStart(BitWriter writer, DwgVersionId version, IDictionary<string, DwgHandle> appIdMap)
         {
+            var objectSizeOffset = WriteObjectSizeIfVersion(writer, version, isPreHandle: true);
             writer.Write_H(Handle.MakeDeclarationHandleReference());
             XData.Write(writer, appIdMap);
             writer.Write_B(_isGraphicPresent);
@@ -103,19 +155,33 @@ namespace IxMilia.Dwg.Objects
                 writer.Write_Bytes(_graphicsData);
             }
 
-            var objectSizeOffset = writer.BitCount;
-            writer.Write_RL(_objectSize);
+            objectSizeOffset = WriteObjectSizeIfVersion(writer, version, isPreHandle: false) ?? objectSizeOffset;
             writer.Write_BB(_entityMode);
             writer.Write_BL(_reactorCount);
-            writer.Write_B(_isLineTypeByLayer);
+            if (version <= DwgVersionId.R14)
+            {
+                writer.Write_B(_isLineTypeByLayer);
+            }
+
             writer.Write_B(_noLinks);
             writer.Write_BS(Color.RawValue);
             writer.Write_BD(LineTypeScale);
+            if (version >= DwgVersionId.R2000)
+            {
+                writer.Write_BB(_lineTypeFlags);
+                writer.Write_BB(_plotStyleFlags);
+            }
+
             writer.Write_BS(_invisibility);
-            return objectSizeOffset;
+            if (version >= DwgVersionId.R2000)
+            {
+                writer.Write_RC(Converters.LineWeight(LineWeight));
+            }
+
+            return objectSizeOffset!.Value;
         }
 
-        internal override void WriteCommonDataEnd(BitWriter writer)
+        internal override void WriteCommonDataEnd(BitWriter writer, DwgVersionId version)
         {
             if (_entityMode == 0)
             {
@@ -128,16 +194,33 @@ namespace IxMilia.Dwg.Objects
             }
 
             writer.Write_H(_xDictionaryObjectHandleReference);
-            writer.Write_H(LayerHandleReference);
-            if (!_isLineTypeByLayer)
+            if (version <= DwgVersionId.R14)
             {
-                writer.Write_H(LineTypeHandleReference);
+                writer.Write_H(LayerHandleReference);
+                if (!_isLineTypeByLayer)
+                {
+                    writer.Write_H(LineTypeHandleReference);
+                }
             }
 
             if (!_noLinks)
             {
                 writer.Write_H(PreviousEntityHandle);
                 writer.Write_H(NextEntityHandle);
+            }
+
+            if (version >= DwgVersionId.R2000)
+            {
+                writer.Write_H(LayerHandleReference);
+                if (_lineTypeFlags == 3)
+                {
+                    writer.Write_H(LineTypeHandleReference);
+                }
+
+                if (_plotStyleFlags == 3)
+                {
+                    writer.Write_H(PlotStyleHandleReference);
+                }
             }
         }
 
@@ -147,6 +230,11 @@ namespace IxMilia.Dwg.Objects
             LayerHandleReference = GetHandleToObject(Layer, DwgHandleReferenceCode.SoftOwner, throwOnNull: true);
             LineTypeHandleReference = GetHandleToObject(LineType, DwgHandleReferenceCode.SoftOwner);
             _isLineTypeByLayer = LineType == null;
+            _lineTypeFlags = GetLineTypeFlags(LineType);
+            if (_plotStyleFlags == 3 && PlotStyleHandleReference.IsEmpty)
+            {
+                _plotStyleFlags = 0;
+            }
 
             _noLinks = false; // assume previous/next links, unless we decide otherwise
             var previousHandle = ResolveHandleReference(PreviousEntityHandle);
@@ -190,13 +278,40 @@ namespace IxMilia.Dwg.Objects
                 throw new DwgReadException($"Incorrect sub entity handle code {_subentityRef.Code}.");
             }
 
+            if (_plotStyleFlags == 3 && PlotStyleHandleReference.Code != DwgHandleReferenceCode.SoftOwner)
+            {
+                throw new DwgReadException($"Incorrect plot style handle code {PlotStyleHandleReference.Code}.");
+            }
+
             Layer = objectCache.GetObject<DwgLayer>(reader, ResolveHandleReference(LayerHandleReference));
-            if (!_isLineTypeByLayer)
+            if (version >= DwgVersionId.R2000 && (_lineTypeFlags == 1 || _lineTypeFlags == 2) && objectCache.HeaderVariables is { } headerVariables)
+            {
+                // BYBLOCK and CONTINUOUS are implied by the flags and not stored as handles
+                var lineTypeHandle = _lineTypeFlags == 1 ? headerVariables.ByBlockLineTypeHandle : headerVariables.ContinuousLineTypeHandle;
+                LineType = objectCache.GetObject<DwgLineType>(reader, lineTypeHandle.AsAbsoluteHandle());
+            }
+            else if (!_isLineTypeByLayer)
             {
                 LineType = objectCache.GetObject<DwgLineType>(reader, ResolveHandleReference(LineTypeHandleReference));
             }
 
             OnAfterEntityRead(reader, objectCache, version);
+        }
+
+        private static int GetLineTypeFlags(DwgLineType? lineType)
+        {
+            switch (lineType?.Name?.ToUpperInvariant())
+            {
+                case null:
+                case "BYLAYER":
+                    return 0;
+                case "BYBLOCK":
+                    return 1;
+                case "CONTINUOUS":
+                    return 2;
+                default:
+                    return 3;
+            }
         }
 
         internal void AssignSubentityReference(DwgHandle ownerHandle)

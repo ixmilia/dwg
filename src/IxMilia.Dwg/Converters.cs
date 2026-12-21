@@ -7,6 +7,32 @@ namespace IxMilia.Dwg
         private static DateTime JulianDublinBase = new DateTime(1899, 12, 31, 0, 0, 0);
         private const int JulianDublinOffset = 2415020;
 
+        // R2000+ line weights are stored as an index into this table; values 29-31 are ByLayer/ByBlock/Default
+        private static readonly short[] LineWeights = new short[]
+        {
+            0, 5, 9, 13, 15, 18, 20, 25, 30, 35, 40, 50, 53, 60, 70, 80, 90, 100, 106, 120, 140, 158, 200, 211,
+            0, 0, 0, 0, 0,
+            (short)DwgLineWeight.ByLayer,
+            (short)DwgLineWeight.ByBlock,
+            (short)DwgLineWeight.Default,
+        };
+
+        public static DwgLineWeight LineWeight(int rawValue)
+        {
+            return (DwgLineWeight)LineWeights[rawValue & 0x1F];
+        }
+
+        public static byte LineWeight(DwgLineWeight lineWeight)
+        {
+            var index = Array.IndexOf(LineWeights, (short)lineWeight);
+            if (index < 0)
+            {
+                throw new InvalidOperationException($"Unsupported line weight value {(short)lineWeight}.");
+            }
+
+            return (byte)index;
+        }
+
         public static bool BoolByte(byte value)
         {
             return value != 0;

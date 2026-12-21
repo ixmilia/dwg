@@ -15,6 +15,8 @@ namespace IxMilia.Dwg
 
         public IList<DwgClassDefinition?> Classes { get; }
 
+        public DwgHeaderVariables? HeaderVariables { get; set; }
+
         private DwgObjectCache(DwgVersionId version, IList<DwgClassDefinition?> classes)
         {
             _version = version;

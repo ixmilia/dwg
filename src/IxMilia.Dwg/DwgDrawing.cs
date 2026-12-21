@@ -144,6 +144,7 @@ namespace IxMilia.Dwg
             drawing.ImageData = DwgImageData.Parse(reader.FromOffset(drawing.FileHeader.ImagePointer));
 
             var objectCache = DwgObjectCache.Parse(reader.FromOffset(drawing.FileHeader.ObjectMapLocator.Pointer), drawing.FileHeader.Version, drawing.Classes);
+            objectCache.HeaderVariables = drawing.Variables;
             drawing.LoadObjects(reader, objectCache);
             objectCache.ResolveLazyObjects();
 

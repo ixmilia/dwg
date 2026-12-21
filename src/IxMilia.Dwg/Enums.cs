@@ -79,6 +79,40 @@
         Miles = 8,
     }
 
+    /// <summary>
+    /// Line weights in hundredths of a millimeter.
+    /// </summary>
+    public enum DwgLineWeight : short
+    {
+        Default = -3,
+        ByBlock = -2,
+        ByLayer = -1,
+        W000 = 0,
+        W005 = 5,
+        W009 = 9,
+        W013 = 13,
+        W015 = 15,
+        W018 = 18,
+        W020 = 20,
+        W025 = 25,
+        W030 = 30,
+        W035 = 35,
+        W040 = 40,
+        W050 = 50,
+        W053 = 53,
+        W060 = 60,
+        W070 = 70,
+        W080 = 80,
+        W090 = 90,
+        W100 = 100,
+        W106 = 106,
+        W120 = 120,
+        W140 = 140,
+        W158 = 158,
+        W200 = 200,
+        W211 = 211,
+    }
+
     public enum DwgVerticalTextJustification
     {
         Baseline = 0,
