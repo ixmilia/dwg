@@ -565,7 +565,7 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(DwgLineWeight.ByBlock, r14.DimensionLineWeight);
         }
 
-        private static T RoundTripClassObject<T>(T obj, string className) where T : DwgObject
+        private static T RoundTripClassObject<T>(T obj, string className, DwgVersionId version = DwgVersionId.R2000) where T : DwgObject
         {
             obj.Handle = new DwgHandle(0x42);
             if (obj is DwgEntity entity)
@@ -578,12 +578,12 @@ namespace IxMilia.Dwg.Test
             {
                 var writer = new BitWriter(ms);
                 obj.PrepareCommonValues();
-                obj.WriteCoreRaw(writer, DwgVersionId.R2000, new Dictionary<string, short>() { { className, 500 } }, new Dictionary<string, DwgHandle>());
+                obj.WriteCoreRaw(writer, version, new Dictionary<string, short>() { { className, 500 } }, new Dictionary<string, DwgHandle>());
                 bytes = writer.AsBytes();
             }
 
             var classes = new DwgClassDefinition?[] { new DwgClassDefinition(500, 0, "", "", className, false, obj is DwgEntity) };
-            return Assert.IsType<T>(DwgObject.ParseRaw(new BitReader(bytes), DwgVersionId.R2000, classes));
+            return Assert.IsType<T>(DwgObject.ParseRaw(new BitReader(bytes), version, classes));
         }
 
         [Fact]
@@ -638,6 +638,18 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(new byte[] { 0xAB, 0xCD }, rt.RawData);
         }
 
+        [Theory]
+        [InlineData(DwgVersionId.R14)]
+        [InlineData(DwgVersionId.R2000)]
+        public void ProxyTrailingBitsRoundTrip(DwgVersionId version)
+        {
+            var proxy = new DwgProxy() { RawData = new byte[] { 0xAB }, TrailingBits = 0b101, TrailingBitCount = 3 };
+            proxy._parentHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftPointer, 0x0C);
+            var rt = RoundTripClassObject(proxy, "PROXY", version);
+            Assert.Equal(new byte[] { 0xAB }, rt.RawData);
+            Assert.Equal(0b101, rt.TrailingBits);
+            Assert.Equal(3, rt.TrailingBitCount);
+        }
         [Fact]
         public void XRecordRoundTrip()
         {

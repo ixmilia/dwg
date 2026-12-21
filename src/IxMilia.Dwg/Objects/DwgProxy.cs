@@ -65,7 +65,7 @@ namespace IxMilia.Dwg.Objects
             }
 
             writer.WriteBytes(RawData);
-            writer.WriteBits(TrailingBits, TrailingBitCount);
+            writer.WriteBits(TrailingBits << (8 - TrailingBitCount), TrailingBitCount);
             _objectSize = writer.BitCount;
 
             writer.Write_H(_parentHandleReference);
