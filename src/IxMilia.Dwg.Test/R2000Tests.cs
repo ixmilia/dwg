@@ -314,6 +314,101 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(0.0, rt.Thickness);
             Assert.Equal(circle.Extrusion, rt.Extrusion);
         }
+        [Fact]
+        public void DimensionRoundTrip()
+        {
+            var dimStyle = new DwgDimStyle() { Handle = new DwgHandle(0x20) };
+            var block = new DwgBlock() { Handle = new DwgHandle(0x21) };
+            var dim = new DwgDimensionLinear(dimStyle, block)
+            {
+                Text = "dim",
+                InsertionRotation = 0.5,
+                AttachmentPoint = DwgAttachmentPoint.TopRight,
+                LineSpacingStyle = DwgLineSpacingStyle.Exact,
+                LineSpacingFactor = 1.5,
+                ActualMeasurement = 12.5,
+                InsertionPoint = new DwgPoint(1.0, 2.0, 0.0),
+                DimensionRotation = 0.25,
+            };
+            dim.OnBeforeEntityWrite(DwgVersionId.R2000);
+            var rt = RoundTripEntity(dim);
+            Assert.Equal("dim", rt.Text);
+            Assert.Equal(0.5, rt.InsertionRotation);
+            Assert.Equal(DwgAttachmentPoint.TopRight, rt.AttachmentPoint);
+            Assert.Equal(DwgLineSpacingStyle.Exact, rt.LineSpacingStyle);
+            Assert.Equal(1.5, rt.LineSpacingFactor);
+            Assert.Equal(12.5, rt.ActualMeasurement);
+            Assert.Equal(dim.InsertionPoint, rt.InsertionPoint);
+            Assert.Equal(0.25, rt.DimensionRotation);
+            Assert.Equal(dim._dimStyleHandleReference, rt._dimStyleHandleReference);
+            Assert.Equal(dim._anonymousBlockHandleReference, rt._anonymousBlockHandleReference);
+        }
+
+        [Fact]
+        public void MTextRoundTrip()
+        {
+            var mtext = new DwgMText() { Text = "abc", LineSpacingStyle = DwgLineSpacingStyle.Exact, LineSpacingFactor = 2.0 };
+            var rt = RoundTripEntity(mtext);
+            Assert.Equal("abc", rt.Text);
+            Assert.Equal(DwgLineSpacingStyle.Exact, rt.LineSpacingStyle);
+            Assert.Equal(2.0, rt.LineSpacingFactor);
+        }
+
+        [Fact]
+        public void LeaderRoundTrip()
+        {
+            var leader = new DwgLeader() { ArrowheadType = 3, BoxHeight = 2.0, DimensionStyle = new DwgDimStyle() { Handle = new DwgHandle(0x20) } };
+            leader.Points.Add(new DwgPoint(1.0, 2.0, 3.0));
+            leader.Points.Add(new DwgPoint(4.0, 5.0, 6.0));
+            leader._pointCount = leader.Points.Count;
+            leader.OnBeforeEntityWrite(DwgVersionId.R2000);
+            var rt = RoundTripEntity(leader);
+            Assert.Equal(leader.Points, rt.Points);
+            Assert.Equal(3, rt.ArrowheadType);
+            Assert.Equal(2.0, rt.BoxHeight);
+            Assert.Equal(0u, rt._associatedAnnotationHandleReference.HandleOrOffset);
+            Assert.Equal(leader._dimStyleHandleReference, rt._dimStyleHandleReference);
+        }
+
+        [Fact]
+        public void ToleranceRoundTrip()
+        {
+            var tolerance = new DwgTolerance() { Text = "tol", InsertionPoint = new DwgPoint(1.0, 2.0, 3.0) };
+            var rt = RoundTripEntity(tolerance);
+            Assert.Equal("tol", rt.Text);
+            Assert.Equal(tolerance.InsertionPoint, rt.InsertionPoint);
+        }
+
+        [Fact]
+        public void ViewPortEntityRoundTrip()
+        {
+            var layer = new DwgLayer() { Handle = new DwgHandle(0x30) };
+            var viewPort = new DwgViewPortEntity()
+            {
+                Center = new DwgPoint(1.0, 2.0, 3.0),
+                ViewTarget = new DwgPoint(4.0, 5.0, 6.0),
+                ViewHeight = 7.0,
+                GridSpacing = new DwgVector(0.5, 0.5, 0.0),
+                StyleSheet = "style.ctb",
+                UCSOrigin = new DwgPoint(1.0, 1.0, 1.0),
+                UCSOrthographicViewType = 2,
+                ViewPortEntityHeader = new DwgViewPortEntityHeader() { Handle = new DwgHandle(0x31) },
+            };
+            viewPort.FrozenLayers.Add(layer);
+            viewPort.NamedUCSHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x32);
+            viewPort.OnBeforeEntityWrite(DwgVersionId.R2000);
+            var rt = RoundTripEntity(viewPort);
+            Assert.Equal(viewPort.Center, rt.Center);
+            Assert.Equal(viewPort.ViewTarget, rt.ViewTarget);
+            Assert.Equal(7.0, rt.ViewHeight);
+            Assert.Equal(viewPort.GridSpacing, rt.GridSpacing);
+            Assert.Equal("style.ctb", rt.StyleSheet);
+            Assert.Equal(viewPort.UCSOrigin, rt.UCSOrigin);
+            Assert.Equal(2, rt.UCSOrthographicViewType);
+            Assert.Equal(new[] { new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x30) }, rt._frozenLayerHandleReferences);
+            Assert.Equal(viewPort._viewPortEntityHeaderHandleReference, rt._viewPortEntityHeaderHandleReference);
+            Assert.Equal(viewPort.NamedUCSHandleReference, rt.NamedUCSHandleReference);
+        }
 
         [Theory]
         [InlineData(1.0, 1.0, 1.0, 3)]

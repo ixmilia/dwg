@@ -42,6 +42,12 @@
         ByStyle = 5
     }
 
+    public enum DwgLineSpacingStyle
+    {
+        AtLeast = 1,
+        Exact = 2
+    }
+
     public enum DwgHatchPatternType
     {
         UserDefined = 0,

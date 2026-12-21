@@ -26,10 +26,10 @@ namespace IxMilia.Dwg.Objects
 
         internal override void ReadPostData(BitReader reader, DwgVersionId version)
         {
-            if (version == DwgVersionId.R14)
+            if (version >= DwgVersionId.R14)
             {
                 _associatedAnnotationHandleReference = reader.Read_H();
-                if (_associatedAnnotationHandleReference.Code != DwgHandleReferenceCode.SoftOwner)
+                if (_associatedAnnotationHandleReference.Code != DwgHandleReferenceCode.SoftOwner && !(version >= DwgVersionId.R2000 && _associatedAnnotationHandleReference.HandleOrOffset == 0))
                 {
                     throw new DwgReadException("Incorrect associated annotation handle code");
                 }
@@ -44,9 +44,12 @@ namespace IxMilia.Dwg.Objects
 
         internal override void OnAfterEntityRead(BitReader reader, DwgObjectCache objectCache, DwgVersionId version)
         {
-            if (version == DwgVersionId.R14)
+            if (version >= DwgVersionId.R14)
             {
-                Annotation = objectCache.GetObject(reader, ResolveHandleReference(_associatedAnnotationHandleReference));
+                var annotationHandle = ResolveHandleReference(_associatedAnnotationHandleReference);
+                Annotation = version >= DwgVersionId.R2000 && annotationHandle.IsNull
+                    ? null
+                    : objectCache.GetObject(reader, annotationHandle);
             }
 
             DimensionStyle = objectCache.GetObject<DwgDimStyle>(reader, ResolveHandleReference(_dimStyleHandleReference));
@@ -63,13 +66,17 @@ namespace IxMilia.Dwg.Objects
 
                 _associatedAnnotationHandleReference = Annotation.MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
             }
+            else if (version >= DwgVersionId.R2000)
+            {
+                _associatedAnnotationHandleReference = (Annotation?.Handle ?? default(DwgHandle)).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
+            }
 
             _dimStyleHandleReference = DimensionStyle.MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
         }
 
         internal override void WritePostData(BitWriter writer, DwgVersionId version)
         {
-            if (version == DwgVersionId.R14)
+            if (version >= DwgVersionId.R14)
             {
                 writer.Write_H(_associatedAnnotationHandleReference);
             }
