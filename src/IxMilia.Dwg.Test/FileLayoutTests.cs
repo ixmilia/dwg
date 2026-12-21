@@ -1,4 +1,5 @@
-﻿using System.IO;
+﻿using System;
+using System.IO;
 using System.Linq;
 using IxMilia.Dwg.Objects;
 using Xunit;
@@ -14,6 +15,40 @@ namespace IxMilia.Dwg.Test
             var line = (DwgLine)drawing.ModelSpaceBlockRecord.Entities.Single();
             Assert.Equal(DwgPoint.Origin, line.P1);
             Assert.Equal(new DwgPoint(10.0, 10.0, 0.0), line.P2);
+        }
+
+        [Fact]
+        public void LoadReadsFromCurrentPositionAcrossPartialReads()
+        {
+            using var stream = new ShortReadStream();
+            stream.WriteByte(0);
+            using var file = File.OpenRead(Path.Combine("Drawings", "R14.dwg"));
+            file.CopyTo(stream);
+            stream.Position = 1;
+
+            var drawing = DwgDrawing.Load(stream);
+            var line = Assert.IsType<DwgLine>(Assert.Single(drawing.ModelSpaceBlockRecord.Entities));
+            Assert.Equal(new DwgPoint(10.0, 10.0, 0.0), line.P2);
+        }
+
+        [Fact]
+        public void BitWriterAsBytesReadsAcrossPartialReads()
+        {
+            using var stream = new ShortReadStream();
+            var writer = new BitWriter(stream);
+            var expected = new byte[] { 1, 2, 3, 4, 5 };
+            writer.WriteBytes(expected);
+
+            Assert.Equal(expected, writer.AsBytes());
+        }
+
+        private sealed class ShortReadStream : MemoryStream
+        {
+            public override int Read(byte[] buffer, int offset, int count) =>
+                base.Read(buffer, offset, Math.Min(count, 3));
+
+            public override int Read(Span<byte> buffer) =>
+                base.Read(buffer.Slice(0, Math.Min(buffer.Length, 3)));
         }
 
         [Fact]

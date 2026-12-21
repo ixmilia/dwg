@@ -282,7 +282,7 @@ namespace IxMilia.Dwg
             writer.Flush();
             writer.BaseStream.Seek(0, SeekOrigin.Begin);
             var bytes = new byte[writer.BaseStream.Length];
-            writer.BaseStream.Read(bytes, 0, bytes.Length);
+            writer.BaseStream.ReadExactly(bytes);
             return bytes;
         }
 

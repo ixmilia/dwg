@@ -127,8 +127,8 @@ namespace IxMilia.Dwg
 
         public static DwgDrawing Load(Stream stream)
         {
-            var buffer = new byte[stream.Length];
-            stream.Read(buffer, 0, buffer.Length);
+            var buffer = new byte[stream.Length - stream.Position];
+            stream.ReadExactly(buffer);
             return Load(buffer);
         }
 
