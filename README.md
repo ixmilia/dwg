@@ -7,7 +7,7 @@ A portable .NET library for reading and writing DWG files.
 
 This repo requires the following to build:
 
-1. [.NET 7 SDK](https://dotnet.microsoft.com/en-us/download).
+1. [.NET 10 SDK (10.0.405)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
 2. [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.3).
 
 Once dependencies are met, run the following in a PowerShell 7 terminal:
