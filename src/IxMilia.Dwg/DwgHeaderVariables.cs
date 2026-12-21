@@ -19,6 +19,53 @@ namespace IxMilia.Dwg
 
         internal const ushort InitialCrcValue = 0xC0C1;
 
+        private static string NewGuidString() => Guid.NewGuid().ToString("B").ToUpperInvariant();
+
+        /// <summary>
+        /// The CELWEIGHT header variable.  Line weight of new objects.
+        /// </summary>
+        public DwgLineWeight CurrentEntityLineWeight
+        {
+            get => Converters.LineWeight(_r2000Flags & 0x1F);
+            set => _r2000Flags = (_r2000Flags & ~0x1F) | Converters.LineWeight(value);
+        }
+
+        /// <summary>
+        /// The ENDCAPS header variable.  Line end cap setting for new objects.
+        /// </summary>
+        public short LineEndCaps
+        {
+            get => (short)((_r2000Flags & 0x60) >> 5);
+            set => _r2000Flags = (_r2000Flags & ~0x60) | ((value << 5) & 0x60);
+        }
+
+        /// <summary>
+        /// The JOINSTYLE header variable.  Line join setting for new objects.
+        /// </summary>
+        public short LineJoinStyle
+        {
+            get => (short)((_r2000Flags & 0x180) >> 7);
+            set => _r2000Flags = (_r2000Flags & ~0x180) | ((value << 7) & 0x180);
+        }
+
+        /// <summary>
+        /// The LWDISPLAY header variable.  Controls the display of line weights.
+        /// </summary>
+        public bool DisplayLineWeights
+        {
+            get => (_r2000Flags & 0x200) == 0;
+            set => _r2000Flags = value ? _r2000Flags & ~0x200 : _r2000Flags | 0x200;
+        }
+
+        /// <summary>
+        /// The XEDIT header variable.  Controls whether the drawing can be edited in-place when referenced.
+        /// </summary>
+        public bool AllowInPlaceReferenceEditing
+        {
+            get => (_r2000Flags & 0x400) == 0;
+            set => _r2000Flags = value ? _r2000Flags & ~0x400 : _r2000Flags | 0x400;
+        }
+
         internal void Write(BitWriter writer, DwgVersionId version)
         {
             writer.AlignByte();
@@ -163,5 +210,38 @@ namespace IxMilia.Dwg
         IncludeZeroFeetAndZeroInches = 1,
         IncludeZeroFeetAndSuppressZeroInches = 2,
         IncludeZeroInchesAndSuppressZeroFeet = 3
+    }
+
+    public enum DwgPlotStyleType
+    {
+        ByLayer = 0,
+        ByBlock = 1,
+        DictionaryDefault = 2,
+        ObjectId = 3
+    }
+
+    public enum DwgUnits
+    {
+        Unitless = 0,
+        Inches = 1,
+        Feet = 2,
+        Miles = 3,
+        Millimeters = 4,
+        Centimeters = 5,
+        Meters = 6,
+        Kilometers = 7,
+        Microinches = 8,
+        Mils = 9,
+        Yards = 10,
+        Angstroms = 11,
+        Nanometers = 12,
+        Microns = 13,
+        Decimeters = 14,
+        Decameters = 15,
+        Hectometers = 16,
+        Gigameters = 17,
+        AstronomicalUnits = 18,
+        LightYears = 19,
+        Parsecs = 20
     }
 }

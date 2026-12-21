@@ -332,8 +332,19 @@ namespace IxMilia.Dwg
             Variables.PaperSpaceCurrentUCSHandle = (PaperSpaceCurrentUCS?.Handle ?? new DwgHandle()).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
             Variables.CurrentUCSHandle = (CurrentUCS?.Handle ?? new DwgHandle()).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
             Variables.DimensionTextStyleHandle = (DimensionTextStyle?.Handle ?? new DwgHandle()).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
+            Variables.LayoutDictionaryHandle = GetNamedObjectHandleReference("ACAD_LAYOUT");
+            Variables.PlotSettingsDictionaryHandle = GetNamedObjectHandleReference("ACAD_PLOTSETTINGS");
+            Variables.PlotStyleNameDictionaryHandle = GetNamedObjectHandleReference("ACAD_PLOTSTYLENAME");
 
             objectMap.SetNextAvailableHandle(Variables);
+        }
+
+        private DwgHandleReference GetNamedObjectHandleReference(string name)
+        {
+            var handle = NamedObjectDictionary.TryGetValue(name, out var obj)
+                ? obj.Handle
+                : new DwgHandle();
+            return handle.MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
         }
 
         private void AssignOwnershipHandles()

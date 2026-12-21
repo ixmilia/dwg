@@ -10,11 +10,11 @@
   <Variable BinaryType="T" DefaultValue='""' Comment="Undocumented." />
   <Variable BinaryType="BL" DefaultValue="24" Comment="Undocumented." />
   <Variable BinaryType="BL" DefaultValue="0" Comment="Undocumented." />
-  <Variable BinaryType="BS" DefaultValue="0" Comment="Undocumented." />
+  <Variable BinaryType="BS" DefaultValue="0" MaxVersion="R14" Comment="Undocumented." />
   <Variable Name="CurrentViewPortEntityHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Handle of the current view port entity header." />
   <Variable Name="CreateAssociativeDimensioning" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMASO" Comment="Controls associative dimensioning." />
   <Variable Name="RecomputeDimensionsWhileDragging" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMSHO" Comment="Recompute dimensions while dragging." />
-  <Variable BinaryType="B" DefaultValue="true" ShortName="DIMSAV" Comment="Undocumented." />
+  <Variable BinaryType="B" DefaultValue="true" ShortName="DIMSAV" MaxVersion="R14" Comment="Undocumented." />
   <Variable Name="IsPolylineContinuousAroundVerticies" BinaryType="B" Type="bool" DefaultValue="false" ShortName="PLINEGEN" Comment="Governs the generation of line type patterns around the vertices of a 2D polyline." />
   <Variable Name="DrawOrthoganalLines" BinaryType="B" Type="bool" DefaultValue="false" ShortName="ORTHOMODE" Comment="Ortho mode on." />
   <Variable Name="UseRegenMode" BinaryType="B" Type="bool" DefaultValue="true" ShortName="REGENMODE" Comment="REGENAUTO mode on." />
@@ -22,30 +22,30 @@
   <Variable Name="UseQuickTextMode" BinaryType="B" Type="bool" DefaultValue="false" ShortName="QTEXTMODE" Comment="Quick text mode on." />
   <Variable Name="ScaleLineTypesInPaperSpace" BinaryType="B" Type="bool" DefaultValue="true" ShortName="PSLTSCALE" Comment="Controls paper space line type scaling." />
   <Variable Name="UseLimitsChecking" BinaryType="B" Type="bool" DefaultValue="false" ShortName="LIMCHECK" Comment="Limits checking." />
-  <Variable Name="BlipMode" BinaryType="B" Type="bool" DefaultValue="false" ShortName="BLIPMODE" Comment="Display blips for click locations." />
+  <Variable Name="BlipMode" BinaryType="B" Type="bool" DefaultValue="false" ShortName="BLIPMODE" MaxVersion="R14" Comment="Display blips for click locations." />
   <Variable Name="UserTimerOn" BinaryType="B" Type="bool" DefaultValue="true" ShortName="USRTIMER" Comment="User timer on." />
   <Variable Name="PolylineSketchMode" BinaryType="B" Type="DwgPolySketchMode" DefaultValue="DwgPolySketchMode.SketchLines" ShortName="SKPOLY" ReadConverter="Converters.BoolToEnum&lt;DwgPolySketchMode&gt;({0})" WriteConverter="(int){0} != 0" Comment="Controls polyline sketch mode." />
   <Variable Name="AngleDirection" BinaryType="B" Type="DwgAngleDirection" DefaultValue="DwgAngleDirection.CounterClockwise" ShortName="ANGDIR" ReadConverter="Converters.BoolToEnum&lt;DwgAngleDirection&gt;({0})" WriteConverter="(int){0} != 0" Comment="Angle directions." />
   <Variable Name="DisplaySplinePolygonControl" BinaryType="B" Type="bool" DefaultValue="false" ShortName="SPLFRAME" Comment="Controls the display of helixes and smoothed mesh objects." />
-  <Variable Name="PromptForAttributeOnInsert" BinaryType="B" Type="bool" DefaultValue="true" ShortName="ATTREQ" Comment="Controls whether INSERT uses default attribute settings during insertion of blocks." />
-  <Variable Name="ShowAttributeEntryDialogs" BinaryType="B" Type="bool" DefaultValue="false" ShortName="ATTDIA" Comment="Controls whether the INSERT command uses a dialog box for attribute value entry." />
+  <Variable Name="PromptForAttributeOnInsert" BinaryType="B" Type="bool" DefaultValue="true" ShortName="ATTREQ" MaxVersion="R14" Comment="Controls whether INSERT uses default attribute settings during insertion of blocks." />
+  <Variable Name="ShowAttributeEntryDialogs" BinaryType="B" Type="bool" DefaultValue="false" ShortName="ATTDIA" MaxVersion="R14" Comment="Controls whether the INSERT command uses a dialog box for attribute value entry." />
   <Variable Name="MirrorText" BinaryType="B" Type="bool" DefaultValue="false" ShortName="MIRRTEXT" Comment="Mirror text." />
   <Variable Name="SetUCSToWCSInDViewOrVPoint" BinaryType="B" Type="bool" DefaultValue="true" ShortName="WORLDVIEW" Comment="Set UCS to WCS during DVIEW/VPOINT." />
-  <Variable BinaryType="B" DefaultValue="true" ShortName="WIREFRAME" Comment="Undocumented." />
+  <Variable BinaryType="B" DefaultValue="true" ShortName="WIREFRAME" MaxVersion="R14" Comment="Undocumented." />
   <Variable Name="PreviousReleaseTileCompatability" BinaryType="B" Type="bool" DefaultValue="true" ShortName="TILEMODE" Comment="Use previous release compatibility mode." />
   <Variable Name="LimitCheckingInPaperSpace" BinaryType="B" Type="bool" DefaultValue="false" ShortName="PLIMCHECK" Comment="Limits checking in paper space." />
   <Variable Name="RetainXRefDependentVisibilitySettings" BinaryType="B" Type="bool" DefaultValue="true" ShortName="VISRETAIN" Comment="Retain xref-dependent visibility settings." />
-  <Variable Name="RetainDeletedObjects" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DELOBJ" Comment="Controls object deletion." />
+  <Variable Name="RetainDeletedObjects" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DELOBJ" MaxVersion="R14" Comment="Controls object deletion." />
   <Variable Name="DisplaySilhouetteCurvesInWireframeMode" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DISPSILH" Comment="Controls the display of silhouette curves of body objects in wireframe mode." />
   <Variable BinaryType="B" DefaultValue="true" ShortName="PELLIPSE" Comment="Undocumented." />
   <Variable Name="SaveProxyGraphics" BinaryType="BS" Type="bool" DefaultValue="true" ShortName="PROXYGRAPHICS" ReadConverter="Converters.BoolShort({0})" WriteConverter="Converters.BoolShort({0})" Comment="Controls the saving of proxy object images." />
-  <Variable Name="DragMode" BinaryType="BS" Type="DwgDragMode" DefaultValue="DwgDragMode.Auto" ShortName="DRAGMODE" ReadConverter="(DwgDragMode){0}" WriteConverter="(short){0}" Comment="Controls the way dragged objects are displayed." />
+  <Variable Name="DragMode" BinaryType="BS" Type="DwgDragMode" DefaultValue="DwgDragMode.Auto" ShortName="DRAGMODE" ReadConverter="(DwgDragMode){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Controls the way dragged objects are displayed." />
   <Variable Name="SpacialIndexMaxDepth" BinaryType="BS" Type="short" DefaultValue="3020" ShortName="TREEDEPTH" Comment="Specifies the maximum depth of the spatial index." />
   <Variable Name="UnitFormat" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ShortName="LUNITS" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" Comment="Units format for coordinates and distances." />
   <Variable Name="UnitPrecision" BinaryType="BS" Type="short" DefaultValue="4" ShortName="LUPREC" Comment="Units precision for coordinates and distances." />
   <Variable Name="AngleUnitFormat" BinaryType="BS" Type="DwgAngleFormat" DefaultValue="DwgAngleFormat.DecimalDegrees" ShortName="AUNITS" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" Comment="Units format for angles." />
   <Variable Name="AngleUnitPrecision" BinaryType="BS" Type="short" DefaultValue="0" ShortName="AUPREC" Comment="Unit precision for angles." />
-  <Variable Name="ObjectSnapFlags" BinaryType="BS" Type="int" DefaultValue="37" ShortName="OSMODE" WriteConverter="(short){0}" Comment="Running object snap modes.">
+  <Variable Name="ObjectSnapFlags" BinaryType="BS" Type="int" DefaultValue="37" ShortName="OSMODE" WriteConverter="(short){0}" MaxVersion="R14" Comment="Running object snap modes.">
     <Flag Name="EndPointSnap" Mask="1" Comment="Snap to line segment endpoints." />
     <Flag Name="MidPointSnap" Mask="2" Comment="Snap to line segment midpoints." />
     <Flag Name="CenterSnap" Mask="4" Comment="Snap to circle and arc center points." />
@@ -61,9 +61,9 @@
     <Flag Name="ParallelSnap" Mask="8192" Comment="Snap to parallel points." />
   </Variable>
   <Variable Name="AttributeVisibility" BinaryType="BS" Type="DwgAttributeVisibility" DefaultValue="DwgAttributeVisibility.Normal" ShortName="ATTMODE" ReadConverter="(DwgAttributeVisibility){0}" WriteConverter="(short){0}" Comment="Attribute visibility." />
-  <Variable Name="CoordinateDisplay" BinaryType="BS" Type="DwgCoordinateDisplay" DefaultValue="DwgCoordinateDisplay.ContinuousUpdate" ShortName="COORDS" ReadConverter="(DwgCoordinateDisplay){0}" WriteConverter="(short){0}" Comment="Controls the display of coordinates." />
+  <Variable Name="CoordinateDisplay" BinaryType="BS" Type="DwgCoordinateDisplay" DefaultValue="DwgCoordinateDisplay.ContinuousUpdate" ShortName="COORDS" ReadConverter="(DwgCoordinateDisplay){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Controls the display of coordinates." />
   <Variable Name="PointDisplayMode" BinaryType="BS" Type="short" DefaultValue="0" ShortName="PDMODE" Comment="Point display mode." />
-  <Variable Name="PickStyle" BinaryType="BS" Type="DwgPickStyle" DefaultValue="DwgPickStyle.Group" ShortName="PICKSTYLE" ReadConverter="(DwgPickStyle){0}" WriteConverter="(short){0}" Comment="Controls the group selection and associative hatch selection." />
+  <Variable Name="PickStyle" BinaryType="BS" Type="DwgPickStyle" DefaultValue="DwgPickStyle.Group" ShortName="PICKSTYLE" ReadConverter="(DwgPickStyle){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Controls the group selection and associative hatch selection." />
   <Variable Name="UserInt1" BinaryType="BS" Type="short" DefaultValue="0" ShortName="USERI1" Comment="Integer variable intended for use by third-party developers." />
   <Variable Name="UserInt2" BinaryType="BS" Type="short" DefaultValue="0" ShortName="USERI2" Comment="Integer variable intended for use by third-party developers." />
   <Variable Name="UserInt3" BinaryType="BS" Type="short" DefaultValue="0" ShortName="USERI3" Comment="Integer variable intended for use by third-party developers." />
@@ -116,6 +116,7 @@
   <Variable Name="CurrentEntityLineTypeHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="CELTYPE" Accessibility="internal" Comment="Current entity line type." />
   <Variable Name="DimensionStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="DIMSTYLE" Accessibility="internal" Comment="Current dimension style." />
   <Variable Name="CurrentMultiLineStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="CMLSTYLE" Accessibility="internal" Comment="Current multiline style." />
+  <Variable Name="PaperSpaceViewportScale" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="PSVPSCALE" MinVersion="R2000" Comment="View scale factor for new viewports." />
   <Variable Name="PaperSpaceInsertionBase" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PINSBASE" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="Paper space insertion base point." />
   <Variable Name="PaperSpaceMinimumDrawingExtents" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PEXTMIN" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="X, Y, and Z drawing extents lower-left corner in paper space." />
   <Variable Name="PaperSpaceMaximumDrawingExtents" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PEXTMAX" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="X, Y, and Z drawing extents upper-left corner in paper space." />
@@ -126,6 +127,15 @@
   <Variable Name="PaperSpaceUCSXAxis" BinaryType="3BD" Type="DwgVector" DefaultValue="DwgVector.XAxis" ShortName="PUCSXDIR" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" Comment="Current paper space UCS X axis" />
   <Variable Name="PaperSpaceUCSYAxis" BinaryType="3BD" Type="DwgVector" DefaultValue="DwgVector.YAxis" ShortName="PUCSYDIR" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" Comment="Current paper space UCS Y axis" />
   <Variable Name="PaperSpaceCurrentUCSHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="PUCSNAME" Accessibility="internal" Comment="Current paper space UCS." />
+  <Variable Name="PaperSpaceUCSOrthographicReferenceHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="PUCSORTHOREF" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="PaperSpaceUCSOrthographicView" BinaryType="BS" Type="short" DefaultValue="0" ShortName="PUCSORTHOVIEW" MinVersion="R2000" Comment="Orthographic view type of the UCS." />
+  <Variable Name="PaperSpaceUCSBaseHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="PUCSBASE" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="PaperSpaceUCSOriginTop" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGTOP" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the top orthographic UCS." />
+  <Variable Name="PaperSpaceUCSOriginBottom" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGBOTTOM" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the bottom orthographic UCS." />
+  <Variable Name="PaperSpaceUCSOriginLeft" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGLEFT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the left orthographic UCS." />
+  <Variable Name="PaperSpaceUCSOriginRight" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGRIGHT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the right orthographic UCS." />
+  <Variable Name="PaperSpaceUCSOriginFront" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGFRONT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the front orthographic UCS." />
+  <Variable Name="PaperSpaceUCSOriginBack" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="PUCSORGBACK" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the back orthographic UCS." />
   <Variable Name="InsertionBase" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="INSBASE" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="Insertion base set by BASE command (in WCS)." />
   <Variable Name="MinimumDrawingExtents" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="EXTMIN" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="X, Y, and Z drawing extents lower-left corner (in WCS)." />
   <Variable Name="MaximumDrawingExtents" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="EXTMAX" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" Comment="X, Y, and Z drawing extents upper-left corner (in WCS)." />
@@ -136,36 +146,47 @@
   <Variable Name="UCSXAxis" BinaryType="3BD" Type="DwgVector" DefaultValue="DwgVector.XAxis" ShortName="UCSXDIR" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" Comment="Direction of the current UCS X axis (in WCS)." />
   <Variable Name="UCSYAxis" BinaryType="3BD" Type="DwgVector" DefaultValue="DwgVector.YAxis" ShortName="UCSYDIR" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" Comment="Direction of the current UCS Y axis (in WCS)." />
   <Variable Name="CurrentUCSHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="UCSNAME" Accessibility="internal" Comment="Current UCS." />
-  <Variable Name="GenerateDimensionTolerances" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTOL" Comment="Dimension tolerances generated." />
-  <Variable Name="GenerateDimensionLimits" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMLIM" Comment="Dimension limits generated." />
-  <Variable Name="DimensionTextInsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMTIH" Comment="Text inside horizontal." />
-  <Variable Name="DimensionTextOutsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMTOH" Comment="Text outside horizontal" />
-  <Variable Name="SuppressFirstDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSE1" Comment="Suppression of first extension line." />
-  <Variable Name="SuppressSecondDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSE2" Comment="Suppression of second extension line." />
-  <Variable Name="UseAlternateDimensioning" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMALT" Comment="Alternate unit dimensioning performed." />
-  <Variable Name="ForceDimensionLineExtensionsOutsideIfTextIs" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTOFL" Comment="If text is outside extensions, force line extensions between extensions." />
-  <Variable Name="UseSeparateArrowBlocksForDimensions" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSAH" Comment="Use separate arrow blocks." />
-  <Variable Name="ForceDimensionTextInsideExtensions" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTIX" Comment="Force text inside extensions." />
-  <Variable Name="SuppressOutsideExtensionDimensionLines" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSOXD" Comment="Suppress outside-extensions dimension lines." />
-  <Variable Name="AlternateDimensioningDecimalPlaces" BinaryType="RC" Type="short" DefaultValue="2" ShortName="DIMALTD" WriteConverter="(byte){0}" Comment="Alternate unit decimal places." />
-  <Variable Name="DimensionUnitZeroSuppression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMZIN" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" Comment="Controls suppression of zeros for primary unit values." />
-  <Variable BinaryType="B" DefaultValue="false" ShortName="DIMSD1" Comment="This appears to be identical to DIMSE1." />
-  <Variable BinaryType="B" DefaultValue="false" ShortName="DIMSD2" Comment="This appears to be identical to DIMSE2." />
-  <Variable Name="DimensionToleranceVerticalJustification" BinaryType="RC" Type="DwgJustification" DefaultValue="DwgJustification.Middle" ShortName="DIMTOLJ" ReadConverter="(DwgJustification){0}" WriteConverter="(byte){0}" Comment="Vertical justification for tolerance values." />
-  <Variable Name="DimensionTextJustification" BinaryType="RC" Type="DwgDimensionTextJustification" DefaultValue="DwgDimensionTextJustification.AboveLineCenter" ShortName="DIMJUST" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(byte){0}" Comment="Horizontal dimension text position." />
-  <Variable Name="DimensionTextAndArrowPlacement" BinaryType="RC" Type="DwgDimensionFit" DefaultValue="DwgDimensionFit.TextAndArrowsOutsideLines" ShortName="DIMFIT" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(byte){0}" Comment="Placement of text and arrowheads." />
-  <Variable Name="DimensionCursorControlsTextPosition" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMUPT" Comment="Cursor functionality for user-positioned text." />
-  <Variable Name="DimensionToleranceZeroSuppression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMTZIN" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" Comment="Controls suppression of zeros for tolerance values." />
-  <Variable Name="AlternateDimensioningZeroSupression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMALTZ" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" Comment="Controls suppression of zeros for alternate unit dimension values." />
-  <Variable Name="AlternateDimensioningToleranceZeroSupression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMALTTZ" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" Comment="Controls suppression of zeros for alternate tolerance values." />
-  <Variable Name="TextAboveDimensionLine" BinaryType="RC" Type="bool" DefaultValue="false" ShortName="DIMTAD" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" Comment="Text above dimension line." />
-  <Variable Name="DimensionUnitFormat" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ShortName="DIMUNIT" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" Comment="Units format for all dimension style family members except angular." />
-  <Variable Name="DimensioningAngleFormat" BinaryType="BS" Type="DwgAngleFormat" DefaultValue="DwgAngleFormat.DecimalDegrees" ShortName="DIMAUNIT" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" Comment="Angle format for angular dimensions." />
-  <Variable Name="DimensionUnitToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" ShortName="DIMDEC" Comment="Number of decimal places for the tolerance values of a primary units dimension." />
-  <Variable Name="DimensionToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" ShortName="DIMTDEC" Comment="Number of decimal places to display the tolerance values." />
-  <Variable Name="AlternateDimensioningUnits" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ShortName="DIMALTU" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" Comment="Units format for alternate units of all dimension style family members except angular." />
-  <Variable Name="AlternateDimensioningToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="2" ShortName="DIMALTTD" Comment="Number of decimal places for tolerance values of an alternate units dimension." />
-  <Variable Name="DimensionTextStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="DIMTXSTY" Accessibility="internal" Comment="Dimension text style." />
+  <Variable Name="UCSOrthographicReferenceHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="UCSORTHOREF" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="UCSOrthographicView" BinaryType="BS" Type="short" DefaultValue="0" ShortName="UCSORTHOVIEW" MinVersion="R2000" Comment="Orthographic view type of the UCS." />
+  <Variable Name="UCSBaseHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="UCSBASE" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="UCSOriginTop" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGTOP" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the top orthographic UCS." />
+  <Variable Name="UCSOriginBottom" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGBOTTOM" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the bottom orthographic UCS." />
+  <Variable Name="UCSOriginLeft" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGLEFT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the left orthographic UCS." />
+  <Variable Name="UCSOriginRight" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGRIGHT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the right orthographic UCS." />
+  <Variable Name="UCSOriginFront" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGFRONT" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the front orthographic UCS." />
+  <Variable Name="UCSOriginBack" BinaryType="3BD" Type="DwgPoint" DefaultValue="DwgPoint.Origin" ShortName="UCSORGBACK" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" Comment="Origin of the back orthographic UCS." />
+  <Variable Name="DimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="GenerateDimensionTolerances" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTOL" MaxVersion="R14" Comment="Dimension tolerances generated." />
+  <Variable Name="GenerateDimensionLimits" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMLIM" MaxVersion="R14" Comment="Dimension limits generated." />
+  <Variable Name="DimensionTextInsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMTIH" MaxVersion="R14" Comment="Text inside horizontal." />
+  <Variable Name="DimensionTextOutsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" ShortName="DIMTOH" MaxVersion="R14" Comment="Text outside horizontal" />
+  <Variable Name="SuppressFirstDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSE1" MaxVersion="R14" Comment="Suppression of first extension line." />
+  <Variable Name="SuppressSecondDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSE2" MaxVersion="R14" Comment="Suppression of second extension line." />
+  <Variable Name="UseAlternateDimensioning" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMALT" MaxVersion="R14" Comment="Alternate unit dimensioning performed." />
+  <Variable Name="ForceDimensionLineExtensionsOutsideIfTextIs" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTOFL" MaxVersion="R14" Comment="If text is outside extensions, force line extensions between extensions." />
+  <Variable Name="UseSeparateArrowBlocksForDimensions" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSAH" MaxVersion="R14" Comment="Use separate arrow blocks." />
+  <Variable Name="ForceDimensionTextInsideExtensions" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMTIX" MaxVersion="R14" Comment="Force text inside extensions." />
+  <Variable Name="SuppressOutsideExtensionDimensionLines" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMSOXD" MaxVersion="R14" Comment="Suppress outside-extensions dimension lines." />
+  <Variable Name="AlternateDimensioningDecimalPlaces" BinaryType="RC" Type="short" DefaultValue="2" ShortName="DIMALTD" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Alternate unit decimal places." />
+  <Variable Name="DimensionUnitZeroSuppression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMZIN" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Controls suppression of zeros for primary unit values." />
+  <Variable BinaryType="B" DefaultValue="false" ShortName="DIMSD1" MaxVersion="R14" Comment="This appears to be identical to DIMSE1." />
+  <Variable BinaryType="B" DefaultValue="false" ShortName="DIMSD2" MaxVersion="R14" Comment="This appears to be identical to DIMSE2." />
+  <Variable Name="DimensionToleranceVerticalJustification" BinaryType="RC" Type="DwgJustification" DefaultValue="DwgJustification.Middle" ShortName="DIMTOLJ" ReadConverter="(DwgJustification){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Vertical justification for tolerance values." />
+  <Variable Name="DimensionTextJustification" BinaryType="RC" Type="DwgDimensionTextJustification" DefaultValue="DwgDimensionTextJustification.AboveLineCenter" ShortName="DIMJUST" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Horizontal dimension text position." />
+  <Variable Name="DimensionTextAndArrowPlacement" BinaryType="RC" Type="DwgDimensionFit" DefaultValue="DwgDimensionFit.TextAndArrowsOutsideLines" ShortName="DIMFIT" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Placement of text and arrowheads." />
+  <Variable Name="DimensionCursorControlsTextPosition" BinaryType="B" Type="bool" DefaultValue="false" ShortName="DIMUPT" MaxVersion="R14" Comment="Cursor functionality for user-positioned text." />
+  <Variable Name="DimensionToleranceZeroSuppression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMTZIN" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Controls suppression of zeros for tolerance values." />
+  <Variable Name="AlternateDimensioningZeroSupression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMALTZ" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Controls suppression of zeros for alternate unit dimension values." />
+  <Variable Name="AlternateDimensioningToleranceZeroSupression" BinaryType="RC" Type="DwgUnitZeroSuppression" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ShortName="DIMALTTZ" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" MaxVersion="R14" Comment="Controls suppression of zeros for alternate tolerance values." />
+  <Variable Name="TextAboveDimensionLine" BinaryType="RC" Type="bool" DefaultValue="false" ShortName="DIMTAD" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" MaxVersion="R14" Comment="Text above dimension line." />
+  <Variable Name="DimensionUnitFormat" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ShortName="DIMUNIT" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Units format for all dimension style family members except angular." />
+  <Variable Name="DimensioningAngleFormat" BinaryType="BS" Type="DwgAngleFormat" DefaultValue="DwgAngleFormat.DecimalDegrees" ShortName="DIMAUNIT" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Angle format for angular dimensions." />
+  <Variable Name="DimensionUnitToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" ShortName="DIMDEC" MaxVersion="R14" Comment="Number of decimal places for the tolerance values of a primary units dimension." />
+  <Variable Name="DimensionToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" ShortName="DIMTDEC" MaxVersion="R14" Comment="Number of decimal places to display the tolerance values." />
+  <Variable Name="AlternateDimensioningUnits" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ShortName="DIMALTU" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" MaxVersion="R14" Comment="Units format for alternate units of all dimension style family members except angular." />
+  <Variable Name="AlternateDimensioningToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="2" ShortName="DIMALTTD" MaxVersion="R14" Comment="Number of decimal places for tolerance values of an alternate units dimension." />
+  <Variable Name="DimensionTextStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="DIMTXSTY" Accessibility="internal" MaxVersion="R14" Comment="Dimension text style." />
   <Variable Name="DimensioningScaleFactor" BinaryType="BD" Type="double" DefaultValue="1.0" ShortName="DIMSCALE" Comment="Overall dimensioning scale factor." />
   <Variable Name="DimensioningArrowSize" BinaryType="BD" Type="double" DefaultValue="0.18" ShortName="DIMASZ" Comment="Dimensioning arrow size." />
   <Variable Name="DimensionExtensionLineOffset" BinaryType="BD" Type="double" DefaultValue="0.0625" ShortName="DIMEXO" Comment="Extension line offset." />
@@ -175,6 +196,15 @@
   <Variable Name="DimensionLineExtension" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMDLE" Comment="Dimension line extension." />
   <Variable Name="DimensionPlusTolerance" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMTP" Comment="Plus tolerance." />
   <Variable Name="DimensionMinusTolerance" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMTM" Comment="Minus tolerance." />
+  <Variable Name="GenerateDimensionTolerances" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="GenerateDimensionLimits" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionTextInsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionTextOutsideHorizontal" BinaryType="B" Type="bool" DefaultValue="true" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="SuppressFirstDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="SuppressSecondDimensionExtensionLine" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="TextAboveDimensionLine" BinaryType="BS" Type="RC" DefaultValue="false" ReadConverter="Converters.BoolShort({0})" WriteConverter="Converters.BoolShort({0})" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionUnitZeroSuppression" BinaryType="BS" Type="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AngularDimensionZeroSuppression" BinaryType="BS" Type="short" DefaultValue="0" ShortName="DIMAZIN" MinVersion="R2000" Comment="Controls suppression of zeros for angular dimensions." />
   <Variable Name="DimensioningTextHeight" BinaryType="BD" Type="double" DefaultValue="0.18" ShortName="DIMTXT" Comment="Dimensioning text height." />
   <Variable Name="CenterMarkSize" BinaryType="BD" Type="double" DefaultValue="0.09" ShortName="DIMCEN" Comment="Center mark size." />
   <Variable Name="DimensioningTickSize" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMTSZ" Comment="Dimensioning tick size." />
@@ -183,14 +213,47 @@
   <Variable Name="DimensionVerticalTextPosition" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMTVP" Comment="Text vertical position." />
   <Variable Name="DimensionToleranceDisplayScaleFactor" BinaryType="BD" Type="double" DefaultValue="1.0" ShortName="DIMTFAC" Comment="Dimension tolerance display factor." />
   <Variable Name="DimensionLineGap" BinaryType="BD" Type="double" DefaultValue="0.09" ShortName="DIMGAP" Comment="Dimension line gap." />
-  <Variable Name="DimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMPOST" Comment="General dimensioning suffix." />
-  <Variable Name="AlternateDimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMAPOST" Comment="Alternate dimensioning suffix." />
-  <Variable Name="ArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK" Comment="Arrow block name." />
-  <Variable Name="FirstArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK1" Comment="First arrow block name." />
-  <Variable Name="SecondArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK2" Comment="Second arrow block name." />
+  <Variable Name="DimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMPOST" MaxVersion="R14" Comment="General dimensioning suffix." />
+  <Variable Name="AlternateDimensioningSuffix" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMAPOST" MaxVersion="R14" Comment="Alternate dimensioning suffix." />
+  <Variable Name="ArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK" MaxVersion="R14" Comment="Arrow block name." />
+  <Variable Name="FirstArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK1" MaxVersion="R14" Comment="First arrow block name." />
+  <Variable Name="SecondArrowBlockName" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="DIMBLK2" MaxVersion="R14" Comment="Second arrow block name." />
+  <Variable Name="DimensionAlternateRounding" BinaryType="BD" Type="double" DefaultValue="0.0" ShortName="DIMALTRND" MinVersion="R2000" Comment="Rounding of alternate units." />
+  <Variable Name="UseAlternateDimensioning" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningDecimalPlaces" BinaryType="BS" Type="RC" DefaultValue="2" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="ForceDimensionLineExtensionsOutsideIfTextIs" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="UseSeparateArrowBlocksForDimensions" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="ForceDimensionTextInsideExtensions" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="SuppressOutsideExtensionDimensionLines" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
   <Variable Name="DimensionLineColor" BinaryType="BS" Type="DwgColor" DefaultValue="DwgColor.ByBlock" ShortName="DIMCLRD" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Comment="Dimension line color." />
   <Variable Name="DimensionExtensionLineColor" BinaryType="BS" Type="DwgColor" DefaultValue="DwgColor.ByBlock" ShortName="DIMCLRE" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Comment="Dimension extension line color." />
   <Variable Name="DimensionTextColor" BinaryType="BS" Type="DwgColor" DefaultValue="DwgColor.ByBlock" ShortName="DIMCLRT" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Comment="Dimension text color." />
+  <Variable Name="AngularDimensionDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="0" ShortName="DIMADEC" MinVersion="R2000" Comment="Number of precision places displayed in angular dimensions." />
+  <Variable Name="DimensionUnitToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="4" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningUnits" BinaryType="BS" Type="DwgUnitFormat" DefaultValue="DwgUnitFormat.Decimal" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningToleranceDecimalPlaces" BinaryType="BS" Type="short" DefaultValue="2" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensioningAngleFormat" BinaryType="BS" Type="DwgAngleFormat" DefaultValue="DwgAngleFormat.DecimalDegrees" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionFractionFormat" BinaryType="BS" Type="short" DefaultValue="0" ShortName="DIMFRAC" MinVersion="R2000" Comment="Fraction format when DIMLUNIT is set to Architectural or Fractional." />
+  <Variable Name="DimensionLinearUnitFormat" BinaryType="BS" Type="short" DefaultValue="2" ShortName="DIMLUNIT" MinVersion="R2000" Comment="Unit format for all dimension types except angular." />
+  <Variable Name="DimensionDecimalSeparator" BinaryType="BS" Type="char" DefaultValue="'.'" ShortName="DIMDSEP" ReadConverter="(char){0}" WriteConverter="(short){0}" MinVersion="R2000" Comment="Single-character decimal separator used when creating dimensions whose unit format is decimal." />
+  <Variable Name="DimensionTextMovement" BinaryType="BS" Type="short" DefaultValue="0" ShortName="DIMTMOVE" MinVersion="R2000" Comment="Dimension text movement rules." />
+  <Variable Name="DimensionTextJustification" BinaryType="BS" Type="RC" DefaultValue="DwgDimensionTextJustification.AboveLineCenter" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable BinaryType="B" DefaultValue="false" MinVersion="R2000" />
+  <Variable BinaryType="B" DefaultValue="false" MinVersion="R2000" />
+  <Variable Name="DimensionToleranceVerticalJustification" BinaryType="BS" Type="RC" DefaultValue="DwgJustification.Middle" ReadConverter="(DwgJustification){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionToleranceZeroSuppression" BinaryType="BS" Type="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningZeroSupression" BinaryType="BS" Type="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="AlternateDimensioningToleranceZeroSupression" BinaryType="BS" Type="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionCursorControlsTextPosition" BinaryType="B" Type="bool" DefaultValue="false" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionTextAndArrowPlacement" BinaryType="BS" Type="RC" DefaultValue="DwgDimensionFit.TextAndArrowsOutsideLines" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(short){0}" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionTextStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" MinVersion="R2000" Duplicate="true" />
+  <Variable Name="DimensionLeaderBlockHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="DIMLDRBLK" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="ArrowBlockHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="FirstArrowBlockHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="SecondArrowBlockHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="DimensionLineWeight" BinaryType="BS" Type="DwgLineWeight" DefaultValue="DwgLineWeight.ByBlock" ShortName="DIMLWD" ReadConverter="(DwgLineWeight){0}" WriteConverter="(short){0}" MinVersion="R2000" Comment="Dimension line lineweight." />
+  <Variable Name="DimensionExtensionLineWeight" BinaryType="BS" Type="DwgLineWeight" DefaultValue="DwgLineWeight.ByBlock" ShortName="DIMLWE" ReadConverter="(DwgLineWeight){0}" WriteConverter="(short){0}" MinVersion="R2000" Comment="Extension line lineweight." />
   <Variable Name="BlockControlObjectHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Block control object handle." />
   <Variable Name="LayerControlObjectHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Layer control object handle." />
   <Variable Name="StyleObjectControlHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Style object control handle." />
@@ -204,12 +267,33 @@
   <Variable Name="GroupDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Group dictionary handle." />
   <Variable Name="MLineStyleDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="MLine style dictionary handle." />
   <Variable Name="NamedObjectsDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Named objects dictionary handle." />
+  <Variable Name="StackedTextAlignment" BinaryType="BS" Type="short" DefaultValue="1" ShortName="TSTACKALIGN" MinVersion="R2000" Comment="Vertical alignment of stacked text." />
+  <Variable Name="StackedTextSize" BinaryType="BS" Type="short" DefaultValue="70" ShortName="TSTACKSIZE" MinVersion="R2000" Comment="Percentage of stacked text height relative to the selected text height." />
+  <Variable Name="HyperlinkBase" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="HYPERLINKBASE" MinVersion="R2000" Comment="Path for all relative hyperlinks in the drawing." />
+  <Variable Name="StyleSheet" BinaryType="T" Type="string" DefaultValue="string.Empty" ShortName="STYLESHEET" MinVersion="R2000" Comment="Path to the plot style sheet." />
+  <Variable Name="LayoutDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="PlotSettingsDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="PlotStyleNameDictionaryHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" MinVersion="R2000" />
+  <Variable Name="_r2000Flags" BinaryType="BL" Type="int" DefaultValue="0x2A1D" Accessibility="internal" MinVersion="R2000" Comment="Packed CELWEIGHT, ENDCAPS, JOINSTYLE, LWDISPLAY, XEDIT, EXTNAMES, PSTYLEMODE, and OLESTARTUP values.">
+    <Flag Name="UseExtendedNames" Mask="0x0800" Comment="Use extended symbol names (EXTNAMES)." />
+    <Flag Name="UseColorDependentPlotStyles" Mask="0x2000" Comment="Use color-dependent plot styles (PSTYLEMODE)." />
+    <Flag Name="StartOleWithApplication" Mask="0x4000" Comment="Start the OLE source application when plotting OLE objects (OLESTARTUP)." />
+  </Variable>
+  <Variable Name="DrawingUnits" BinaryType="BS" Type="DwgUnits" DefaultValue="DwgUnits.Inches" ShortName="INSUNITS" ReadConverter="(DwgUnits){0}" WriteConverter="(short){0}" MinVersion="R2000" Comment="Default drawing units for AutoCAD DesignCenter blocks." />
+  <Variable Name="CurrentPlotStyleType" BinaryType="BS" Type="DwgPlotStyleType" DefaultValue="DwgPlotStyleType.ByLayer" ShortName="CEPSNTYPE" ReadConverter="(DwgPlotStyleType){0}" WriteConverter="(short){0}" MinVersion="R2000" Comment="Plot style type of new objects." />
+  <Variable Name="CurrentPlotStyleHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" ShortName="CPSNID" Accessibility="internal" MinVersion="R2000" ReadCondition="CurrentPlotStyleType == DwgPlotStyleType.ObjectId" WriteCondition="CurrentPlotStyleType == DwgPlotStyleType.ObjectId" />
+  <Variable Name="FingerprintGuid" BinaryType="T" Type="string" DefaultValue="NewGuidString()" ShortName="FINGERPRINTGUID" MinVersion="R2000" Comment="Identifier set at creation time." />
+  <Variable Name="VersionGuid" BinaryType="T" Type="string" DefaultValue="NewGuidString()" ShortName="VERSIONGUID" MinVersion="R2000" Comment="Identifier for the drawing version." />
   <Variable Name="PaperSpaceBlockRecordHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Paper space block record handle." />
   <Variable Name="ModelSpaceBlockRecordHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Model space block record handle." />
   <Variable Name="ByLayerLineTypeHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="ByLayer line type handle." />
   <Variable Name="ByBlockLineTypeHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="ByBlock line type handle." />
   <Variable Name="ContinuousLineTypeHandle" BinaryType="H" Type="DwgHandleReference" DefaultValue="default(DwgHandleReference)" Accessibility="internal" Comment="Continuous line type handle." />
-  <!-- possibly 4 shorts here? -->
+  <!-- undocumented; R14 files written by AutoCAD contain these, too -->
+  <Variable BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
+  <Variable BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
+  <Variable BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
+  <Variable BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
   <ShortNameAliases>
     <!-- called SAVEIMAGES in R13 -->
     <Alias From="SAVEIMAGES" To="SaveProxyGraphics" />
