@@ -42,6 +42,13 @@ namespace IxMilia.Dwg.Objects
 
         internal DwgHandleReference MakeHandleReference(DwgHandleReferenceCode code) => Handle.MakeHandleReference(code);
 
+        /// <summary>
+        /// Records the object that owns this one (e.g., the containing dictionary).
+        /// </summary>
+        internal virtual void SetOwner(DwgObject owner)
+        {
+        }
+
         internal void Write(BitWriter writer, DwgObjectMap objectMap, HashSet<DwgHandle> writtenHandles, DwgVersionId version, IDictionary<string, short> classMap, IDictionary<string, DwgHandle> appIdMap)
         {
             if (!writtenHandles.Add(Handle))

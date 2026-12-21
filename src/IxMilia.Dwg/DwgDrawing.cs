@@ -96,8 +96,8 @@ namespace IxMilia.Dwg
             MLineStyleDictionary = DefaultMLineStyleDictionary;
             NamedObjectDictionary = new DwgDictionary()
             {
-                { "ACAD_GROUP", new DwgDictionary() },
-                { "ACAD_MLINESTYLE", new DwgDictionary() },
+                { "ACAD_GROUP", GroupDictionary },
+                { "ACAD_MLINESTYLE", MLineStyleDictionary },
                 { "ACAD_PLOTSETTINGS", new DwgDictionary() },
                 { "ACAD_LAYOUT", new DwgDictionary() },
                 { "ACAD_SCALELIST", new DwgDictionary() },
@@ -351,6 +351,12 @@ namespace IxMilia.Dwg
 
         private void AssignOwnershipHandles()
         {
+            // dictionary entries are owned by their dictionary
+            var visitedDictionaries = new HashSet<DwgDictionaryBase>();
+            AssignDictionaryOwnership(NamedObjectDictionary, visitedDictionaries);
+            AssignDictionaryOwnership(GroupDictionary, visitedDictionaries);
+            AssignDictionaryOwnership(MLineStyleDictionary, visitedDictionaries);
+
             foreach (var lt in LineTypes.Values)
             {
                 lt.LineTypeControlHandleReference = LineTypes.Handle.MakeHandleReference(DwgHandleReferenceCode.HardPointer);
@@ -385,8 +391,27 @@ namespace IxMilia.Dwg
             }
         }
 
+        private static void AssignDictionaryOwnership(DwgDictionaryBase dictionary, HashSet<DwgDictionaryBase> visitedDictionaries)
+        {
+            if (!visitedDictionaries.Add(dictionary))
+            {
+                return;
+            }
+
+            foreach (var entry in dictionary.Values)
+            {
+                entry.SetOwner(dictionary);
+                if (entry is DwgDictionaryBase childDictionary)
+                {
+                    AssignDictionaryOwnership(childDictionary, visitedDictionaries);
+                }
+            }
+        }
+
         private void EnsureObjectMemberships()
         {
+            EnsureNamedObjectDictionaryContains("ACAD_GROUP", GroupDictionary);
+            EnsureNamedObjectDictionaryContains("ACAD_MLINESTYLE", MLineStyleDictionary);
             EnsureCollectionContains(BlockHeaders, nameof(BlockHeaders),
                 Tuple.Create(PaperSpaceBlockRecord, nameof(PaperSpaceBlockRecord)),
                 Tuple.Create(ModelSpaceBlockRecord, nameof(ModelSpaceBlockRecord)));
@@ -494,6 +519,14 @@ namespace IxMilia.Dwg
                 case DwgMInsert minsert:
                     minsert.Attributes.ForEach(EnsureEntityStyles);
                     break;
+            }
+        }
+
+        private void EnsureNamedObjectDictionaryContains(string name, DwgDictionary dictionary)
+        {
+            if (!NamedObjectDictionary.ContainsKey(name))
+            {
+                NamedObjectDictionary[name] = dictionary;
             }
         }
 

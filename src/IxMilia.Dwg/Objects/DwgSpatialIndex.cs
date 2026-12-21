@@ -6,6 +6,11 @@ namespace IxMilia.Dwg.Objects
     {
         public DwgObject? Parent { get; set; }
 
+        internal override void SetOwner(DwgObject owner)
+        {
+            Parent ??= owner;
+        }
+
         public byte[] RawData { get; set; } = Array.Empty<byte>();
         public byte TrailingBits { get; set; }
         public int TrailingBitCount { get; set; }

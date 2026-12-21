@@ -4,6 +4,11 @@ namespace IxMilia.Dwg.Objects
     {
         public DwgObject? Parent { get; set; }
 
+        internal override void SetOwner(DwgObject owner)
+        {
+            Parent ??= owner;
+        }
+
         internal override void OnAfterObjectRead(BitReader reader, DwgObjectCache objectCache, DwgVersionId version)
         {
             if (InverseBlockTransformationMatrix.Count != 12)

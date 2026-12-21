@@ -63,6 +63,26 @@ namespace IxMilia.Dwg.Test
         }
 
         [Fact]
+        public void RoundTripDictionaryEntryOwners()
+        {
+            var drawing = new DwgDrawing();
+            var child = new DwgDictionary();
+            child["xrecord"] = new DwgXRecord();
+            drawing.NamedObjectDictionary["child"] = child;
+            drawing.GroupDictionary["the-group"] = new DwgGroup() { Name = "the-group" };
+
+            var roundTripped = RoundTrip(drawing);
+            Assert.Same(roundTripped.GroupDictionary, roundTripped.NamedObjectDictionary["ACAD_GROUP"]);
+            Assert.Same(roundTripped.MLineStyleDictionary, roundTripped.NamedObjectDictionary["ACAD_MLINESTYLE"]);
+            var roundTrippedChild = (DwgDictionary)roundTripped.NamedObjectDictionary["child"];
+            Assert.Same(roundTrippedChild, ((DwgXRecord)roundTrippedChild["xrecord"]).Parent);
+            var roundTrippedGroup = (DwgGroup)roundTripped.GroupDictionary["the-group"];
+            Assert.Equal(roundTripped.GroupDictionary.Handle, roundTrippedGroup.ResolveHandleReference(roundTrippedGroup._parentHandleReference));
+            var mlineStyle = roundTripped.CurrentMultiLineStyle;
+            Assert.Equal(roundTripped.MLineStyleDictionary.Handle, mlineStyle.ResolveHandleReference(mlineStyle._parentHandleReference));
+        }
+
+        [Fact]
         public void RoundTripIdBuffer()
         {
             var id = new DwgIdBuffer();

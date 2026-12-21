@@ -270,6 +270,18 @@ namespace IxMilia.Dwg.Generator
                 AppendLine("}");
                 AppendLine();
 
+                // ownership
+                if (!CustomOwner(o) && DeclaredProperties(o).Any(p => Name(p) == "_parentHandleReference"))
+                {
+                    AppendLine("internal override void SetOwner(DwgObject owner)");
+                    AppendLine("{");
+                    IncreaseIndent();
+                    AppendLine("_parentHandleReference = owner.MakeHandleReference(DwgHandleReferenceCode.HardPointer);");
+                    DecreaseIndent();
+                    AppendLine("}");
+                    AppendLine();
+                }
+
                 // writing
                 if (!CustomReader(o))
                 {

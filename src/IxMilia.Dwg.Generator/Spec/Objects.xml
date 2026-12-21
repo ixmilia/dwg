@@ -1552,7 +1552,7 @@
   Proxy
 
   -->
-  <Object Name="Proxy" Value="509" IsEntity="false" ClassName="PROXY" CppClassName="AcDbProxyObject" CustomReader="true" CustomWriter="true">
+  <Object Name="Proxy" Value="509" IsEntity="false" ClassName="PROXY" CppClassName="AcDbProxyObject" CustomReader="true" CustomWriter="true" CustomOwner="true">
     <Property Name="ClassId" Type="int" BinaryType="BL" DefaultValue="0" MinVersion="R2000" />
     <Property Name="ObjectDrawingFormat" Type="int" BinaryType="BL" DefaultValue="0" MinVersion="R2000" />
     <Property Name="IsOriginallyFromDxf" Type="bool" BinaryType="B" DefaultValue="false" MinVersion="R2000" />
@@ -1596,7 +1596,7 @@
   Spatial filter
 
   -->
-  <Object Name="SpatialFilter" Value="512" IsEntity="false" ClassName="SPATIAL_FILTER" CppClassName="AcDbSpatialFilter">
+  <Object Name="SpatialFilter" Value="512" IsEntity="false" ClassName="SPATIAL_FILTER" CppClassName="AcDbSpatialFilter" CustomOwner="true">
     <Property Name="_pointCount" Type="int" BinaryType="BS" DefaultValue="0" WriteConverter="(short){0}" Accessibility="internal" />
     <Property Name="ClippingPoints" Type="DwgPoint" BinaryType="2RD" DefaultValue="new List&lt;DwgPoint&gt;()" ReadCount="_pointCount" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
@@ -1620,7 +1620,7 @@
   Spatial index
 
   -->
-  <Object Name="SpatialIndex" Value="513" IsEntity="false" ClassName="SPATIAL_INDEX" CppClassName="AcDbIndex" CustomReader="true" CustomWriter="true">
+  <Object Name="SpatialIndex" Value="513" IsEntity="false" ClassName="SPATIAL_INDEX" CppClassName="AcDbIndex" CustomReader="true" CustomWriter="true" CustomOwner="true">
     <Property Name="TimeStamp" Type="DateTime" BinaryType="2BL" DefaultValue="new DateTime()" ReadConverter="Converters.JulianDate({0})" WriteConverter="Converters.JulianDate({0})" />
     <ObjectSizeEnd />
 
@@ -1634,7 +1634,7 @@
   XRecord
 
   -->
-  <Object Name="XRecord" Value="514" IsEntity="false" ClassName="XRECORD" CppClassName="AcDbXrecord" CustomReader="true" CustomWriter="true">
+  <Object Name="XRecord" Value="514" IsEntity="false" ClassName="XRECORD" CppClassName="AcDbXrecord" CustomReader="true" CustomWriter="true" CustomOwner="true">
     <Property Name="_dataSize" Type="int" BinaryType="BL" DefaultValue="0" Accessibility="internal" />
     <Property Name="DuplicateRecordCloning" Type="short" BinaryType="BS" DefaultValue="1" MinVersion="R2000" />
     <ObjectSizeEnd />

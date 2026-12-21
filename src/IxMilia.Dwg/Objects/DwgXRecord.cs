@@ -6,6 +6,11 @@ namespace IxMilia.Dwg.Objects
     public partial class DwgXRecord
     {
         public DwgObject? Parent { get; set; }
+
+        internal override void SetOwner(DwgObject owner)
+        {
+            Parent ??= owner;
+        }
         public byte[] RawXRecordData { get; set; } = Array.Empty<byte>();
 
         internal override void ParseSpecific(BitReader reader, int objectBitOffsetStart, DwgVersionId version)
@@ -40,7 +45,7 @@ namespace IxMilia.Dwg.Objects
             //    throw new DwgReadException("Incorrect parent handle reference code");
             //}
 
-            objectCache.GetObjectLazy(ResolveHandleReference(_parentHandleReference), parent => Parent = parent);
+            objectCache.GetObjectLazy(ResolveHandleReference(_parentHandleReference), parent => Parent = parent, allowNull: true);
         }
 
         internal override void OnBeforeObjectWrite(DwgVersionId version)
