@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -161,7 +161,7 @@ namespace IxMilia.Dwg.Generator
 
                 // properties
                 AppendLine($"public override DwgObjectType Type => DwgObjectType.{Name(o)};");
-                foreach (var p in o.Elements("Property"))
+                foreach (var p in DeclaredProperties(o))
                 {
                     if (SkipCreation(p))
                     {
@@ -188,7 +188,7 @@ namespace IxMilia.Dwg.Generator
                 AppendLine();
 
                 // flags
-                foreach (var p in o.Elements("Property"))
+                foreach (var p in DeclaredProperties(o))
                 {
                     var flags = p.Elements("Flag").ToList();
                     if (flags.Count > 0)
@@ -230,7 +230,7 @@ namespace IxMilia.Dwg.Generator
                 }
 
                 // defaults
-                foreach (var p in o.Elements("Property"))
+                foreach (var p in DeclaredProperties(o))
                 {
                     if (ReportPropertyAsNotNull(p))
                     {
@@ -241,7 +241,7 @@ namespace IxMilia.Dwg.Generator
                 AppendLine("internal void SetDefaults()");
                 AppendLine("{");
                 IncreaseIndent();
-                foreach (var p in o.Elements("Property"))
+                foreach (var p in DeclaredProperties(o))
                 {
                     AppendLine($"{Name(p)} = {DefaultValue(p)};");
                 }
@@ -262,7 +262,7 @@ namespace IxMilia.Dwg.Generator
                         switch (p.Name.LocalName)
                         {
                             case "Property":
-                                var condition = WriteCondition(p);
+                                var condition = FullWriteCondition(p);
                                 if (condition != null)
                                 {
                                     AppendLine($"if ({condition})");
@@ -274,7 +274,7 @@ namespace IxMilia.Dwg.Generator
                                 if (string.IsNullOrEmpty(readCount))
                                 {
                                     var value = ApplyWriteConverter(p, Name(p));
-                                    AppendLine($"writer.Write_{BinaryType(p)}({value});");
+                                    AppendWriteStatement(p, value);
                                 }
                                 else
                                 {
@@ -282,7 +282,7 @@ namespace IxMilia.Dwg.Generator
                                     AppendLine($"for (int i = 0; i < {readCount}; i++)");
                                     AppendLine("{");
                                     IncreaseIndent();
-                                    AppendLine($"writer.Write_{BinaryType(p)}({value});");
+                                    AppendWriteStatement(p, value);
                                     DecreaseIndent();
                                     AppendLine("}");
                                 }
@@ -328,7 +328,7 @@ namespace IxMilia.Dwg.Generator
                         switch (p.Name.LocalName)
                         {
                             case "Property":
-                                var condition = ReadCondition(p);
+                                var condition = FullReadCondition(p);
                                 if (condition != null)
                                 {
                                     AppendLine($"if ({condition})");
@@ -337,7 +337,7 @@ namespace IxMilia.Dwg.Generator
                                 }
 
                                 var readCount = ReadCount(p);
-                                var value = ApplyReadConverter(p, $"reader.Read_{BinaryType(p)}({ReaderArgument(p)})");
+                                var value = ApplyReadConverter(p, RawReadExpression(p, ReaderArgument(p)));
                                 if (string.IsNullOrEmpty(readCount))
                                 {
                                     AppendLine($"{Name(p)} = {value};");
@@ -382,7 +382,7 @@ namespace IxMilia.Dwg.Generator
                     AppendLine("var itemList = new DwgXDataItemList();");
                     AppendLine();
 
-                    foreach (var p in o.Elements().Where(p => p.Attribute("Code") != null).OrderBy(p => Code(p)))
+                    foreach (var p in DeclaredProperties(o).Where(p => p.Attribute("Code") != null).OrderBy(p => Code(p)))
                     {
                         AppendLine($"if (primaryStyle.{Name(p)} != modifiedStyle.{Name(p)})");
                         AppendLine("{");
@@ -412,7 +412,7 @@ namespace IxMilia.Dwg.Generator
                     AppendLine("other.XData = XData;");
                     AppendLine();
                     AppendLine("// from DwgDimStyle");
-                    foreach (var p in o.Elements("Property"))
+                    foreach (var p in DeclaredProperties(o))
                     {
                         AppendLine($"other.{Name(p)} = {Name(p)};");
                     }
@@ -432,7 +432,7 @@ namespace IxMilia.Dwg.Generator
                     AppendLine("{");
                     IncreaseIndent();
 
-                    foreach (var p in o.Elements().Where(p => p.Attribute("Code") != null))
+                    foreach (var p in DeclaredProperties(o).Where(p => p.Attribute("Code") != null))
                     {
                         AppendLine($"case {Code(p)} when item is {XDataTypeFromCode(Code(p))} x:");
                         AppendLine($"    {Name(p)} = {string.Format(XDataConversion(p), "x.Value")};");
@@ -455,7 +455,7 @@ namespace IxMilia.Dwg.Generator
                     AppendLine("switch (name?.ToUpperInvariant())");
                     AppendLine("{");
                     IncreaseIndent();
-                    foreach (var p in o.Elements().Where(p => p.Attribute("HeaderVariable") != null))
+                    foreach (var p in DeclaredProperties(o).Where(p => p.Attribute("HeaderVariable") != null))
                     {
                         AppendLine($"case \"{AttributeValue(p, "HeaderVariable")}\":");
                         AppendLine($"    return {Name(p)};");
@@ -475,7 +475,7 @@ namespace IxMilia.Dwg.Generator
                     AppendLine("switch (name?.ToUpperInvariant())");
                     AppendLine("{");
                     IncreaseIndent();
-                    foreach (var p in o.Elements().Where(p => p.Attribute("HeaderVariable") != null))
+                    foreach (var p in DeclaredProperties(o).Where(p => p.Attribute("HeaderVariable") != null))
                     {
                         AppendLine($"case \"{AttributeValue(p, "HeaderVariable")}\":");
                         AppendLine($"    {Name(p)} = ({Type(p)})value;");
@@ -495,6 +495,8 @@ namespace IxMilia.Dwg.Generator
                 FinishFile($"Dwg{Name(o)}.Generated.cs");
             }
         }
+
+        private IEnumerable<XElement> DeclaredProperties(XElement o) => o.Elements("Property").Where(p => !IsDuplicate(p));
 
         private string XDataValueFromProperty(XElement property, string itemName)
         {

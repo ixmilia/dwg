@@ -120,6 +120,89 @@ namespace IxMilia.Dwg.Generator
             return value;
         }
 
+        // versioning helpers
+        public string? MinVersion(XElement xml) => AttributeValue(xml, "MinVersion");
+        public string? MaxVersion(XElement xml) => AttributeValue(xml, "MaxVersion");
+        public string? R2000BinaryType(XElement xml) => AttributeValue(xml, "R2000BinaryType");
+
+        /// <summary>
+        /// A duplicate element reads/writes an already-declared property at a different location in the stream (e.g., for a different file version).
+        /// </summary>
+        public bool IsDuplicate(XElement xml) => bool.Parse(AttributeValue(xml, "Duplicate") ?? "false");
+
+        public string? VersionCondition(XElement xml)
+        {
+            var conditions = new System.Collections.Generic.List<string>();
+            var minVersion = MinVersion(xml);
+            if (minVersion is not null)
+            {
+                conditions.Add($"version >= DwgVersionId.{minVersion}");
+            }
+
+            var maxVersion = MaxVersion(xml);
+            if (maxVersion is not null)
+            {
+                conditions.Add($"version <= DwgVersionId.{maxVersion}");
+            }
+
+            return conditions.Count == 0 ? null : string.Join(" && ", conditions);
+        }
+
+        public string? FullReadCondition(XElement xml) => CombineConditions(VersionCondition(xml), ReadCondition(xml));
+        public string? FullWriteCondition(XElement xml) => CombineConditions(VersionCondition(xml), WriteCondition(xml));
+
+        private static string? CombineConditions(string? first, string? second)
+        {
+            if (first is null)
+            {
+                return second;
+            }
+
+            if (second is null)
+            {
+                return first;
+            }
+
+            return $"({first}) && ({second})";
+        }
+
+        /// <summary>
+        /// Returns the raw read expression, accounting for version-specific binary types.
+        /// </summary>
+        public string RawReadExpression(XElement xml, string? readerArgument = null)
+        {
+            var read = $"reader.Read_{BinaryType(xml)}({readerArgument})";
+            var r2000BinaryType = R2000BinaryType(xml);
+            if (r2000BinaryType is not null)
+            {
+                read = $"(version >= DwgVersionId.R2000 ? reader.Read_{r2000BinaryType}() : {read})";
+            }
+
+            return read;
+        }
+
+        /// <summary>
+        /// Appends the statement(s) to write a value, accounting for version-specific binary types.
+        /// </summary>
+        public void AppendWriteStatement(XElement xml, string? value)
+        {
+            var r2000BinaryType = R2000BinaryType(xml);
+            if (r2000BinaryType is null)
+            {
+                AppendLine($"writer.Write_{BinaryType(xml)}({value});");
+                return;
+            }
+
+            AppendLine("if (version >= DwgVersionId.R2000)");
+            AppendLine("{");
+            AppendLine($"    writer.Write_{r2000BinaryType}({value});");
+            AppendLine("}");
+            AppendLine("else");
+            AppendLine("{");
+            AppendLine($"    writer.Write_{BinaryType(xml)}({value});");
+            AppendLine("}");
+        }
+
         public string? ApplyWriteConverter(XElement xml, string? value)
         {
             var writeConverter = WriteConverter(xml);

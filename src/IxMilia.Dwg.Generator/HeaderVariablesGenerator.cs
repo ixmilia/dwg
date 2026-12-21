@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Xml.Linq;
@@ -9,6 +9,7 @@ namespace IxMilia.Dwg.Generator
     {
         private XElement _xml;
         private IEnumerable<XElement> _variables;
+        private IEnumerable<XElement> _declaredVariables;
         private IEnumerable<XElement> _aliases;
 
         public HeaderVariablesGenerator(string outputDir)
@@ -16,6 +17,7 @@ namespace IxMilia.Dwg.Generator
         {
             _xml = XDocument.Load(Path.Combine(Path.GetDirectoryName(GetType().Assembly.Location)!, "Spec", "HeaderVariables.xml")).Root!;
             _variables = _xml.Elements("Variable");
+            _declaredVariables = _variables.Where(v => !IsDuplicate(v));
             _aliases = _xml.Element("ShortNameAliases")!.Elements("Alias");
         }
 
@@ -29,7 +31,7 @@ namespace IxMilia.Dwg.Generator
             IncreaseIndent();
 
             // property declarations
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 var name = Name(v);
                 if (!string.IsNullOrEmpty(name))
@@ -43,7 +45,7 @@ namespace IxMilia.Dwg.Generator
             }
 
             // flags
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 foreach (var f in v.Elements("Flag"))
                 {
@@ -85,7 +87,7 @@ namespace IxMilia.Dwg.Generator
             AppendLine("switch (name)");
             AppendLine("{");
             IncreaseIndent();
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 var name = Name(v);
                 var shortName = ShortName(v);
@@ -127,7 +129,7 @@ namespace IxMilia.Dwg.Generator
             AppendLine("switch (name)");
             AppendLine("{");
             IncreaseIndent();
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 var name = Name(v);
                 var shortName = ShortName(v);
@@ -144,7 +146,7 @@ namespace IxMilia.Dwg.Generator
             {
                 var fromName = From(a);
                 var toName = To(a);
-                var target = _variables.Single(v => Name(v) == toName);
+                var target = _declaredVariables.Single(v => Name(v) == toName);
                 AppendLine($"case \"{fromName}\":");
                 IncreaseIndent();
                 AppendLine($"this.{toName} = ({Type(target)})value;");
@@ -173,7 +175,7 @@ namespace IxMilia.Dwg.Generator
 
             // init
             AppendLine();
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 if (ReportPropertyAsNotNull(v))
                 {
@@ -184,7 +186,7 @@ namespace IxMilia.Dwg.Generator
             AppendLine("public void SetDefaults()");
             AppendLine("{");
             IncreaseIndent();
-            foreach (var v in _variables)
+            foreach (var v in _declaredVariables)
             {
                 var name = Name(v);
                 if (!string.IsNullOrEmpty(name))
@@ -207,8 +209,8 @@ namespace IxMilia.Dwg.Generator
                 var variable = string.IsNullOrEmpty(name)
                     ? "_"
                     : $"this.{name}";
-                var value = ApplyReadConverter(v, $"reader.Read_{BinaryType(v)}()");
-                AppendLine($"{variable} = {value};");
+                var value = ApplyReadConverter(v, RawReadExpression(v));
+                AppendConditional(FullReadCondition(v), () => AppendLine($"{variable} = {value};"));
             }
 
             DecreaseIndent();
@@ -226,7 +228,7 @@ namespace IxMilia.Dwg.Generator
                     ? DefaultValue(v)
                     : $"this.{name}";
                 value = ApplyWriteConverter(v, value);
-                AppendLine($"writer.Write_{BinaryType(v)}({value});");
+                AppendConditional(FullWriteCondition(v), () => AppendWriteStatement(v, value));
             }
 
             DecreaseIndent();
@@ -237,6 +239,22 @@ namespace IxMilia.Dwg.Generator
             DecreaseIndent();
 
             FinishFile("DwgHeaderVariables.Generated.cs");
+        }
+
+        private void AppendConditional(string? condition, System.Action action)
+        {
+            if (condition is null)
+            {
+                action();
+                return;
+            }
+
+            AppendLine($"if ({condition})");
+            AppendLine("{");
+            IncreaseIndent();
+            action();
+            DecreaseIndent();
+            AppendLine("}");
         }
     }
 }
