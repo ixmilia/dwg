@@ -130,6 +130,7 @@ namespace IxMilia.Dwg.Test
             var roundTrippedLineType = roundTrippedLine.LineType;
             Assert.NotNull(roundTrippedLineType);
             Assert.Equal(2, roundTrippedLineType.DashInfos.Count);
+            Assert.Equal(2, roundTrippedLineType._shapeFileHandleReferences.Count);
             Assert.Equal(0.5, roundTrippedLineType.DashInfos[0].DashLength);
             Assert.Equal(-0.25, roundTrippedLineType.DashInfos[1].DashLength);
             Assert.Equal(new string(' ', 47), roundTrippedLineType.Description);

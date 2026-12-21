@@ -11,6 +11,9 @@ namespace IxMilia.Dwg.Objects
 
         public IList<DwgLineTypeDashInfo> DashInfos { get; } = new List<DwgLineTypeDashInfo>();
 
+        // one shape file per dash
+        internal readonly List<DwgHandleReference> _shapeFileHandleReferences = new List<DwgHandleReference>();
+
         internal override DwgHandleReferenceCode ExpectedNullHandleCode => DwgHandleReferenceCode.SoftOwner;
 
         public DwgLineType(string name)
@@ -48,6 +51,11 @@ namespace IxMilia.Dwg.Objects
             }
             _xDictionaryObjectHandleReference = reader.Read_H();
             _nullHandleReference = reader.Read_H();
+            _shapeFileHandleReferences.Clear();
+            for (int i = 0; i < _numDashes; i++)
+            {
+                _shapeFileHandleReferences.Add(reader.Read_H());
+            }
         }
 
         internal override void OnBeforeObjectWrite(DwgVersionId version)
@@ -92,6 +100,13 @@ namespace IxMilia.Dwg.Objects
             }
             writer.Write_H(_xDictionaryObjectHandleReference);
             writer.Write_H(_nullHandleReference);
+            for (int i = 0; i < DashInfos.Count; i++)
+            {
+                var shapeFileHandleReference = i < _shapeFileHandleReferences.Count
+                    ? _shapeFileHandleReferences[i]
+                    : new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0);
+                writer.Write_H(shapeFileHandleReference);
+            }
         }
 
         public struct DwgLineTypeDashInfo
