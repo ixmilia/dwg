@@ -3,27 +3,37 @@
 
 A portable .NET library for reading and writing DWG files.
 
-Supported file versions are R13 (AC1012), R14 (AC1014), and R2000 (AC1015).
+## Supported DWG versions
 
-### Building Locally
+The library supports DWG R13 (AC1012), R14 (AC1014), and R2000 (AC1015).
 
-This repo requires the following to build:
+## Target frameworks
 
-1. [.NET 10 SDK (10.0.405)](https://dotnet.microsoft.com/en-us/download/dotnet/10.0).
-2. [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell?view=powershell-7.3).
+The library targets `net10.0` and `netstandard2.0`.
 
-Once dependencies are met, run the following in a PowerShell 7 terminal:
+## Building and testing
 
-```
+The repository pins the .NET SDK to 10.0.405 in `global.json` and uses PowerShell 7 for its build scripts.
+
+Run the following from the repository root to generate source code, restore dependencies, build, run tests, and create a NuGet package:
+
+```powershell
 .\build-and-test.ps1
 ```
 
-Once that script has been run, you can use build from within Visual Studio.
+To build and package without running tests:
 
-### DWG reference
+```powershell
+.\build-and-test.ps1 -configuration Release -noTest
+```
 
-Reference for the closed DWG format come from the [Open Design Alliance](https://www.opendesign.com/).
+The generated package is written under `artifacts\packages`.
 
-[R13-R14](http://www.idea2ic.com/File_Formats/AutoCAD%20R13:R14%20DWG%20File%20Specification.pdf)
+When changing the DWG generator or its specifications, run `.\generate-code.ps1` before making related library or test changes. Do not edit generated source files directly; edit the generator or its input specifications and regenerate them.
 
-[Full specification (R13-R2018)](http://www.opendesign.com/files/guestdownloads/OpenDesign_Specification_for_.dwg_files.pdf).
+## DWG format references
+
+References for the closed DWG format are published by the [Open Design Alliance](https://www.opendesign.com/):
+
+- [R13–R14 DWG specification](http://www.idea2ic.com/File_Formats/AutoCAD%20R13:R14%20DWG%20File%20Specification.pdf)
+- [Full DWG specification (R13–R2018)](http://www.opendesign.com/files/guestdownloads/OpenDesign_Specification_for_.dwg_files.pdf)
