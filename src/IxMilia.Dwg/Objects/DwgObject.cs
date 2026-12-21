@@ -7,7 +7,7 @@ namespace IxMilia.Dwg.Objects
     public abstract partial class DwgObject
     {
         public abstract DwgObjectType Type { get; }
-        public DwgHandle Handle { get; internal set; }
+        public DwgHandle Handle { get; set; }
         public DwgXData XData
         {
             get => _xdata;
@@ -28,20 +28,6 @@ namespace IxMilia.Dwg.Objects
         internal virtual bool IsEntity => false;
         internal virtual IEnumerable<DwgObject> ChildItems => new DwgObject[0];
         internal virtual DwgHandleReferenceCode ExpectedNullHandleCode => DwgHandleReferenceCode.HardPointer;
-
-        internal void ClearHandles()
-        {
-            if (Handle.IsNull)
-            {
-                return;
-            }
-
-            Handle = default(DwgHandle);
-            foreach (var child in ChildItems)
-            {
-                child.ClearHandles();
-            }
-        }
 
         internal virtual void AssignHandles(DwgObjectMap objectMap)
         {

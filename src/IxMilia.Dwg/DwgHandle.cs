@@ -42,7 +42,7 @@ namespace IxMilia.Dwg
                 return destinationHandle.MakeHandleReference(handleReferenceCode);
             }
 
-            var handleDistance = (int)destinationHandle._rawValue - _rawValue;
+            var handleDistance = (long)destinationHandle._rawValue - _rawValue;
             switch (handleDistance)
             {
                 case 1:

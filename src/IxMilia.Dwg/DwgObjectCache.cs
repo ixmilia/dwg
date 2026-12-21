@@ -54,6 +54,11 @@ namespace IxMilia.Dwg
 
                 if (obj is not null)
                 {
+                    if (obj.Handle != handle)
+                    {
+                        throw new DwgReadException($"Object map handle {handle} does not match the object's declared handle {obj.Handle} at offset {offset}.");
+                    }
+
                     _handleToObject.Add(handle, obj);
                 }
 
@@ -155,7 +160,13 @@ namespace IxMilia.Dwg
                     var locationOffset = reader.Read_MC();
                     var handle = (uint)((long)lastHandle + handleOffset);
                     var location = lastLocation + locationOffset;
-                    objectCache._handleToOffset.Add(new DwgHandle((uint)handle), location);
+                    var dwgHandle = new DwgHandle(handle);
+                    if (objectCache._handleToOffset.ContainsKey(dwgHandle))
+                    {
+                        throw new DwgReadException($"Duplicate object handle {dwgHandle} in object map.");
+                    }
+
+                    objectCache._handleToOffset.Add(dwgHandle, location);
                     lastHandle = handle;
                     lastLocation = location;
                 }

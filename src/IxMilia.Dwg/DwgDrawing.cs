@@ -296,33 +296,12 @@ namespace IxMilia.Dwg
 
         private void AssignHandles(DwgObjectMap objectMap)
         {
-            BlockHeaders.ClearHandles();
-            Layers.ClearHandles();
-            Styles.ClearHandles();
-            LineTypes.ClearHandles();
-            Views.ClearHandles();
-            UCSs.ClearHandles();
-            ViewPorts.ClearHandles();
-            AppIds.ClearHandles();
-            DimStyles.ClearHandles();
-            ViewPortEntityHeaders.ClearHandles();
-            GroupDictionary.ClearHandles();
-            MLineStyleDictionary.ClearHandles();
-            NamedObjectDictionary.ClearHandles();
+            objectMap.InitializeHandles(TopLevelObjects, Variables.NextAvailableHandle.AsAbsoluteHandle());
 
-            BlockHeaders.AssignHandles(objectMap);
-            Layers.AssignHandles(objectMap);
-            Styles.AssignHandles(objectMap);
-            LineTypes.AssignHandles(objectMap);
-            Views.AssignHandles(objectMap);
-            UCSs.AssignHandles(objectMap);
-            ViewPorts.AssignHandles(objectMap);
-            AppIds.AssignHandles(objectMap);
-            DimStyles.AssignHandles(objectMap);
-            ViewPortEntityHeaders.AssignHandles(objectMap);
-            GroupDictionary.AssignHandles(objectMap);
-            MLineStyleDictionary.AssignHandles(objectMap);
-            NamedObjectDictionary.AssignHandles(objectMap);
+            foreach (var obj in TopLevelObjects)
+            {
+                obj.AssignHandles(objectMap);
+            }
 
             Variables.BlockControlObjectHandle = BlockHeaders.MakeHandleReference(DwgHandleReferenceCode.SoftPointer);
             Variables.LayerControlObjectHandle = Layers.MakeHandleReference(DwgHandleReferenceCode.SoftPointer);

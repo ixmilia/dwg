@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using IxMilia.Dwg.Objects;
 
 namespace IxMilia.Dwg
@@ -12,6 +13,46 @@ namespace IxMilia.Dwg
         private IDictionary<DwgHandle, int> _handleOffsets = new Dictionary<DwgHandle, int>();
 
         public int HandleCount => _handleOffsets.Count;
+
+        internal void InitializeHandles(IEnumerable<DwgObject> objects, DwgHandle nextAvailableHandle)
+        {
+            var visited = new HashSet<DwgObject>(ObjectReferenceComparer.Instance);
+            var handles = new Dictionary<DwgHandle, DwgObject>();
+            var pending = new Stack<DwgObject>(objects);
+            uint highestHandle = 0;
+
+            while (pending.Count > 0)
+            {
+                var obj = pending.Pop();
+                if (!visited.Add(obj))
+                {
+                    continue;
+                }
+
+                if (!obj.Handle.IsNull)
+                {
+                    if (handles.TryGetValue(obj.Handle, out var existing) && !ReferenceEquals(existing, obj))
+                    {
+                        throw new InvalidOperationException($"Objects {existing.GetType().Name} and {obj.GetType().Name} have the same handle {obj.Handle}.");
+                    }
+
+                    handles.Add(obj.Handle, obj);
+                    highestHandle = Math.Max(highestHandle, (uint)obj.Handle);
+                }
+
+                foreach (var child in obj.ChildItems)
+                {
+                    pending.Push(child);
+                }
+            }
+
+            if (highestHandle == uint.MaxValue)
+            {
+                throw new InvalidOperationException("The highest object handle leaves no valid next available handle.");
+            }
+
+            _nextHandle = Math.Max(1, Math.Max(highestHandle + 1, (uint)nextAvailableHandle));
+        }
 
         internal void SetOffset(DwgHandle handle, int offset)
         {
@@ -35,14 +76,17 @@ namespace IxMilia.Dwg
                 return;
             }
 
-            var next = _nextHandle++;
-            obj.Handle = new DwgHandle(next);
+            if (_nextHandle == uint.MaxValue)
+            {
+                throw new InvalidOperationException("No handle remains that can be assigned while preserving a valid next available handle.");
+            }
+
+            obj.Handle = new DwgHandle(_nextHandle++);
         }
 
         public void SetNextAvailableHandle(DwgHeaderVariables variables)
         {
-            var next = _nextHandle++;
-            variables.NextAvailableHandle = new DwgHandleReference(DwgHandleReferenceCode.Declaration, next);
+            variables.NextAvailableHandle = new DwgHandleReference(DwgHandleReferenceCode.Declaration, _nextHandle);
         }
 
         private const int MaxSectionSize = 2032;
@@ -80,6 +124,11 @@ namespace IxMilia.Dwg
 
                 // now write the values
                 var handleDiff = (uint)kvp.Key - lastHandle;
+                if (handleDiff > int.MaxValue)
+                {
+                    throw new InvalidOperationException($"The gap between object handles {lastHandle:X} and {(uint)kvp.Key:X} is too large to encode.");
+                }
+
                 var locationDiff = kvp.Value - lastLocation;
                 sectionWriter.Write_MC((int)handleDiff);
                 sectionWriter.Write_MC(locationDiff);
@@ -98,6 +147,15 @@ namespace IxMilia.Dwg
 
             // always finish with an empty section
             WriteSection(new byte[0]);
+        }
+
+        private sealed class ObjectReferenceComparer : IEqualityComparer<DwgObject>
+        {
+            public static ObjectReferenceComparer Instance { get; } = new ObjectReferenceComparer();
+
+            public bool Equals(DwgObject? x, DwgObject? y) => ReferenceEquals(x, y);
+
+            public int GetHashCode(DwgObject obj) => RuntimeHelpers.GetHashCode(obj);
         }
     }
 }

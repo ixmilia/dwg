@@ -29,6 +29,20 @@ namespace Examples
         }
 
         [Fact]
+        public void AssignCustomHandle()
+        {
+            var drawing = new DwgDrawing();
+            var line = new DwgLine(new DwgPoint(0.0, 0.0, 0.0), new DwgPoint(1.0, 1.0, 0.0))
+            {
+                Layer = drawing.CurrentLayer,
+                Handle = new DwgHandle(0x1000),
+            };
+            drawing.ModelSpaceBlockRecord.Entities.Add(line);
+
+            drawing.SaveExample();
+        }
+
+        [Fact]
         public void WriteMultipleLayers()
         {
             var drawing = new DwgDrawing();
