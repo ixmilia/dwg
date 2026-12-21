@@ -685,9 +685,20 @@ namespace IxMilia.Dwg.Test
         {
             var drawing = SnapshotTests.CreatePopulatedDrawing();
             var expectedTypes = drawing.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()).ToList();
+            var circle = drawing.ModelSpaceBlockRecord.Entities.OfType<DwgCircle>().Last();
+            ((DwgGroup)drawing.GroupDictionary["some-group"]).Objects.Add(circle);
             var rt = SaveAndLoadR2000(drawing);
             Assert.Equal(expectedTypes, rt.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()));
             Assert.Single(rt.PaperSpaceBlockRecord.Entities);
+
+            // styles are written for R2000
+            Assert.Equal("STANDARD", rt.ModelSpaceBlockRecord.Entities.OfType<DwgText>().Single().Style?.Name);
+            Assert.Equal("STANDARD", rt.ModelSpaceBlockRecord.Entities.OfType<DwgMText>().Single().Style?.Name);
+            Assert.Equal("STANDARD", rt.ModelSpaceBlockRecord.Entities.OfType<DwgInsert>().Single().Attributes.Single().Style?.Name);
+
+            // group handles follow the parent, reactor, and xdictionary handles
+            var group = (DwgGroup)rt.GroupDictionary["some-group"];
+            Assert.Equal(new[] { new DwgPoint(1.0, 2.0, 3.0) }, group.Objects.Cast<DwgCircle>().Select(c => c.Center));
 
             var block = rt.BlockHeaders["some-block"];
             var inserts = rt.ModelSpaceBlockRecord.Entities.Where(e => e is DwgInsert || e is DwgMInsert).ToList();

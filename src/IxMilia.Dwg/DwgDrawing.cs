@@ -454,6 +454,43 @@ namespace IxMilia.Dwg
             {
                 layer.PlotStyle ??= defaultPlotStyle;
             }
+
+            // text and tolerance entities reference a style
+            foreach (var blockHeader in BlockHeaders.Values)
+            {
+                foreach (var entity in blockHeader.Entities)
+                {
+                    EnsureEntityStyles(entity);
+                }
+            }
+        }
+
+        private void EnsureEntityStyles(DwgEntity entity)
+        {
+            switch (entity)
+            {
+                case DwgText text:
+                    text.Style ??= TextStyle;
+                    break;
+                case DwgAttribute attribute:
+                    attribute.Style ??= TextStyle;
+                    break;
+                case DwgAttributeDefinition attributeDefinition:
+                    attributeDefinition.Style ??= TextStyle;
+                    break;
+                case DwgMText mtext:
+                    mtext.Style ??= TextStyle;
+                    break;
+                case DwgTolerance tolerance:
+                    tolerance.DimensionStyle ??= DimensionStyle;
+                    break;
+                case DwgInsert insert:
+                    insert.Attributes.ForEach(EnsureEntityStyles);
+                    break;
+                case DwgMInsert minsert:
+                    minsert.Attributes.ForEach(EnsureEntityStyles);
+                    break;
+            }
         }
 
         private DwgDictionary GetOrAddNamedObjectDictionary(string name)
