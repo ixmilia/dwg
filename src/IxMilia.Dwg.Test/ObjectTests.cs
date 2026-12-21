@@ -29,6 +29,39 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(g.Objects.Count, roundTrippedGroup.Objects.Count);
         }
 
+        [Theory]
+        [InlineData(DwgVersionId.R13)]
+        [InlineData(DwgVersionId.R14)]
+        public void RoundTripEntityStylesAndGroupMembers(DwgVersionId version)
+        {
+            var drawing = new DwgDrawing();
+            drawing.FileHeader.Version = version;
+            var textStyle = new DwgStyle("text-style");
+            drawing.Styles.Add(textStyle);
+            var dimStyle = new DwgDimStyle("dim-style", textStyle);
+            drawing.DimStyles.Add(dimStyle);
+            var text = new DwgText("text") { Layer = drawing.CurrentLayer, Style = textStyle };
+            var mtext = new DwgMText() { Layer = drawing.CurrentLayer, Text = "mtext" };
+            var tolerance = new DwgTolerance() { Layer = drawing.CurrentLayer, DimensionStyle = dimStyle };
+            drawing.ModelSpaceBlockRecord.Entities.Add(text);
+            drawing.ModelSpaceBlockRecord.Entities.Add(mtext);
+            drawing.ModelSpaceBlockRecord.Entities.Add(tolerance);
+            var group = new DwgGroup() { Name = "the-group" };
+            group.Objects.Add(text);
+            group.Objects.Add(tolerance);
+            drawing.GroupDictionary["the-group"] = group;
+
+            var roundTripped = RoundTrip(drawing);
+            var entities = roundTripped.ModelSpaceBlockRecord.Entities;
+            var rtText = entities.OfType<DwgText>().Single();
+            var rtTolerance = entities.OfType<DwgTolerance>().Single();
+            Assert.Equal("text-style", rtText.Style?.Name);
+            Assert.Equal("STANDARD", entities.OfType<DwgMText>().Single().Style?.Name);
+            Assert.Equal("dim-style", rtTolerance.DimensionStyle?.Name);
+            var rtGroup = (DwgGroup)roundTripped.GroupDictionary["the-group"];
+            Assert.Equal(new DwgObject[] { rtText, rtTolerance }, rtGroup.Objects);
+        }
+
         [Fact]
         public void RoundTripIdBuffer()
         {

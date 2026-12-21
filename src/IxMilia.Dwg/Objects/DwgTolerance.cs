@@ -3,7 +3,7 @@
     public partial class DwgTolerance
     {
         /// <summary>
-        /// The dimension style (R2000+).
+        /// The dimension style.
         /// </summary>
         public DwgDimStyle? DimensionStyle { get; set; }
 
@@ -11,18 +11,12 @@
 
         internal override void ReadPostData(BitReader reader, DwgVersionId version)
         {
-            if (version >= DwgVersionId.R2000)
-            {
-                _dimStyleHandleReference = reader.Read_H();
-            }
+            _dimStyleHandleReference = reader.Read_H();
         }
 
         internal override void OnAfterEntityRead(BitReader reader, DwgObjectCache objectCache, DwgVersionId version)
         {
-            if (version >= DwgVersionId.R2000)
-            {
-                DimensionStyle = objectCache.GetObjectOrDefault<DwgDimStyle>(reader, ResolveHandleReference(_dimStyleHandleReference));
-            }
+            DimensionStyle = objectCache.GetObjectOrDefault<DwgDimStyle>(reader, ResolveHandleReference(_dimStyleHandleReference));
         }
 
         internal override void OnBeforeEntityWrite(DwgVersionId version)
@@ -32,10 +26,7 @@
 
         internal override void WritePostData(BitWriter writer, DwgVersionId version)
         {
-            if (version >= DwgVersionId.R2000)
-            {
-                writer.Write_H(_dimStyleHandleReference);
-            }
+            writer.Write_H(_dimStyleHandleReference);
         }
     }
 }

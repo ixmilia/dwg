@@ -2006,10 +2006,11 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(new DwgHandle(0x7B), g.Handle);
             Assert.Equal("this is mygroup", g.Name);
             Assert.True(g.IsSelectable);
+            Assert.Equal(new DwgHandle(0x0D), g.ResolveHandleReference(g._parentHandleReference));
             Assert.Equal(3, g._handles.Count);
-            Assert.Equal(new DwgHandle(0x0D), g.ResolveHandleReference(g._handles[0]));
-            Assert.Equal(new DwgHandle(0x0D), g.ResolveHandleReference(g._handles[1]));
-            Assert.Equal(new DwgHandle(0x00), g.ResolveHandleReference(g._handles[2]));
+            Assert.Equal(new DwgHandle(0x7A), g.ResolveHandleReference(g._handles[0]));
+            Assert.Equal(new DwgHandle(0x6D), g.ResolveHandleReference(g._handles[1]));
+            Assert.Equal(new DwgHandle(0x68), g.ResolveHandleReference(g._handles[2]));
         }
 
         [Fact]

@@ -245,6 +245,7 @@ namespace IxMilia.Dwg
         public void Save(Stream stream)
         {
             EnsureObjectMemberships();
+            EnsureEntityStyles();
             EnsureR2000Objects();
             EnsureClasses();
 
@@ -454,7 +455,10 @@ namespace IxMilia.Dwg
             {
                 layer.PlotStyle ??= defaultPlotStyle;
             }
+        }
 
+        private void EnsureEntityStyles()
+        {
             // text and tolerance entities reference a style
             foreach (var blockHeader in BlockHeaders.Values)
             {
