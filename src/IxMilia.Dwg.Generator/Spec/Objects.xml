@@ -6,22 +6,23 @@
 
   -->
   <Object Name="Text" Value="0x01" IsEntity="true" ConstructorAccessibility="internal">
-    <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="RotationAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Height" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="WidthFactor" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="Value" Type="string?" BinaryType="T" DefaultValue="null" />
-    <Property Name="_generationFlags" Type="int" BinaryType="BS" DefaultValue="0" WriteConverter="(short){0}" Accessibility="private">
+    <Property Name="Elevation" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="RotationAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="Height" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="WidthFactor" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="Value" Type="string?" BinaryType="T" MaxVersion="R14" DefaultValue="null" />
+    <Property Name="_generationFlags" Type="int" BinaryType="BS" MaxVersion="R14" DefaultValue="0" WriteConverter="(short){0}" Accessibility="private">
       <Flag Name="IsTextBackward" Mask="2" />
       <Flag Name="IsTextUpsideDown" Mask="4" />
     </Property>
-    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
-    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Custom Name="R2000TextData" MinVersion="R2000" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -30,19 +31,20 @@
 
   -->
   <Object Name="Attribute" Value="0x02" IsEntity="true" ConstructorAccessibility="internal">
-    <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="RotationAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Height" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="WidthFactor" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="Value" Type="string?" BinaryType="T" DefaultValue="null" />
-    <Property Name="Generation" Type="short" BinaryType="BS" DefaultValue="0" />
-    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
-    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="Elevation" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="RotationAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="Height" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="WidthFactor" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="Value" Type="string?" BinaryType="T" MaxVersion="R14" DefaultValue="null" />
+    <Property Name="Generation" Type="short" BinaryType="BS" MaxVersion="R14" DefaultValue="0" />
+    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Custom Name="R2000TextData" MinVersion="R2000" />
     <Property Name="Tag" Type="string?" BinaryType="T" DefaultValue="null" />
     <Property Name="FieldLength" Type="short" BinaryType="BS" DefaultValue="0" />
     <Property Name="Flags" Type="byte" BinaryType="EC" DefaultValue="0" />
@@ -54,19 +56,20 @@
 
   -->
   <Object Name="AttributeDefinition" Value="0x03" IsEntity="true" ConstructorAccessibility="internal">
-    <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="RotationAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Height" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="WidthFactor" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="DefaultValue" Type="string?" BinaryType="T" DefaultValue="null" />
-    <Property Name="Generation" Type="short" BinaryType="BS" DefaultValue="0" />
-    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
-    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="Elevation" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="InsertionPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="AlignmentPoint" Type="DwgPoint" BinaryType="2RD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="ObliqueAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="RotationAngle" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="0.0" />
+    <Property Name="Height" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="WidthFactor" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="DefaultValue" Type="string?" BinaryType="T" MaxVersion="R14" DefaultValue="null" />
+    <Property Name="Generation" Type="short" BinaryType="BS" MaxVersion="R14" DefaultValue="0" />
+    <Property Name="HorizontalAlignment" Type="DwgHorizontalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgHorizontalTextJustification.Left" ReadConverter="(DwgHorizontalTextJustification){0}" WriteConverter="(short){0}" />
+    <Property Name="VerticalAlignment" Type="DwgVerticalTextJustification" BinaryType="BS" MaxVersion="R14" DefaultValue="DwgVerticalTextJustification.Baseline" ReadConverter="(DwgVerticalTextJustification){0}" WriteConverter="(short){0}" />
+    <Custom Name="R2000TextData" MinVersion="R2000" />
     <Property Name="Tag" Type="string?" BinaryType="T" DefaultValue="null" />
     <Property Name="FieldLength" Type="short" BinaryType="BS" DefaultValue="0" />
     <Property Name="Flags" Type="byte" BinaryType="RC" DefaultValue="0" />
@@ -107,9 +110,10 @@
   -->
   <Object Name="Insert" Value="0x07" IsEntity="true">
     <Property Name="Location" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="XScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="YScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="ZScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
+    <Property Name="XScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="YScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="ZScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Custom Name="R2000Scale" MinVersion="R2000" />
     <Property Name="Rotation" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="_hasAttributes" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
@@ -122,9 +126,10 @@
   -->
   <Object Name="MInsert" Value="0x08" IsEntity="true">
     <Property Name="Location" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="XScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="YScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="ZScale" Type="double" BinaryType="BD" DefaultValue="1.0" />
+    <Property Name="XScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="YScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Property Name="ZScale" Type="double" BinaryType="BD" MaxVersion="R14" DefaultValue="1.0" />
+    <Custom Name="R2000Scale" MinVersion="R2000" />
     <Property Name="Rotation" Type="double" BinaryType="BD" DefaultValue="1.0" />
     <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="_hasAttributes" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
@@ -205,9 +210,9 @@
     <Property Name="CurveType" Type="DwgCurveType" BinaryType="BS" DefaultValue="0" ReadConverter="(DwgCurveType){0}" WriteConverter="(short){0}" />
     <Property Name="StartWidth" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="EndWidth" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="0.0" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="0.0" />
     <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -228,8 +233,8 @@
   <Object Name="Arc" Value="0x11" IsEntity="true" ConstructorAccessibility="internal">
     <Property Name="Center" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
     <Property Name="Radius" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="1.0" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="StartAngle" Type="double" BinaryType="BD" DefaultValue="0.0" Comment="Arc start angle in radians." />
     <Property Name="EndAngle" Type="double" BinaryType="BD" DefaultValue="Math.PI * 2.0" Comment="Arc end angle in radians." />
     <ObjectSizeEnd />
@@ -242,8 +247,8 @@
   <Object Name="Circle" Value="0x12" IsEntity="true" ConstructorAccessibility="internal">
     <Property Name="Center" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
     <Property Name="Radius" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="1.0" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="1.0" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -252,10 +257,11 @@
 
   -->
   <Object Name="Line" Value="0x13" IsEntity="true" ConstructorAccessibility="internal">
-    <Property Name="P1" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="P2" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="P1" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="P2" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Custom Name="R2000Points" MinVersion="R2000" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="0.0" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -419,8 +425,8 @@
   -->
   <Object Name="Location" Value="0x1B" IsEntity="true" ConstructorAccessibility="internal">
     <Property Name="Point" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="0.0" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="0.0" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="XAxisAngle" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <ObjectSizeEnd />
   </Object>
@@ -430,11 +436,12 @@
 
   -->
   <Object Name="Face3D" Value="0x1C" IsEntity="true" ConstructorAccessibility="internal">
-    <Property Name="FirstCorner" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="SecondCorner" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="ThirdCorner" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="FourthCorner" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
-    <Property Name="InvisibilityFlags" Type="int" BinaryType="BS" DefaultValue="0" WriteConverter="(short){0}" />
+    <Property Name="FirstCorner" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="SecondCorner" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="ThirdCorner" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="FourthCorner" Type="DwgPoint" BinaryType="3BD" MaxVersion="R14" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="InvisibilityFlags" Type="int" BinaryType="BS" MaxVersion="R14" DefaultValue="0" WriteConverter="(short){0}" />
+    <Custom Name="R2000Corners" MinVersion="R2000" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -467,13 +474,13 @@
 
   -->
   <Object Name="Solid" Value="0x1F" IsEntity="true">
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="0.0" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="0.0" />
     <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="FirstCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="SecondCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="ThirdCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="FourthCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -482,13 +489,13 @@
 
   -->
   <Object Name="Trace" Value="0x20" IsEntity="true">
-    <Property Name="Thickness" Type="double" BinaryType="BD" DefaultValue="0.0" />
+    <Property Name="Thickness" Type="double" BinaryType="BD" R2000BinaryType="BT" DefaultValue="0.0" />
     <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="FirstCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="SecondCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="ThirdCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="FourthCorner" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
-    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" R2000BinaryType="BE" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <ObjectSizeEnd />
   </Object>
   <!--

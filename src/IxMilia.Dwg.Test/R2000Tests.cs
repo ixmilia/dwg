@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.IO;
 using IxMilia.Dwg.Objects;
@@ -140,5 +141,196 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(rawValue, Converters.LineWeight(lineWeight));
             Assert.Equal(lineWeight, Converters.LineWeight(rawValue));
         }
+
+        private static T RoundTripEntity<T>(T entity) where T : DwgEntity
+        {
+            entity.Handle = new DwgHandle(0x42);
+            entity.LayerHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x10);
+            var bytes = WriteRaw(entity, DwgVersionId.R2000);
+            return ParseRaw<T>(bytes, DwgVersionId.R2000);
+        }
+
+        private static BitReader ReaderAtEntityData(DwgEntity entity)
+        {
+            entity.Handle = new DwgHandle(0x42);
+            entity.LayerHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x10);
+            var reader = new BitReader(WriteRaw(entity, DwgVersionId.R2000));
+            reader.Read_MS();
+            reader.Read_BS(); // type
+            reader.Read_RL(); // object size
+            reader.Read_H(); // handle
+            Assert.Equal(0, reader.Read_BS()); // no xdata
+            Assert.False(reader.Read_B()); // no graphics
+            reader.Read_BB(); // entity mode
+            Assert.Equal(0, reader.Read_BL()); // reactors
+            reader.Read_B(); // nolinks
+            reader.Read_BS(); // color
+            reader.Read_BD(); // line type scale
+            reader.Read_BB(); // line type flags
+            reader.Read_BB(); // plot style flags
+            reader.Read_BS(); // invisibility
+            reader.Read_RC(); // line weight
+            return reader;
+        }
+
+        [Fact]
+        public void TextWithDefaultValuesUsesDataFlags()
+        {
+            var text = new DwgText("abc") { InsertionPoint = new DwgPoint(1.0, 2.0, 0.0), AlignmentPoint = new DwgPoint(1.0, 2.0, 0.0), Thickness = 0.0, Height = 3.0 };
+            var reader = ReaderAtEntityData(text);
+            Assert.Equal(0xFF, reader.Read_RC()); // data flags: everything is the default
+            Assert.Equal(Tuple.Create(1.0, 2.0), reader.Read_2RD());
+            Assert.Equal(Tuple.Create(0.0, 0.0, 1.0), reader.Read_BE());
+            Assert.Equal(0.0, reader.Read_BT());
+            Assert.Equal(3.0, reader.Read_RD()); // height
+            Assert.Equal("abc", reader.Read_T());
+        }
+
+        [Fact]
+        public void TextRoundTrip()
+        {
+            var text = new DwgText("abc")
+            {
+                Elevation = 1.5,
+                InsertionPoint = new DwgPoint(1.0, 2.0, 0.0),
+                AlignmentPoint = new DwgPoint(3.0, 2.0, 0.0),
+                Extrusion = new DwgVector(0.0, 1.0, 0.0),
+                Thickness = 0.25,
+                ObliqueAngle = 0.1,
+                RotationAngle = 0.2,
+                Height = 3.0,
+                WidthFactor = 0.5,
+                IsTextBackward = true,
+                HorizontalAlignment = DwgHorizontalTextJustification.Center,
+                VerticalAlignment = DwgVerticalTextJustification.Top,
+            };
+            var rt = RoundTripEntity(text);
+            Assert.Equal(1.5, rt.Elevation);
+            Assert.Equal(text.InsertionPoint, rt.InsertionPoint);
+            Assert.Equal(text.AlignmentPoint, rt.AlignmentPoint);
+            Assert.Equal(text.Extrusion, rt.Extrusion);
+            Assert.Equal(0.25, rt.Thickness);
+            Assert.Equal(0.1, rt.ObliqueAngle);
+            Assert.Equal(0.2, rt.RotationAngle);
+            Assert.Equal(3.0, rt.Height);
+            Assert.Equal(0.5, rt.WidthFactor);
+            Assert.Equal("abc", rt.Value);
+            Assert.True(rt.IsTextBackward);
+            Assert.Equal(DwgHorizontalTextJustification.Center, rt.HorizontalAlignment);
+            Assert.Equal(DwgVerticalTextJustification.Top, rt.VerticalAlignment);
+        }
+
+        [Fact]
+        public void TextAlignmentPointIsWrittenForNonDefaultAlignment()
+        {
+            var text = new DwgText("abc") { InsertionPoint = new DwgPoint(1.0, 2.0, 0.0), AlignmentPoint = new DwgPoint(1.0, 2.0, 0.0), HorizontalAlignment = DwgHorizontalTextJustification.Right };
+            var reader = ReaderAtEntityData(text);
+            Assert.Equal(0, reader.Read_RC() & 0x02);
+            var rt = RoundTripEntity(text);
+            Assert.Equal(text.AlignmentPoint, rt.AlignmentPoint);
+        }
+
+        [Fact]
+        public void AttributeDefinitionRoundTrip()
+        {
+            var attdef = new DwgAttributeDefinition("default", "tag", "prompt") { InsertionPoint = new DwgPoint(1.0, 2.0, 0.0), Generation = 4, Flags = 2 };
+            var rt = RoundTripEntity(attdef);
+            Assert.Equal("default", rt.DefaultValue);
+            Assert.Equal("tag", rt.Tag);
+            Assert.Equal("prompt", rt.Prompt);
+            Assert.Equal(attdef.InsertionPoint, rt.InsertionPoint);
+            Assert.Equal(DwgPoint.Origin, rt.AlignmentPoint);
+            Assert.Equal(4, rt.Generation);
+            Assert.Equal(2, rt.Flags);
+        }
+
+        [Fact]
+        public void AttributeRoundTrip()
+        {
+            var attrib = new DwgAttribute("value") { Tag = "tag", RotationAngle = 1.0, Flags = 1 };
+            var rt = RoundTripEntity(attrib);
+            Assert.Equal("value", rt.Value);
+            Assert.Equal("tag", rt.Tag);
+            Assert.Equal(1.0, rt.RotationAngle);
+            Assert.Equal(1, rt.Flags);
+        }
+
+        [Theory]
+        [InlineData(0.0, 0.0)]
+        [InlineData(3.0, 0.0)]
+        [InlineData(0.0, 4.0)]
+        public void LineRoundTrip(double z1, double z2)
+        {
+            var line = new DwgLine(new DwgPoint(1.0, 2.0, z1), new DwgPoint(1.0, 5.0, z2)) { Thickness = 2.0, Extrusion = new DwgVector(1.0, 0.0, 0.0) };
+            var rt = RoundTripEntity(line);
+            Assert.Equal(line.P1, rt.P1);
+            Assert.Equal(line.P2, rt.P2);
+            Assert.Equal(2.0, rt.Thickness);
+            Assert.Equal(line.Extrusion, rt.Extrusion);
+        }
+
+        [Fact]
+        public void LineWithZeroZValuesOmitsZ()
+        {
+            var line = new DwgLine(new DwgPoint(1.0, 2.0, 0.0), new DwgPoint(1.0, 5.0, 0.0));
+            var reader = ReaderAtEntityData(line);
+            Assert.True(reader.Read_B()); // z is zero
+            Assert.Equal(1.0, reader.Read_RD());
+            Assert.Equal(1.0, reader.Read_DD(1.0));
+            Assert.Equal(2.0, reader.Read_RD());
+            Assert.Equal(5.0, reader.Read_DD(2.0));
+            Assert.Equal(0.0, reader.Read_BT());
+            Assert.Equal(Tuple.Create(0.0, 0.0, 1.0), reader.Read_BE());
+        }
+
+        [Theory]
+        [InlineData(0, 0.0)]
+        [InlineData(5, 1.0)]
+        public void Face3DRoundTrip(int invisibilityFlags, double z)
+        {
+            var face = new DwgFace3D(new DwgPoint(0.0, 0.0, z), new DwgPoint(1.0, 0.0, z), new DwgPoint(1.0, 1.0, 2.0), new DwgPoint(1.0, 1.0, 2.0)) { InvisibilityFlags = invisibilityFlags };
+            var rt = RoundTripEntity(face);
+            Assert.Equal(face.FirstCorner, rt.FirstCorner);
+            Assert.Equal(face.SecondCorner, rt.SecondCorner);
+            Assert.Equal(face.ThirdCorner, rt.ThirdCorner);
+            Assert.Equal(face.FourthCorner, rt.FourthCorner);
+            Assert.Equal(invisibilityFlags, rt.InvisibilityFlags);
+        }
+
+        [Fact]
+        public void CircleRoundTrip()
+        {
+            var circle = new DwgCircle(new DwgPoint(1.0, 2.0, 3.0), 4.0) { Thickness = 0.0, Extrusion = new DwgVector(0.0, 0.0, -1.0) };
+            var reader = ReaderAtEntityData(circle);
+            reader.Read_3BD();
+            reader.Read_BD();
+            Assert.True(reader.Read_B()); // default thickness
+            Assert.False(reader.Read_B()); // non-default extrusion
+            Assert.Equal(Tuple.Create(0.0, 0.0, -1.0), reader.Read_3BD());
+
+            var rt = RoundTripEntity(circle);
+            Assert.Equal(circle.Center, rt.Center);
+            Assert.Equal(4.0, rt.Radius);
+            Assert.Equal(0.0, rt.Thickness);
+            Assert.Equal(circle.Extrusion, rt.Extrusion);
+        }
+
+        [Theory]
+        [InlineData(1.0, 1.0, 1.0, 3)]
+        [InlineData(2.0, 2.0, 2.0, 2)]
+        [InlineData(1.0, 2.0, 3.0, 1)]
+        [InlineData(2.0, 3.0, 4.0, 0)]
+        public void InsertScaleRoundTrip(double x, double y, double z, int expectedFlags)
+        {
+            using (var ms = new MemoryStream())
+            {
+                var writer = new BitWriter(ms);
+                DwgEntityHelpers.WriteR2000Scale(writer, x, y, z);
+                var bytes = writer.AsBytes();
+                Assert.Equal(expectedFlags, new BitReader(bytes).Read_BB());
+                Assert.Equal(Tuple.Create(x, y, z), DwgEntityHelpers.ReadR2000Scale(new BitReader(bytes)));
+            }
+        }
     }
 }
+

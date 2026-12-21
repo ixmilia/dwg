@@ -100,5 +100,18 @@ namespace IxMilia.Dwg.Objects
                 writer.Write_H(_seqEndHandleReference);
             }
         }
+
+        private void ReadR2000Scale(BitReader reader, DwgVersionId version)
+        {
+            var scale = DwgEntityHelpers.ReadR2000Scale(reader);
+            XScale = scale.Item1;
+            YScale = scale.Item2;
+            ZScale = scale.Item3;
+        }
+
+        private void WriteR2000Scale(BitWriter writer, DwgVersionId version)
+        {
+            DwgEntityHelpers.WriteR2000Scale(writer, XScale, YScale, ZScale);
+        }
     }
 }

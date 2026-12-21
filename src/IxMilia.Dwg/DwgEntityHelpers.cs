@@ -1,10 +1,64 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using IxMilia.Dwg.Objects;
 
 namespace IxMilia.Dwg
 {
     internal static class DwgEntityHelpers
     {
+        public static Tuple<double, double, double> ReadR2000Scale(BitReader reader)
+        {
+            switch (reader.Read_BB())
+            {
+                case 3:
+                    return Tuple.Create(1.0, 1.0, 1.0);
+                case 1:
+                    {
+                        var y = reader.Read_DD(1.0);
+                        var z = reader.Read_DD(1.0);
+                        return Tuple.Create(1.0, y, z);
+                    }
+                case 2:
+                    {
+                        var x = reader.Read_RD();
+                        return Tuple.Create(x, x, x);
+                    }
+                default:
+                    {
+                        var x = reader.Read_RD();
+                        var y = reader.Read_DD(x);
+                        var z = reader.Read_DD(x);
+                        return Tuple.Create(x, y, z);
+                    }
+            }
+        }
+
+        public static void WriteR2000Scale(BitWriter writer, double x, double y, double z)
+        {
+            if (x == 1.0 && y == 1.0 && z == 1.0)
+            {
+                writer.Write_BB(3);
+            }
+            else if (x == y && x == z)
+            {
+                writer.Write_BB(2);
+                writer.Write_RD(x);
+            }
+            else if (x == 1.0)
+            {
+                writer.Write_BB(1);
+                writer.Write_DD(y, 1.0);
+                writer.Write_DD(z, 1.0);
+            }
+            else
+            {
+                writer.Write_BB(0);
+                writer.Write_RD(x);
+                writer.Write_DD(y, x);
+                writer.Write_DD(z, x);
+            }
+        }
+
         public static List<DwgObject> FlattenAndAssignPointersForWrite(IList<DwgEntity> entities)
         {
             var seenHandles = new HashSet<DwgHandle>();

@@ -7,5 +7,44 @@
         {
             Value = value;
         }
+
+        private void ReadR2000TextData(BitReader reader, DwgVersionId version)
+        {
+            var data = DwgR2000TextData.Read(reader);
+            Elevation = data.Elevation;
+            InsertionPoint = data.InsertionPoint;
+            AlignmentPoint = data.AlignmentPoint;
+            Extrusion = data.Extrusion;
+            Thickness = data.Thickness;
+            ObliqueAngle = data.ObliqueAngle;
+            RotationAngle = data.RotationAngle;
+            Height = data.Height;
+            WidthFactor = data.WidthFactor;
+            Value = data.Value;
+            Generation = data.Generation;
+            HorizontalAlignment = (DwgHorizontalTextJustification)data.HorizontalAlignment;
+            VerticalAlignment = (DwgVerticalTextJustification)data.VerticalAlignment;
+        }
+
+        private void WriteR2000TextData(BitWriter writer, DwgVersionId version)
+        {
+            var data = new DwgR2000TextData()
+            {
+                Elevation = Elevation,
+                InsertionPoint = InsertionPoint,
+                AlignmentPoint = AlignmentPoint,
+                Extrusion = Extrusion,
+                Thickness = Thickness,
+                ObliqueAngle = ObliqueAngle,
+                RotationAngle = RotationAngle,
+                Height = Height,
+                WidthFactor = WidthFactor,
+                Value = Value,
+                Generation = Generation,
+                HorizontalAlignment = (short)HorizontalAlignment,
+                VerticalAlignment = (short)VerticalAlignment,
+            };
+            data.Write(writer);
+        }
     }
 }

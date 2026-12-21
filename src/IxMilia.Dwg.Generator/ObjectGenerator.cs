@@ -293,6 +293,25 @@ namespace IxMilia.Dwg.Generator
                                     AppendLine("}");
                                 }
                                 break;
+                            case "Custom":
+                                {
+                                    var customCondition = FullWriteCondition(p);
+                                    if (customCondition != null)
+                                    {
+                                        AppendLine($"if ({customCondition})");
+                                        AppendLine("{");
+                                        IncreaseIndent();
+                                    }
+
+                                    AppendLine($"Write{Name(p)}(writer, version);");
+
+                                    if (customCondition != null)
+                                    {
+                                        DecreaseIndent();
+                                        AppendLine("}");
+                                    }
+                                }
+                                break;
                             case "ObjectSizeEnd":
                                 if (foundEndOfEntity)
                                 {
@@ -356,6 +375,25 @@ namespace IxMilia.Dwg.Generator
                                 {
                                     DecreaseIndent();
                                     AppendLine("}");
+                                }
+                                break;
+                            case "Custom":
+                                {
+                                    var customCondition = FullReadCondition(p);
+                                    if (customCondition != null)
+                                    {
+                                        AppendLine($"if ({customCondition})");
+                                        AppendLine("{");
+                                        IncreaseIndent();
+                                    }
+
+                                    AppendLine($"Read{Name(p)}(reader, version);");
+
+                                    if (customCondition != null)
+                                    {
+                                        DecreaseIndent();
+                                        AppendLine("}");
+                                    }
                                 }
                                 break;
                             case "ObjectSizeEnd":
