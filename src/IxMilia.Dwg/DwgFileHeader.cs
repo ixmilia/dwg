@@ -68,7 +68,7 @@ namespace IxMilia.Dwg
             var version = DwgVersionIdExtensions.VersionIdFromString(versionString);
             var unknown1 = reader.ReadBytes(6);
             var maintVer = 0;
-            if (version == DwgVersionId.R14)
+            if (version >= DwgVersionId.R14)
             {
                 maintVer = unknown1[5];
             }
@@ -290,7 +290,7 @@ namespace IxMilia.Dwg
             writer.StartCrcCalculation();
             writer.WriteStringAscii(Version.VersionString(), nullTerminated: false);
             writer.WriteBytes(0, 0, 0, 0, 0);
-            if (Version == DwgVersionId.R14)
+            if (Version >= DwgVersionId.R14)
             {
                 writer.WriteByte((byte)MaintenenceVersion);
             }

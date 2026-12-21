@@ -659,6 +659,81 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(2, rt.DuplicateRecordCloning);
         }
 
+        private static DwgDrawing SaveAndLoadR2000(DwgDrawing drawing)
+        {
+            SnapshotTests.PrepareForSnapshot(drawing, DwgVersionId.R2000);
+            drawing.FileHeader.MaintenenceVersion = 15;
+            using (var ms = new MemoryStream())
+            {
+                drawing.Save(ms);
+                return DwgDrawing.Load(ms.ToArray());
+            }
+        }
+
+        [Fact]
+        public void DefaultDrawingRoundTrip()
+        {
+            var rt = SaveAndLoadR2000(new DwgDrawing());
+            Assert.Equal(DwgVersionId.R2000, rt.FileHeader.Version);
+            Assert.Equal(15, rt.FileHeader.MaintenenceVersion);
+            Assert.Equal("0", rt.CurrentLayer.Name);
+            Assert.Equal("STANDARD", rt.DimensionStyle.Name);
+        }
+
+        [Fact]
+        public void PopulatedDrawingRoundTrip()
+        {
+            var drawing = SnapshotTests.CreatePopulatedDrawing();
+            var expectedTypes = drawing.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()).ToList();
+            var rt = SaveAndLoadR2000(drawing);
+            Assert.Equal(expectedTypes, rt.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()));
+            Assert.Single(rt.PaperSpaceBlockRecord.Entities);
+
+            var block = rt.BlockHeaders["some-block"];
+            var inserts = rt.ModelSpaceBlockRecord.Entities.Where(e => e is DwgInsert || e is DwgMInsert).ToList();
+            Assert.Equal(2, inserts.Count);
+            Assert.Equal(inserts.Select(i => i.Handle.MakeHandleReference(DwgHandleReferenceCode.HardPointer)), block._insertHandleReferences);
+
+            var line = rt.ModelSpaceBlockRecord.Entities.OfType<DwgLine>().Single(l => l.Layer.Name == "other-layer");
+            Assert.Equal(new DwgPoint(1.0, 2.0, 3.0), line.P1);
+            Assert.Equal(new DwgPoint(4.0, 5.0, 6.0), line.P2);
+            Assert.Equal(2.0, line.LineTypeScale);
+            Assert.Equal("dashed", line.LineType?.Name);
+
+            var insert = rt.ModelSpaceBlockRecord.Entities.OfType<DwgInsert>().Single();
+            Assert.Equal(new DwgPoint(5.0, 6.0, 0.0), insert.Location);
+            Assert.Equal(new[] { 2.0, 3.0, 4.0 }, new[] { insert.XScale, insert.YScale, insert.ZScale });
+            Assert.Equal("attribute value", insert.Attributes.Single().Value);
+            Assert.Equal("some-group", rt.GroupDictionary.Keys.Single());
+        }
+
+        [Theory]
+        [InlineData(DwgVersionId.R14, false)]
+        [InlineData(DwgVersionId.R2000, true)]
+        public void FreeSpaceUpdateTimeIsOnlyValidatedBeforeR2000(DwgVersionId version, bool expectSuccess)
+        {
+            var drawing = new DwgDrawing();
+            SnapshotTests.PrepareForSnapshot(drawing, version);
+            byte[] data;
+            using (var ms = new MemoryStream())
+            {
+                drawing.Save(ms);
+                data = ms.ToArray();
+            }
+
+            // the update time follows the unknown long and the handle count
+            var freeSpaceOffset = DwgDrawing.Load(data).FileHeader.ObjectFreeSpaceLocator.Pointer;
+            data[freeSpaceOffset + 8]++;
+            if (expectSuccess)
+            {
+                DwgDrawing.Load(data);
+            }
+            else
+            {
+                Assert.Throws<DwgReadException>(() => DwgDrawing.Load(data));
+            }
+        }
+
         [Theory]
         [InlineData(1.0, 1.0, 1.0, 3)]
         [InlineData(2.0, 2.0, 2.0, 2)]

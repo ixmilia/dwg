@@ -154,8 +154,9 @@ namespace IxMilia.Dwg
             {
                 var freeSpaceSection = DwgObjectFreeSpaceSection.Parse(reader.FromOffset(drawing.FileHeader.ObjectFreeSpaceLocator.Pointer));
                 var objectOffset = objectCache.GetOffsetFromHandle(drawing.Variables.BlockControlObjectHandle.AsAbsoluteHandle());
-                // TODO: if (version > DwgVersionId.R14) TDUUPDATE else TDUPDATE
-                freeSpaceSection.Validate((uint)objectCache.ObjectCount, drawing.Variables.UpdateDate, (uint)objectOffset);
+                // R2000 and later store the local update time here, but the header stores the universal time
+                var validateUpdateTime = drawing.FileHeader.Version <= DwgVersionId.R14;
+                freeSpaceSection.Validate((uint)objectCache.ObjectCount, drawing.Variables.UpdateDate, (uint)objectOffset, validateUpdateTime);
             }
 
             return drawing;
@@ -275,7 +276,6 @@ namespace IxMilia.Dwg
             FileHeader.ObjectMapLocator = DwgFileHeader.DwgSectionLocator.ObjectMapLocator(objectMapStart - fileHeaderLocation, writer.Position - objectMapStart);
 
             var objectFreeSpaceStart = writer.Position;
-            // TODO: if (version > DwgVersionId.R14) TDUUPDATE else TDUPDATE
             var objectStart = objectMap.GetOffsetFromHandle(Variables.BlockControlObjectHandle.AsAbsoluteHandle());
             var freeSpaceSection = new DwgObjectFreeSpaceSection((uint)objectMap.HandleCount, Variables.UpdateDate, (uint)objectStart);
             freeSpaceSection.Write(writer);

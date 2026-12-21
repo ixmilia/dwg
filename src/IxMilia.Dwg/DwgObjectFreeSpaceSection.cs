@@ -48,14 +48,14 @@ namespace IxMilia.Dwg
             writer.WriteUInt(0x00000000);
         }
 
-        public void Validate(uint actualHandleCount, DateTime actualUpdateTime, uint actualObjectDataStart)
+        public void Validate(uint actualHandleCount, DateTime actualUpdateTime, uint actualObjectDataStart, bool validateUpdateTime = true)
         {
             if (HandleCount < actualHandleCount)
             {
                 throw new DwgReadException("Free space handle count is too low.");
             }
 
-            if (UpdateTime != actualUpdateTime)
+            if (validateUpdateTime && UpdateTime != actualUpdateTime)
             {
                 throw new DwgReadException("Free space update time doesn't match.");
             }
