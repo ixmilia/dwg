@@ -353,6 +353,34 @@ namespace IxMilia.Dwg
             {
                 lt.LineTypeControlHandleReference = LineTypes.Handle.MakeHandleReference(DwgHandleReferenceCode.HardPointer);
             }
+
+            if (FileHeader.Version >= DwgVersionId.R2000)
+            {
+                // block headers track the inserts that reference them
+                var insertsByBlockHeader = new Dictionary<DwgBlockHeader, List<DwgHandleReference>>();
+                foreach (var blockHeader in BlockHeaders.Values)
+                {
+                    insertsByBlockHeader[blockHeader] = blockHeader._insertHandleReferences;
+                    blockHeader._insertHandleReferences.Clear();
+                }
+
+                foreach (var blockHeader in BlockHeaders.Values)
+                {
+                    foreach (var entity in blockHeader.Entities)
+                    {
+                        var referencedBlockHeader = entity switch
+                        {
+                            DwgInsert insert => insert.BlockHeader,
+                            DwgMInsert minsert => minsert.BlockHeader,
+                            _ => null,
+                        };
+                        if (referencedBlockHeader is not null && insertsByBlockHeader.TryGetValue(referencedBlockHeader, out var insertHandleReferences))
+                        {
+                            insertHandleReferences.Add(entity.MakeHandleReference(DwgHandleReferenceCode.HardPointer));
+                        }
+                    }
+                }
+            }
         }
 
         private void EnsureObjectMemberships()

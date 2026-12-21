@@ -16,6 +16,45 @@ namespace IxMilia.Dwg.Objects
         public bool IsModelSpaceBlock => string.Compare(Name, ModelSpaceBlockName, StringComparison.OrdinalIgnoreCase) == 0;
         public bool IsPaperSpaceBlock => string.Compare(Name, PaperSpaceBlockName, StringComparison.OrdinalIgnoreCase) == 0;
 
+        /// <summary>
+        /// The block description (R2000+).
+        /// </summary>
+        public string Description { get; set; } = string.Empty;
+
+        /// <summary>
+        /// The raw preview image data (R2000+).
+        /// </summary>
+        public byte[] PreviewData { get; set; } = new byte[0];
+
+        internal int _insertCount;
+
+        private void ReadR2000BlockData(BitReader reader, DwgVersionId version)
+        {
+            _insertCount = 0;
+            while (reader.Read_RC() != 0)
+            {
+                _insertCount++;
+            }
+
+            Description = reader.Read_T();
+            var previewSize = reader.Read_BL();
+            PreviewData = reader.Read_Bytes(previewSize);
+        }
+
+        private void WriteR2000BlockData(BitWriter writer, DwgVersionId version)
+        {
+            _insertCount = _insertHandleReferences.Count;
+            for (int i = 0; i < _insertCount; i++)
+            {
+                writer.Write_RC(1);
+            }
+
+            writer.Write_RC(0);
+            writer.Write_T(Description);
+            writer.Write_BL(PreviewData.Length);
+            writer.Write_Bytes(PreviewData);
+        }
+
         public DwgBlockHeader(string name)
             : this()
         {

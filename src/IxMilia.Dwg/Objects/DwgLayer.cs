@@ -7,6 +7,39 @@ namespace IxMilia.Dwg.Objects
     {
         public DwgLineType LineType { get; set; }
 
+        /// <summary>
+        /// Whether the layer is plotted (R2000+).
+        /// </summary>
+        public bool IsPlotted { get; set; } = true;
+
+        /// <summary>
+        /// The layer line weight (R2000+).
+        /// </summary>
+        public DwgLineWeight LineWeight { get; set; } = DwgLineWeight.Default;
+
+        private void ReadR2000Values(BitReader reader, DwgVersionId version)
+        {
+            var values = reader.Read_BS();
+            IsFrozen = (values & 0x01) != 0;
+            IsOn = (values & 0x02) != 0;
+            IsFrozenInNew = (values & 0x04) != 0;
+            IsLocked = (values & 0x08) != 0;
+            IsPlotted = (values & 0x10) != 0;
+            LineWeight = Converters.LineWeight((values & 0x03E0) >> 5);
+        }
+
+        private void WriteR2000Values(BitWriter writer, DwgVersionId version)
+        {
+            var values = 0;
+            if (IsFrozen) values |= 0x01;
+            if (IsOn) values |= 0x02;
+            if (IsFrozenInNew) values |= 0x04;
+            if (IsLocked) values |= 0x08;
+            if (IsPlotted) values |= 0x10;
+            values |= Converters.LineWeight(LineWeight) << 5;
+            writer.Write_BS((short)values);
+        }
+
         internal override IEnumerable<DwgObject> ChildItems
         {
             get

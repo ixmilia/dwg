@@ -804,8 +804,10 @@
     <Property Name="HasAttributes" Type="bool" BinaryType="B" DefaultValue="false" />
     <Property Name="IsXRef" Type="bool" BinaryType="B" DefaultValue="false" />
     <Property Name="IsOverlaidXref" Type="bool" BinaryType="B" DefaultValue="false" />
+    <Property Name="IsUnloadedXRef" Type="bool" BinaryType="B" DefaultValue="false" MinVersion="R2000" />
     <Property Name="BasePoint" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
     <Property Name="PathName" Type="string" BinaryType="T" DefaultValue="string.Empty" />
+    <Custom Name="R2000BlockData" MinVersion="R2000" />
     <ObjectSizeEnd />
 
     <!-- handles -->
@@ -817,6 +819,8 @@
     <Property Name="_firstEntityHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" ReadCondition="!IsXRef &amp;&amp; !IsOverlaidXref" WriteCondition="!IsXRef &amp;&amp; !IsOverlaidXref" />
     <Property Name="_lastEntityHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" ReadCondition="!IsXRef &amp;&amp; !IsOverlaidXref" WriteCondition="!IsXRef &amp;&amp; !IsOverlaidXref" />
     <Property Name="EndBlockEntityHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" Accessibility="internal" />
+    <Property Name="_insertHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" ReadCount="_insertCount" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="LayoutHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
   </Object>
   <!--
 
@@ -842,10 +846,11 @@
     <Property Name="_64flag" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
     <Property Name="_xrefIndex" Type="short" BinaryType="BS" DefaultValue="0" Accessibility="internal" />
     <Property Name="_isDependentOnXRef" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
-    <Property Name="IsFrozen" Type="bool" BinaryType="B" DefaultValue="false" />
-    <Property Name="IsOn" Type="bool" BinaryType="B" DefaultValue="false" />
-    <Property Name="IsFrozenInNew" Type="bool" BinaryType="B" DefaultValue="false" />
-    <Property Name="IsLocked" Type="bool" BinaryType="B" DefaultValue="false" />
+    <Property Name="IsFrozen" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
+    <Property Name="IsOn" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
+    <Property Name="IsFrozenInNew" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
+    <Property Name="IsLocked" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
+    <Custom Name="R2000Values" MinVersion="R2000" />
     <Property Name="Color" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.FromIndex(7)" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" />
     <ObjectSizeEnd />
 
@@ -854,6 +859,7 @@
     <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_nullHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" SkipCreation="true" />
+    <Property Name="PlotStyleHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
     <Property Name="_lineTypeHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0)" Accessibility="internal" />
   </Object>
   <!--
@@ -991,7 +997,14 @@
     <Property Name="FrontClip" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="BackClip" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="_viewModeBits" Type="int" BinaryType="4B" DefaultValue="0" Accessibility="internal" />
+    <Property Name="RenderMode" Type="byte" BinaryType="RC" DefaultValue="0" MinVersion="R2000" />
     <Property Name="IsInPaperSpace" Type="bool" BinaryType="B" DefaultValue="false" />
+    <Property Name="IsUCSAssociated" Type="bool" BinaryType="B" DefaultValue="false" MinVersion="R2000" />
+    <Property Name="UCSOrigin" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" MinVersion="R2000" />
+    <Property Name="UCSXAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.XAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" MinVersion="R2000" />
+    <Property Name="UCSYAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.YAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" MinVersion="R2000" />
+    <Property Name="UCSElevation" Type="double" BinaryType="BD" DefaultValue="0.0" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" MinVersion="R2000" />
+    <Property Name="UCSOrthographicViewType" Type="short" BinaryType="BS" DefaultValue="0" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" MinVersion="R2000" />
     <ObjectSizeEnd />
 
     <!-- handles -->
@@ -999,6 +1012,8 @@
     <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_nullHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" SkipCreation="true" />
+    <Property Name="BaseUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" Accessibility="internal" />
+    <Property Name="NamedUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" ReadCondition="IsUCSAssociated" WriteCondition="IsUCSAssociated" Accessibility="internal" />
   </Object>
   <!--
 
@@ -1027,6 +1042,9 @@
     <Property Name="Origin" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
     <Property Name="XDirection" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.XAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="YDirection" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.YAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" MinVersion="R2000" />
+    <Property Name="OrthographicViewType" Type="short" BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
+    <Property Name="OrthographicType" Type="short" BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
     <ObjectSizeEnd />
 
     <!-- handles -->
@@ -1034,6 +1052,8 @@
     <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_nullHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" SkipCreation="true" />
+    <Property Name="BaseUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="NamedUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
   </Object>
   <!--
 
@@ -1069,6 +1089,7 @@
     <Property Name="FrontClip" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="BackClip" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="_viewModeBits" Type="int" BinaryType="4B" DefaultValue="0" Accessibility="internal" />
+    <Property Name="RenderMode" Type="byte" BinaryType="RC" DefaultValue="0" MinVersion="R2000" />
     <Property Name="LowerLeft" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="UpperRight" Type="DwgPoint" BinaryType="2RD" DefaultValue="new DwgPoint(1.0, 1.0, 0.0)" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="UCSFollow" Type="bool" BinaryType="B" DefaultValue="false" />
@@ -1083,6 +1104,13 @@
     <Property Name="SnapRotation" Type="short" BinaryType="BS" DefaultValue="0" />
     <Property Name="SnapBase" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="SnapSpacing" Type="DwgVector" BinaryType="2RD" DefaultValue="new DwgVector(0.5, 0.5, 0.0)" ReadConverter="Converters.DoubleVector({0})" WriteConverter="Converters.DoubleVector({0})" />
+    <Property Name="IsUCSAtOrigin" Type="bool" BinaryType="B" DefaultValue="true" MinVersion="R2000" />
+    <Property Name="IsUCSPerViewPort" Type="bool" BinaryType="B" DefaultValue="true" MinVersion="R2000" />
+    <Property Name="UCSOrigin" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" MinVersion="R2000" />
+    <Property Name="UCSXAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.XAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" MinVersion="R2000" />
+    <Property Name="UCSYAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.YAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" MinVersion="R2000" />
+    <Property Name="UCSElevation" Type="double" BinaryType="BD" DefaultValue="0.0" MinVersion="R2000" />
+    <Property Name="UCSOrthographicViewType" Type="short" BinaryType="BS" DefaultValue="0" MinVersion="R2000" />
     <ObjectSizeEnd />
 
     <!-- handles -->
@@ -1090,6 +1118,8 @@
     <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_nullHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" SkipCreation="true" />
+    <Property Name="NamedUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="BaseUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
   </Object>
   <!--
 
@@ -1148,60 +1178,119 @@
     <Property Name="_64flag" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
     <Property Name="_xrefIndex" Type="short" BinaryType="BS" DefaultValue="0" Accessibility="internal" />
     <Property Name="_isDependentOnXRef" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
-    <Property Name="GenerateDimensionTolerances" Type="bool" BinaryType="B" DefaultValue="false" Code="71" XDataConversion="{0} != 0" HeaderVariable="DIMTOL" Comment="Dimension tolerances generated." />
-    <Property Name="GenerateDimensionLimits" Type="bool" BinaryType="B" DefaultValue="false" Code="72" XDataConversion="{0} != 0" HeaderVariable="DIMLIM" Comment="Dimension limits generated." />
-    <Property Name="DimensionTextInsideHorizontal" Type="bool" BinaryType="B" DefaultValue="true" Code="73" XDataConversion="{0} != 0" HeaderVariable="DIMTIH" Comment="Text inside horizontal." />
-    <Property Name="DimensionTextOutsideHorizontal" Type="bool" BinaryType="B" DefaultValue="true" Code="74" XDataConversion="{0} != 0" HeaderVariable="DIMTOH" Comment="Text outside horizontal." />
-    <Property Name="SuppressFirstDimensionExtensionLine" Type="bool" BinaryType="B" DefaultValue="false" Code="75" XDataConversion="{0} != 0" HeaderVariable="DIMSE1" Comment="Suppression of first extension line." />
-    <Property Name="SuppressSecondDimensionExtensionLine" Type="bool" BinaryType="B" DefaultValue="false" Code="76" XDataConversion="{0} != 0" HeaderVariable="DIMSE2" Comment="Suppression of second extension line." />
-    <Property Name="UseAlternateDimensioning" Type="bool" BinaryType="B" DefaultValue="false" Code="170" XDataConversion="{0} != 0" HeaderVariable="DIMALT" Comment="Alternate unit dimensioning performed." />
-    <Property Name="ForceDimensionLineExtensionsOutsideIfTextIs" Type="bool" BinaryType="B" DefaultValue="false" Code="172" XDataConversion="{0} != 0" HeaderVariable="DIMTOFL" Comment="If text is outside extensions, force line extensions between extensions." />
-    <Property Name="UseSeparateArrowBlocksForDimensions" Type="bool" BinaryType="B" DefaultValue="false" Code="173" XDataConversion="{0} != 0" HeaderVariable="DIMSAH" Comment="Use separate arrow blocks." />
-    <Property Name="ForceDimensionTextInsideExtensions" Type="bool" BinaryType="B" DefaultValue="false" Code="174" XDataConversion="{0} != 0" HeaderVariable="DIMTIX" Comment="Force text inside extensions." />
-    <Property Name="SuppressOutsideExtensionDimensionLines" Type="bool" BinaryType="B" DefaultValue="false" Code="175" XDataConversion="{0} != 0" HeaderVariable="DIMSOXD" Comment="Suppress outside-extensions dimension lines." />
-    <Property Name="AlternateDimensioningDecimalPlaces" Type="short" BinaryType="RC" DefaultValue="2" WriteConverter="(byte){0}" Code="171" HeaderVariable="DIMALTD" Comment="Alternate unit decimal places." />
-    <Property Name="DimensionUnitZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="78" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMZIN" Comment="Controls suppression of zeros for primary unit values." />
-    <Property Name="DIMSD1" Type="bool" BinaryType="B" DefaultValue="false" Code="281" XDataConversion="{0} != 0" HeaderVariable="DIMSD1" Comment="This appears to be identical to DIMSE1." />
-    <Property Name="DIMSD2" Type="bool" BinaryType="B" DefaultValue="false" Code="282" XDataConversion="{0} != 0" HeaderVariable="DIMSD2" Comment="This appears to be identical to DIMSE2." />
-    <Property Name="DimensionToleranceVerticalJustification" Type="DwgJustification" BinaryType="RC" DefaultValue="DwgJustification.Middle" Code="283" ReadConverter="(DwgJustification){0}" WriteConverter="(byte){0}" HeaderVariable="DIMTOLJ" Comment="Vertical justification for tolerance values." />
-    <Property Name="DimensionTextJustification" Type="DwgDimensionTextJustification" BinaryType="RC" DefaultValue="DwgDimensionTextJustification.AboveLineCenter" Code="280" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(byte){0}" HeaderVariable="DIMJUST" Comment="Horizontal dimension text position." />
-    <Property Name="DimensionTextAndArrowPlacement" Type="DwgDimensionFit" BinaryType="RC" DefaultValue="DwgDimensionFit.TextAndArrowsOutsideLines" Code="287" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(byte){0}" HeaderVariable="DIMFIT" Comment="Placement of text and arrowheads." />
-    <Property Name="DimensionCursorControlsTextPosition" Type="bool" BinaryType="B" DefaultValue="false" Code="288" XDataConversion="{0} != 0" HeaderVariable="DIMUPT" Comment="Cursor functionality for user-positioned text." />
-    <Property Name="DimensionToleranceZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="284" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMTZIN" Comment="Controls suppression of zeros for tolerance values." />
-    <Property Name="AlternateDimensioningZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="285" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMALTZ" Comment="Controls suppression of zeros for alternate unit dimension values." />
-    <Property Name="AlternateDimensioningToleranceZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="286" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMALTTZ" Comment="Controls suppression of zeros for alternate tolerance values." />
-    <Property Name="TextAboveDimensionLine" Type="bool" BinaryType="RC" DefaultValue="false" Code="77" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" XDataConversion="{0} != 0" HeaderVariable="DIMTAD" Comment="Text above dimension line." />
-    <Property Name="DimensionUnitFormat" Type="DwgUnitFormat" BinaryType="BS" DefaultValue="DwgUnitFormat.Decimal" Code="270" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMUNIT" Comment="Units format for all dimension style family members except angular." />
-    <Property Name="DimensioningAngleFormat" Type="DwgAngleFormat" BinaryType="BS" DefaultValue="DwgAngleFormat.DecimalDegrees" Code="275" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMAUNIT" Comment="Angle format for angular dimensions." />
-    <Property Name="DimensionUnitToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="4" Code="271" HeaderVariable="DIMDEC" Comment="Number of decimal places for the tolerance values of a primary units dimension." />
-    <Property Name="DimensionToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="4" Code="272" HeaderVariable="DIMTDEC" Comment="Number of decimal places to display the tolerance values." />
-    <Property Name="AlternateDimensioningUnits" Type="DwgUnitFormat" BinaryType="BS" DefaultValue="DwgUnitFormat.Decimal" Code="273" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMALTU" Comment="Units format for alternate units of all dimension style family members except angular." />
-    <Property Name="AlternateDimensioningToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="2" Code="274" HeaderVariable="DIMALTTD" Comment="Number of decimal places for tolerance values of an alternate units dimension." />
-    <Property Name="DimensioningScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="40" HeaderVariable="DIMSCALE" Comment="Overall dimensioning scale factor." />
-    <Property Name="DimensioningArrowSize" Type="double" BinaryType="BD" DefaultValue="0.18" Code="41" HeaderVariable="DIMASZ" Comment="Dimensioning arrow size." />
-    <Property Name="DimensionExtensionLineOffset" Type="double" BinaryType="BD" DefaultValue="0.0625" Code="42" HeaderVariable="DIMEXO" Comment="Extension line offset." />
-    <Property Name="DimensionLineIncrement" Type="double" BinaryType="BD" DefaultValue="0.38" Code="43" HeaderVariable="DIMDLI" Comment="Dimension line increment." />
-    <Property Name="DimensionExtensionLineExtension" Type="double" BinaryType="BD" DefaultValue="0.18" Code="44" HeaderVariable="DIMEXE" Comment="Extension line extension." />
-    <Property Name="DimensionDistanceRoundingValue" Type="double" BinaryType="BD" DefaultValue="0.0" Code="45" HeaderVariable="DIMRND" Comment="Rounding value for dimension distances." />
-    <Property Name="DimensionLineExtension" Type="double" BinaryType="BD" DefaultValue="0.0" Code="46" HeaderVariable="DIMDLE" Comment="Dimension line extension." />
-    <Property Name="DimensionPlusTolerance" Type="double" BinaryType="BD" DefaultValue="0.0" Code="47" HeaderVariable="DIMTP" Comment="Plus tolerance." />
-    <Property Name="DimensionMinusTolerance" Type="double" BinaryType="BD" DefaultValue="0.0" Code="48" HeaderVariable="DIMTM" Comment="Minus tolerance." />
-    <Property Name="DimensioningTextHeight" Type="double" BinaryType="BD" DefaultValue="0.18" Code="140" HeaderVariable="DIMTXT" Comment="Dimensioning text height." />
-    <Property Name="CenterMarkSize" Type="double" BinaryType="BD" DefaultValue="0.09" Code="141" HeaderVariable="DIMCEN" Comment="Center mark size." />
-    <Property Name="DimensioningTickSize" Type="double" BinaryType="BD" DefaultValue="0.0" Code="142" HeaderVariable="DIMTSZ" Comment="Dimensioning tick size." />
-    <Property Name="AlternateDimensioningScaleFactor" Type="double" BinaryType="BD" DefaultValue="25.4" Code="143" HeaderVariable="DIMALTF" Comment="Alternate unit scale factor." />
-    <Property Name="DimensionLinearMeasurementsScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="144" HeaderVariable="DIMLFAC" Comment="Linear measurements scale factor." />
-    <Property Name="DimensionVerticalTextPosition" Type="double" BinaryType="BD" DefaultValue="0.0" Code="145" HeaderVariable="DIMTVP" Comment="Text vertical position." />
-    <Property Name="DimensionToleranceDisplayScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="146" HeaderVariable="DIMTFAC" Comment="Dimension tolerance display factor." />
-    <Property Name="DimensionLineGap" Type="double" BinaryType="BD" DefaultValue="0.09" Code="147" HeaderVariable="DIMGAP" Comment="Dimension line gap." />
-    <Property Name="DimensioningSuffix" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="3" HeaderVariable="DIMPOST" Comment="General dimensioning suffix." />
-    <Property Name="AlternateDimensioningSuffix" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="4" HeaderVariable="DIMAPOST" Comment="Alternate dimensioning suffix." />
-    <Property Name="ArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="342" HeaderVariable="DIMBLK" Comment="Arrow block name." />
-    <Property Name="FirstArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="343" HeaderVariable="DIMBLK1" Comment="First arrow block name." />
-    <Property Name="SecondArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="344" HeaderVariable="DIMBLK2" Comment="Second arrow block name." />
-    <Property Name="DimensionLineColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="176" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRD" Comment="Dimension line color." />
-    <Property Name="DimensionExtensionLineColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="177" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRE" Comment="Dimension extension line color." />
-    <Property Name="DimensionTextColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="178" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRT" Comment="Dimension text color." />
+    <Property Name="GenerateDimensionTolerances" Type="bool" BinaryType="B" DefaultValue="false" Code="71" XDataConversion="{0} != 0" HeaderVariable="DIMTOL" Comment="Dimension tolerances generated." MaxVersion="R14" />
+    <Property Name="GenerateDimensionLimits" Type="bool" BinaryType="B" DefaultValue="false" Code="72" XDataConversion="{0} != 0" HeaderVariable="DIMLIM" Comment="Dimension limits generated." MaxVersion="R14" />
+    <Property Name="DimensionTextInsideHorizontal" Type="bool" BinaryType="B" DefaultValue="true" Code="73" XDataConversion="{0} != 0" HeaderVariable="DIMTIH" Comment="Text inside horizontal." MaxVersion="R14" />
+    <Property Name="DimensionTextOutsideHorizontal" Type="bool" BinaryType="B" DefaultValue="true" Code="74" XDataConversion="{0} != 0" HeaderVariable="DIMTOH" Comment="Text outside horizontal." MaxVersion="R14" />
+    <Property Name="SuppressFirstDimensionExtensionLine" Type="bool" BinaryType="B" DefaultValue="false" Code="75" XDataConversion="{0} != 0" HeaderVariable="DIMSE1" Comment="Suppression of first extension line." MaxVersion="R14" />
+    <Property Name="SuppressSecondDimensionExtensionLine" Type="bool" BinaryType="B" DefaultValue="false" Code="76" XDataConversion="{0} != 0" HeaderVariable="DIMSE2" Comment="Suppression of second extension line." MaxVersion="R14" />
+    <Property Name="UseAlternateDimensioning" Type="bool" BinaryType="B" DefaultValue="false" Code="170" XDataConversion="{0} != 0" HeaderVariable="DIMALT" Comment="Alternate unit dimensioning performed." MaxVersion="R14" />
+    <Property Name="ForceDimensionLineExtensionsOutsideIfTextIs" Type="bool" BinaryType="B" DefaultValue="false" Code="172" XDataConversion="{0} != 0" HeaderVariable="DIMTOFL" Comment="If text is outside extensions, force line extensions between extensions." MaxVersion="R14" />
+    <Property Name="UseSeparateArrowBlocksForDimensions" Type="bool" BinaryType="B" DefaultValue="false" Code="173" XDataConversion="{0} != 0" HeaderVariable="DIMSAH" Comment="Use separate arrow blocks." MaxVersion="R14" />
+    <Property Name="ForceDimensionTextInsideExtensions" Type="bool" BinaryType="B" DefaultValue="false" Code="174" XDataConversion="{0} != 0" HeaderVariable="DIMTIX" Comment="Force text inside extensions." MaxVersion="R14" />
+    <Property Name="SuppressOutsideExtensionDimensionLines" Type="bool" BinaryType="B" DefaultValue="false" Code="175" XDataConversion="{0} != 0" HeaderVariable="DIMSOXD" Comment="Suppress outside-extensions dimension lines." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningDecimalPlaces" Type="short" BinaryType="RC" DefaultValue="2" WriteConverter="(byte){0}" Code="171" HeaderVariable="DIMALTD" Comment="Alternate unit decimal places." MaxVersion="R14" />
+    <Property Name="DimensionUnitZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="78" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMZIN" Comment="Controls suppression of zeros for primary unit values." MaxVersion="R14" />
+    <Property Name="DIMSD1" Type="bool" BinaryType="B" DefaultValue="false" Code="281" XDataConversion="{0} != 0" HeaderVariable="DIMSD1" Comment="This appears to be identical to DIMSE1." MaxVersion="R14" />
+    <Property Name="DIMSD2" Type="bool" BinaryType="B" DefaultValue="false" Code="282" XDataConversion="{0} != 0" HeaderVariable="DIMSD2" Comment="This appears to be identical to DIMSE2." MaxVersion="R14" />
+    <Property Name="DimensionToleranceVerticalJustification" Type="DwgJustification" BinaryType="RC" DefaultValue="DwgJustification.Middle" Code="283" ReadConverter="(DwgJustification){0}" WriteConverter="(byte){0}" HeaderVariable="DIMTOLJ" Comment="Vertical justification for tolerance values." MaxVersion="R14" />
+    <Property Name="DimensionTextJustification" Type="DwgDimensionTextJustification" BinaryType="RC" DefaultValue="DwgDimensionTextJustification.AboveLineCenter" Code="280" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(byte){0}" HeaderVariable="DIMJUST" Comment="Horizontal dimension text position." MaxVersion="R14" />
+    <Property Name="DimensionTextAndArrowPlacement" Type="DwgDimensionFit" BinaryType="RC" DefaultValue="DwgDimensionFit.TextAndArrowsOutsideLines" Code="287" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(byte){0}" HeaderVariable="DIMFIT" Comment="Placement of text and arrowheads." MaxVersion="R14" />
+    <Property Name="DimensionCursorControlsTextPosition" Type="bool" BinaryType="B" DefaultValue="false" Code="288" XDataConversion="{0} != 0" HeaderVariable="DIMUPT" Comment="Cursor functionality for user-positioned text." MaxVersion="R14" />
+    <Property Name="DimensionToleranceZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="284" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMTZIN" Comment="Controls suppression of zeros for tolerance values." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="285" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMALTZ" Comment="Controls suppression of zeros for alternate unit dimension values." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningToleranceZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="RC" DefaultValue="DwgUnitZeroSuppression.SuppressZeroFeetAndZeroInches" Code="286" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(byte){0}" HeaderVariable="DIMALTTZ" Comment="Controls suppression of zeros for alternate tolerance values." MaxVersion="R14" />
+    <Property Name="TextAboveDimensionLine" Type="bool" BinaryType="RC" DefaultValue="false" Code="77" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" XDataConversion="{0} != 0" HeaderVariable="DIMTAD" Comment="Text above dimension line." MaxVersion="R14" />
+    <Property Name="DimensionUnitFormat" Type="DwgUnitFormat" BinaryType="BS" DefaultValue="DwgUnitFormat.Decimal" Code="270" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMUNIT" Comment="Units format for all dimension style family members except angular." MaxVersion="R14" />
+    <Property Name="DimensioningAngleFormat" Type="DwgAngleFormat" BinaryType="BS" DefaultValue="DwgAngleFormat.DecimalDegrees" Code="275" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMAUNIT" Comment="Angle format for angular dimensions." MaxVersion="R14" />
+    <Property Name="DimensionUnitToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="4" Code="271" HeaderVariable="DIMDEC" Comment="Number of decimal places for the tolerance values of a primary units dimension." MaxVersion="R14" />
+    <Property Name="DimensionToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="4" Code="272" HeaderVariable="DIMTDEC" Comment="Number of decimal places to display the tolerance values." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningUnits" Type="DwgUnitFormat" BinaryType="BS" DefaultValue="DwgUnitFormat.Decimal" Code="273" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" HeaderVariable="DIMALTU" Comment="Units format for alternate units of all dimension style family members except angular." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningToleranceDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="2" Code="274" HeaderVariable="DIMALTTD" Comment="Number of decimal places for tolerance values of an alternate units dimension." MaxVersion="R14" />
+    <Property Name="DimensioningScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="40" HeaderVariable="DIMSCALE" Comment="Overall dimensioning scale factor." MaxVersion="R14" />
+    <Property Name="DimensioningArrowSize" Type="double" BinaryType="BD" DefaultValue="0.18" Code="41" HeaderVariable="DIMASZ" Comment="Dimensioning arrow size." MaxVersion="R14" />
+    <Property Name="DimensionExtensionLineOffset" Type="double" BinaryType="BD" DefaultValue="0.0625" Code="42" HeaderVariable="DIMEXO" Comment="Extension line offset." MaxVersion="R14" />
+    <Property Name="DimensionLineIncrement" Type="double" BinaryType="BD" DefaultValue="0.38" Code="43" HeaderVariable="DIMDLI" Comment="Dimension line increment." MaxVersion="R14" />
+    <Property Name="DimensionExtensionLineExtension" Type="double" BinaryType="BD" DefaultValue="0.18" Code="44" HeaderVariable="DIMEXE" Comment="Extension line extension." MaxVersion="R14" />
+    <Property Name="DimensionDistanceRoundingValue" Type="double" BinaryType="BD" DefaultValue="0.0" Code="45" HeaderVariable="DIMRND" Comment="Rounding value for dimension distances." MaxVersion="R14" />
+    <Property Name="DimensionLineExtension" Type="double" BinaryType="BD" DefaultValue="0.0" Code="46" HeaderVariable="DIMDLE" Comment="Dimension line extension." MaxVersion="R14" />
+    <Property Name="DimensionPlusTolerance" Type="double" BinaryType="BD" DefaultValue="0.0" Code="47" HeaderVariable="DIMTP" Comment="Plus tolerance." MaxVersion="R14" />
+    <Property Name="DimensionMinusTolerance" Type="double" BinaryType="BD" DefaultValue="0.0" Code="48" HeaderVariable="DIMTM" Comment="Minus tolerance." MaxVersion="R14" />
+    <Property Name="DimensioningTextHeight" Type="double" BinaryType="BD" DefaultValue="0.18" Code="140" HeaderVariable="DIMTXT" Comment="Dimensioning text height." MaxVersion="R14" />
+    <Property Name="CenterMarkSize" Type="double" BinaryType="BD" DefaultValue="0.09" Code="141" HeaderVariable="DIMCEN" Comment="Center mark size." MaxVersion="R14" />
+    <Property Name="DimensioningTickSize" Type="double" BinaryType="BD" DefaultValue="0.0" Code="142" HeaderVariable="DIMTSZ" Comment="Dimensioning tick size." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningScaleFactor" Type="double" BinaryType="BD" DefaultValue="25.4" Code="143" HeaderVariable="DIMALTF" Comment="Alternate unit scale factor." MaxVersion="R14" />
+    <Property Name="DimensionLinearMeasurementsScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="144" HeaderVariable="DIMLFAC" Comment="Linear measurements scale factor." MaxVersion="R14" />
+    <Property Name="DimensionVerticalTextPosition" Type="double" BinaryType="BD" DefaultValue="0.0" Code="145" HeaderVariable="DIMTVP" Comment="Text vertical position." MaxVersion="R14" />
+    <Property Name="DimensionToleranceDisplayScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" Code="146" HeaderVariable="DIMTFAC" Comment="Dimension tolerance display factor." MaxVersion="R14" />
+    <Property Name="DimensionLineGap" Type="double" BinaryType="BD" DefaultValue="0.09" Code="147" HeaderVariable="DIMGAP" Comment="Dimension line gap." MaxVersion="R14" />
+    <Property Name="DimensioningSuffix" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="3" HeaderVariable="DIMPOST" Comment="General dimensioning suffix." MaxVersion="R14" />
+    <Property Name="AlternateDimensioningSuffix" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="4" HeaderVariable="DIMAPOST" Comment="Alternate dimensioning suffix." MaxVersion="R14" />
+    <Property Name="ArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="342" HeaderVariable="DIMBLK" Comment="Arrow block name." MaxVersion="R14" />
+    <Property Name="FirstArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="343" HeaderVariable="DIMBLK1" Comment="First arrow block name." MaxVersion="R14" />
+    <Property Name="SecondArrowBlockName" Type="string" BinaryType="T" DefaultValue="string.Empty" Code="344" HeaderVariable="DIMBLK2" Comment="Second arrow block name." MaxVersion="R14" />
+    <Property Name="DimensionLineColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="176" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRD" Comment="Dimension line color." MaxVersion="R14" />
+    <Property Name="DimensionExtensionLineColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="177" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRE" Comment="Dimension extension line color." MaxVersion="R14" />
+    <Property Name="DimensionTextColor" Type="DwgColor" BinaryType="BS" DefaultValue="DwgColor.ByBlock" Code="178" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" HeaderVariable="DIMCLRT" Comment="Dimension text color." MaxVersion="R14" />
+    <Property Name="DimensioningSuffix" Type="string" BinaryType="T" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningSuffix" Type="string" BinaryType="T" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensioningScaleFactor" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensioningArrowSize" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionExtensionLineOffset" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLineIncrement" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionExtensionLineExtension" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionDistanceRoundingValue" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLineExtension" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionPlusTolerance" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionMinusTolerance" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="GenerateDimensionTolerances" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="GenerateDimensionLimits" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionTextInsideHorizontal" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionTextOutsideHorizontal" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="SuppressFirstDimensionExtensionLine" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="SuppressSecondDimensionExtensionLine" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="TextAboveDimensionLine" Type="bool" BinaryType="BS" ReadConverter="Converters.BoolShort({0})" WriteConverter="Converters.BoolShort({0})" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionUnitZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="BS" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AngularDimensionZeroSuppression" Type="short" BinaryType="BS" DefaultValue="0" Code="79" HeaderVariable="DIMAZIN" MinVersion="R2000" Comment="Controls suppression of zeros for angular dimensions." />
+    <Property Name="DimensioningTextHeight" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="CenterMarkSize" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensioningTickSize" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningScaleFactor" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLinearMeasurementsScaleFactor" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionVerticalTextPosition" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionToleranceDisplayScaleFactor" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLineGap" Type="double" BinaryType="BD" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionAlternateRounding" Type="double" BinaryType="BD" DefaultValue="0.0" Code="148" HeaderVariable="DIMALTRND" MinVersion="R2000" Comment="Rounding of alternate units." />
+    <Property Name="UseAlternateDimensioning" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningDecimalPlaces" Type="short" BinaryType="BS" Duplicate="true" MinVersion="R2000" />
+    <Property Name="ForceDimensionLineExtensionsOutsideIfTextIs" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="UseSeparateArrowBlocksForDimensions" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="ForceDimensionTextInsideExtensions" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="SuppressOutsideExtensionDimensionLines" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLineColor" Type="DwgColor" BinaryType="BS" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionExtensionLineColor" Type="DwgColor" BinaryType="BS" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionTextColor" Type="DwgColor" BinaryType="BS" ReadConverter="DwgColor.FromRawValue({0})" WriteConverter="{0}.RawValue" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AngularDimensionDecimalPlaces" Type="short" BinaryType="BS" DefaultValue="0" Code="179" HeaderVariable="DIMADEC" MinVersion="R2000" Comment="Number of precision places displayed in angular dimensions." />
+    <Property Name="DimensionUnitToleranceDecimalPlaces" Type="short" BinaryType="BS" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionToleranceDecimalPlaces" Type="short" BinaryType="BS" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningUnits" Type="DwgUnitFormat" BinaryType="BS" ReadConverter="(DwgUnitFormat){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningToleranceDecimalPlaces" Type="short" BinaryType="BS" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensioningAngleFormat" Type="DwgAngleFormat" BinaryType="BS" ReadConverter="(DwgAngleFormat){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionFractionFormat" Type="short" BinaryType="BS" DefaultValue="0" Code="276" HeaderVariable="DIMFRAC" MinVersion="R2000" Comment="Fraction format when DIMLUNIT is set to Architectural or Fractional." />
+    <Property Name="DimensionLinearUnitFormat" Type="short" BinaryType="BS" DefaultValue="2" Code="277" HeaderVariable="DIMLUNIT" MinVersion="R2000" Comment="Unit format for all dimension types except angular." />
+    <Property Name="DimensionDecimalSeparator" Type="char" BinaryType="BS" DefaultValue="'.'" Code="278" ReadConverter="(char){0}" WriteConverter="(short){0}" XDataConversion="(char){0}" HeaderVariable="DIMDSEP" MinVersion="R2000" Comment="Single-character decimal separator used when creating dimensions whose unit format is decimal." />
+    <Property Name="DimensionTextMovement" Type="short" BinaryType="BS" DefaultValue="0" Code="279" HeaderVariable="DIMTMOVE" MinVersion="R2000" Comment="Dimension text movement rules." />
+    <Property Name="DimensionTextJustification" Type="DwgDimensionTextJustification" BinaryType="BS" ReadConverter="(DwgDimensionTextJustification){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DIMSD1" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DIMSD2" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionToleranceVerticalJustification" Type="DwgJustification" BinaryType="BS" ReadConverter="(DwgJustification){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionToleranceZeroSuppression" Type="DwgUnitZeroSuppression" BinaryType="BS" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="BS" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="AlternateDimensioningToleranceZeroSupression" Type="DwgUnitZeroSuppression" BinaryType="BS" ReadConverter="(DwgUnitZeroSuppression){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionCursorControlsTextPosition" Type="bool" BinaryType="B" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionTextAndArrowPlacement" Type="DwgDimensionFit" BinaryType="BS" ReadConverter="(DwgDimensionFit){0}" WriteConverter="(short){0}" Duplicate="true" MinVersion="R2000" />
+    <Property Name="DimensionLineWeight" Type="DwgLineWeight" BinaryType="BS" DefaultValue="DwgLineWeight.ByBlock" ReadConverter="(DwgLineWeight){0}" WriteConverter="(short){0}" HeaderVariable="DIMLWD" MinVersion="R2000" Comment="Dimension line lineweight." />
+    <Property Name="DimensionExtensionLineWeight" Type="DwgLineWeight" BinaryType="BS" DefaultValue="DwgLineWeight.ByBlock" ReadConverter="(DwgLineWeight){0}" WriteConverter="(short){0}" HeaderVariable="DIMLWE" MinVersion="R2000" Comment="Extension line lineweight." />
     <Property Name="_unknown" Type="bool" BinaryType="B" DefaultValue="false" />
     <ObjectSizeEnd />
 
@@ -1211,6 +1300,10 @@
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_nullHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" SkipCreation="true" />
     <Property Name="_dimensionTextStyleHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" Accessibility="internal" />
+    <Property Name="_leaderBlockHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="_arrowBlockHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="_firstArrowBlockHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
+    <Property Name="_secondArrowBlockHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" MinVersion="R2000" Accessibility="internal" />
   </Object>
   <!--
 

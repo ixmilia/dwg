@@ -410,6 +410,160 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(viewPort.NamedUCSHandleReference, rt.NamedUCSHandleReference);
         }
 
+        private static T RoundTripObject<T>(T obj) where T : DwgObject
+        {
+            obj.Handle = new DwgHandle(0x42);
+            var bytes = WriteRaw(obj, DwgVersionId.R2000);
+            return ParseRaw<T>(bytes, DwgVersionId.R2000);
+        }
+
+        [Fact]
+        public void LayerRoundTrip()
+        {
+            var layer = new DwgLayer() { Name = "layer", IsFrozen = true, IsOn = false, IsLocked = true, IsPlotted = false, LineWeight = DwgLineWeight.W035, Color = DwgColor.FromIndex(3) };
+            layer.PlotStyleHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x0F);
+            var rt = RoundTripObject(layer);
+            Assert.Equal("layer", rt.Name);
+            Assert.True(rt.IsFrozen);
+            Assert.False(rt.IsOn);
+            Assert.False(rt.IsFrozenInNew);
+            Assert.True(rt.IsLocked);
+            Assert.False(rt.IsPlotted);
+            Assert.Equal(DwgLineWeight.W035, rt.LineWeight);
+            Assert.Equal(DwgColor.FromIndex(3), rt.Color);
+            Assert.Equal(layer.PlotStyleHandleReference, rt.PlotStyleHandleReference);
+        }
+
+        [Fact]
+        public void BlockHeaderRoundTrip()
+        {
+            var blockHeader = new DwgBlockHeader() { Name = "block", Description = "description", PreviewData = new byte[] { 1, 2, 3 }, IsUnloadedXRef = true };
+            blockHeader._insertHandleReferences.Add(new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0x50));
+            blockHeader._insertHandleReferences.Add(new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0x51));
+            blockHeader.LayoutHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x52);
+            var rt = RoundTripObject(blockHeader);
+            Assert.Equal("block", rt.Name);
+            Assert.Equal("description", rt.Description);
+            Assert.Equal(new byte[] { 1, 2, 3 }, rt.PreviewData);
+            Assert.True(rt.IsUnloadedXRef);
+            Assert.Equal(blockHeader._insertHandleReferences, rt._insertHandleReferences);
+            Assert.Equal(blockHeader.LayoutHandleReference, rt.LayoutHandleReference);
+        }
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public void ViewRoundTrip(bool isUcsAssociated)
+        {
+            var view = new DwgView() { Name = "view", RenderMode = 2, IsInPaperSpace = true, IsUCSAssociated = isUcsAssociated, UCSOrigin = new DwgPoint(1.0, 2.0, 3.0), UCSOrthographicViewType = 3 };
+            view.BaseUCSHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x60);
+            var rt = RoundTripObject(view);
+            Assert.Equal(2, rt.RenderMode);
+            Assert.True(rt.IsInPaperSpace);
+            Assert.Equal(isUcsAssociated, rt.IsUCSAssociated);
+            Assert.Equal(isUcsAssociated ? view.UCSOrigin : DwgPoint.Origin, rt.UCSOrigin);
+            Assert.Equal(isUcsAssociated ? (short)3 : (short)0, rt.UCSOrthographicViewType);
+            Assert.Equal(isUcsAssociated ? view.BaseUCSHandleReference : new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0), rt.BaseUCSHandleReference);
+        }
+
+        [Fact]
+        public void UCSRoundTrip()
+        {
+            var ucs = new DwgUCS() { Name = "ucs", Elevation = 2.0, OrthographicViewType = 1, OrthographicType = 2 };
+            ucs.NamedUCSHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x61);
+            var rt = RoundTripObject(ucs);
+            Assert.Equal(2.0, rt.Elevation);
+            Assert.Equal(1, rt.OrthographicViewType);
+            Assert.Equal(2, rt.OrthographicType);
+            Assert.Equal(ucs.NamedUCSHandleReference, rt.NamedUCSHandleReference);
+        }
+
+        [Fact]
+        public void ViewPortRoundTrip()
+        {
+            var viewPort = new DwgViewPort() { Name = "*ACTIVE", RenderMode = 1, IsUCSAtOrigin = false, IsUCSPerViewPort = false, UCSXAxis = new DwgVector(0.0, 1.0, 0.0), UCSElevation = 4.0 };
+            viewPort.BaseUCSHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x62);
+            var rt = RoundTripObject(viewPort);
+            Assert.Equal(1, rt.RenderMode);
+            Assert.False(rt.IsUCSAtOrigin);
+            Assert.False(rt.IsUCSPerViewPort);
+            Assert.Equal(viewPort.UCSXAxis, rt.UCSXAxis);
+            Assert.Equal(4.0, rt.UCSElevation);
+            Assert.Equal(viewPort.BaseUCSHandleReference, rt.BaseUCSHandleReference);
+        }
+
+        [Fact]
+        public void DimStyleRoundTrip()
+        {
+            var dimStyle = new DwgDimStyle()
+            {
+                Name = "style",
+                DimensioningSuffix = "mm",
+                TextAboveDimensionLine = true,
+                DimensionUnitZeroSuppression = DwgUnitZeroSuppression.IncludeZeroFeetAndZeroInches,
+                AngularDimensionZeroSuppression = 3,
+                DimensionAlternateRounding = 0.5,
+                AlternateDimensioningDecimalPlaces = 300,
+                AngularDimensionDecimalPlaces = 2,
+                DimensionDecimalSeparator = ',',
+                DimensionLinearUnitFormat = 4,
+                DimensionTextJustification = DwgDimensionTextJustification.AboveLineCenteredOnSecondExtension,
+                DimensionTextAndArrowPlacement = DwgDimensionFit.MoveEitherForBestFit,
+                DimensionLineWeight = DwgLineWeight.W025,
+                DimensionExtensionLineWeight = DwgLineWeight.ByLayer,
+                DimensionTextColor = DwgColor.FromIndex(2),
+            };
+            dimStyle._arrowBlockHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x70);
+            var rt = RoundTripObject(dimStyle);
+            Assert.Equal("mm", rt.DimensioningSuffix);
+            Assert.True(rt.TextAboveDimensionLine);
+            Assert.Equal(DwgUnitZeroSuppression.IncludeZeroFeetAndZeroInches, rt.DimensionUnitZeroSuppression);
+            Assert.Equal(3, rt.AngularDimensionZeroSuppression);
+            Assert.Equal(0.5, rt.DimensionAlternateRounding);
+            Assert.Equal(300, rt.AlternateDimensioningDecimalPlaces);
+            Assert.Equal(2, rt.AngularDimensionDecimalPlaces);
+            Assert.Equal(',', rt.DimensionDecimalSeparator);
+            Assert.Equal(4, rt.DimensionLinearUnitFormat);
+            Assert.Equal(DwgDimensionTextJustification.AboveLineCenteredOnSecondExtension, rt.DimensionTextJustification);
+            Assert.Equal(DwgDimensionFit.MoveEitherForBestFit, rt.DimensionTextAndArrowPlacement);
+            Assert.Equal(DwgLineWeight.W025, rt.DimensionLineWeight);
+            Assert.Equal(DwgLineWeight.ByLayer, rt.DimensionExtensionLineWeight);
+            Assert.Equal(DwgColor.FromIndex(2), rt.DimensionTextColor);
+            Assert.Equal(dimStyle._arrowBlockHandleReference, rt._arrowBlockHandleReference);
+        }
+
+        [Fact]
+        public void DimStyleR2000ValuesFollowTheSpecOrder()
+        {
+            var dimStyle = new DwgDimStyle() { Name = "style", DimensioningSuffix = "post", AlternateDimensioningSuffix = "apost", DimensioningScaleFactor = 2.0 };
+            dimStyle.Handle = new DwgHandle(0x42);
+            var reader = new BitReader(WriteRaw(dimStyle, DwgVersionId.R2000));
+            reader.Read_MS();
+            reader.Read_BS(); // type
+            reader.Read_RL(); // object size
+            reader.Read_H(); // handle
+            Assert.Equal(0, reader.Read_BS()); // no xdata
+            Assert.Equal(0, reader.Read_BL()); // reactors
+            Assert.Equal("style", reader.Read_T());
+            reader.Read_B(); // 64-flag
+            reader.Read_BS(); // xref index
+            reader.Read_B(); // xdep
+            Assert.Equal("post", reader.Read_T());
+            Assert.Equal("apost", reader.Read_T());
+            Assert.Equal(2.0, reader.Read_BD());
+        }
+
+        [Fact]
+        public void R14DimStyleIsUnchanged()
+        {
+            // the R14 layout ends with the colors and does not include any of the R2000 values
+            var dimStyle = new DwgDimStyle() { Name = "style", AngularDimensionZeroSuppression = 3, DimensionLineWeight = DwgLineWeight.W025 };
+            dimStyle.Handle = new DwgHandle(0x42);
+            var r14 = ParseRaw<DwgDimStyle>(WriteRaw(dimStyle, DwgVersionId.R14), DwgVersionId.R14);
+            Assert.Equal(0, r14.AngularDimensionZeroSuppression);
+            Assert.Equal(DwgLineWeight.ByBlock, r14.DimensionLineWeight);
+        }
+
         [Theory]
         [InlineData(1.0, 1.0, 1.0, 3)]
         [InlineData(2.0, 2.0, 2.0, 2)]
