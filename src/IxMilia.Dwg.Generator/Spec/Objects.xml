@@ -1103,7 +1103,7 @@
     <Property Name="IsSnapOn" Type="bool" BinaryType="B" DefaultValue="false" />
     <Property Name="SnapStyle" Type="bool" BinaryType="B" DefaultValue="false" />
     <Property Name="SnapIsoPair" Type="short" BinaryType="BS" DefaultValue="0" />
-    <Property Name="SnapRotation" Type="short" BinaryType="BS" DefaultValue="0" />
+    <Property Name="SnapRotation" Type="double" BinaryType="BD" DefaultValue="0.0" />
     <Property Name="SnapBase" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
     <Property Name="SnapSpacing" Type="DwgVector" BinaryType="2RD" DefaultValue="new DwgVector(0.5, 0.5, 0.0)" ReadConverter="Converters.DoubleVector({0})" WriteConverter="Converters.DoubleVector({0})" />
     <Property Name="IsUCSAtOrigin" Type="bool" BinaryType="B" DefaultValue="true" MinVersion="R2000" />

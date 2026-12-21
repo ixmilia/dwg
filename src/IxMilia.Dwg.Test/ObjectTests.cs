@@ -82,6 +82,18 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(roundTripped.MLineStyleDictionary.Handle, mlineStyle.ResolveHandleReference(mlineStyle._parentHandleReference));
         }
 
+        [Theory]
+        [InlineData(DwgVersionId.R13)]
+        [InlineData(DwgVersionId.R14)]
+        public void RoundTripViewPortSnapRotation(DwgVersionId version)
+        {
+            var drawing = new DwgDrawing();
+            drawing.FileHeader.Version = version;
+            drawing.ViewPorts.Add(new DwgViewPort() { Name = "the-viewport", SnapRotation = 0.25 });
+            var roundTripped = RoundTrip(drawing);
+            Assert.Equal(0.25, roundTripped.ViewPorts["the-viewport"].SnapRotation);
+        }
+
         [Fact]
         public void RoundTripIdBuffer()
         {

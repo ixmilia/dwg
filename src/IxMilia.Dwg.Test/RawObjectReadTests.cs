@@ -1810,7 +1810,7 @@ namespace IxMilia.Dwg.Test
             Assert.False(v.IsSnapOn);
             Assert.False(v.SnapStyle);
             Assert.Equal(0x00, v.SnapIsoPair);
-            Assert.Equal(0, v.SnapRotation);
+            Assert.Equal(0.0, v.SnapRotation);
             Assert.Equal(DwgPoint.Origin, v.SnapBase);
             Assert.Equal(new DwgVector(0.5, 0.5, 0.0), v.SnapSpacing);
             Assert.Equal(new DwgHandle(0x08), v.ResolveHandleReference(v.ViewPortControlHandleReference));
