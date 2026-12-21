@@ -725,7 +725,7 @@
     <Property Name="_unknownBit1" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
     <Property Name="AnnotationType" Type="DwgAnnotationType" BinaryType="BS" DefaultValue="DwgAnnotationType.MText" ReadConverter="(DwgAnnotationType){0}" WriteConverter="(short){0}" />
     <Property Name="PathType" Type="short" BinaryType="BS" DefaultValue="0" />
-    <Property Name="_pointCount" Type="int" BinaryType="BS" R2000BinaryType="BL" DefaultValue="0" WriteConverter="(short){0}" Accessibility="internal" />
+    <Property Name="_pointCount" Type="int" BinaryType="BL" DefaultValue="0" Accessibility="internal" />
     <Property Name="Points" Type="DwgPoint" BinaryType="3BD" DefaultValue="new List&lt;DwgPoint&gt;()" ReadCount="_pointCount" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
     <Property Name="EndPointProjection" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.Zero" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
     <Property Name="Extrusion" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.ZAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
