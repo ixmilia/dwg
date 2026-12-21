@@ -734,6 +734,119 @@ namespace IxMilia.Dwg.Test
             }
         }
 
+        [Fact]
+        public void LayoutRoundTrip()
+        {
+            var layout = new DwgLayout()
+            {
+                PageSetupName = "setup",
+                PaperSize = "ANSI_A",
+                PaperWidth = 279.4,
+                PlotOrigin = new DwgPoint(1.0, 2.0, 0.0),
+                PlotViewName = "view",
+                CurrentStyleSheet = "acad.ctb",
+                Name = "layout",
+                TabOrder = 3,
+                UCSOrigin = new DwgPoint(1.0, 2.0, 3.0),
+                MaximumLimits = new DwgPoint(10.0, 20.0, 0.0),
+                InsertionBasePoint = new DwgPoint(4.0, 5.0, 6.0),
+                MaximumExtents = new DwgPoint(7.0, 8.0, 9.0),
+            };
+            layout._blockHeaderHandleReference = new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0x50);
+            layout._lastActiveViewPortHandleReference = new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0x51);
+            layout.NamedUCSHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x52);
+            var rt = RoundTripClassObject(layout, "LAYOUT");
+            Assert.Equal("setup", rt.PageSetupName);
+            Assert.Equal("none_device", rt.PrinterOrConfigurationFile);
+            Assert.Equal("ANSI_A", rt.PaperSize);
+            Assert.Equal(279.4, rt.PaperWidth);
+            Assert.Equal(new DwgPoint(1.0, 2.0, 0.0), rt.PlotOrigin);
+            Assert.Equal("view", rt.PlotViewName);
+            Assert.Equal("acad.ctb", rt.CurrentStyleSheet);
+            Assert.Equal("layout", rt.Name);
+            Assert.Equal(3, rt.TabOrder);
+            Assert.Equal(new DwgPoint(1.0, 2.0, 3.0), rt.UCSOrigin);
+            Assert.Equal(new DwgPoint(10.0, 20.0, 0.0), rt.MaximumLimits);
+            Assert.Equal(new DwgPoint(4.0, 5.0, 6.0), rt.InsertionBasePoint);
+            Assert.Equal(new DwgPoint(7.0, 8.0, 9.0), rt.MaximumExtents);
+            Assert.Equal(layout._blockHeaderHandleReference, rt._blockHeaderHandleReference);
+            Assert.Equal(layout._lastActiveViewPortHandleReference, rt._lastActiveViewPortHandleReference);
+            Assert.Equal(layout.NamedUCSHandleReference, rt.NamedUCSHandleReference);
+        }
+
+        [Fact]
+        public void DictionaryWithDefaultRoundTrip()
+        {
+            var dictionary = new DwgDictionaryWithDefault() { DuplicateRecordCloning = 2, IsHardOwner = true };
+            dictionary._defaultEntryHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x60);
+            var rt = RoundTripClassObject(dictionary, "ACDBDICTIONARYWDFLT");
+            Assert.Equal(2, rt.DuplicateRecordCloning);
+            Assert.True(rt.IsHardOwner);
+            Assert.Equal(dictionary._defaultEntryHandleReference, rt._defaultEntryHandleReference);
+        }
+
+        [Fact]
+        public void LayoutsAndPlotStylesAreCreatedForR2000()
+        {
+            var drawing = new DwgDrawing();
+            var rt = SaveAndLoadR2000(drawing);
+
+            var modelLayout = rt.ModelSpaceBlockRecord.Layout;
+            Assert.NotNull(modelLayout);
+            Assert.Equal(DwgLayout.ModelLayoutName, modelLayout.Name);
+            Assert.Same(rt.ModelSpaceBlockRecord, modelLayout.BlockHeader);
+
+            var paperLayout = rt.PaperSpaceBlockRecord.Layout;
+            Assert.NotNull(paperLayout);
+            Assert.Equal(DwgLayout.DefaultPaperLayoutName, paperLayout.Name);
+            Assert.Equal(1, paperLayout.TabOrder);
+            Assert.Same(rt.PaperSpaceBlockRecord, paperLayout.BlockHeader);
+
+            var layouts = Assert.IsType<DwgDictionary>(rt.NamedObjectDictionary["ACAD_LAYOUT"]);
+            Assert.Same(modelLayout, layouts[DwgLayout.ModelLayoutName]);
+            Assert.Same(paperLayout, layouts[DwgLayout.DefaultPaperLayoutName]);
+
+            var plotStyleNames = Assert.IsType<DwgDictionaryWithDefault>(rt.NamedObjectDictionary["ACAD_PLOTSTYLENAME"]);
+            var normal = Assert.IsType<DwgPlaceHolder>(plotStyleNames["Normal"]);
+            Assert.Same(normal, plotStyleNames.DefaultEntry);
+            Assert.Same(normal, rt.CurrentLayer.PlotStyle);
+            Assert.Equal(plotStyleNames.Handle, new DwgHandle(rt.Variables.PlotStyleNameDictionaryHandle.HandleOrOffset));
+            Assert.Equal(layouts.Handle, new DwgHandle(rt.Variables.LayoutDictionaryHandle.HandleOrOffset));
+
+            // saving again doesn't add more layouts or plot styles
+            var rt2 = SaveAndLoadR2000(rt);
+            Assert.Equal(new[] { DwgLayout.DefaultPaperLayoutName, DwgLayout.ModelLayoutName }, ((DwgDictionary)rt2.NamedObjectDictionary["ACAD_LAYOUT"]).Keys.OrderBy(k => k));
+            Assert.Single((DwgDictionaryWithDefault)rt2.NamedObjectDictionary["ACAD_PLOTSTYLENAME"]);
+        }
+
+        [Fact]
+        public void LayoutsAreNotCreatedForR14()
+        {
+            var drawing = new DwgDrawing();
+            SnapshotTests.PrepareForSnapshot(drawing, DwgVersionId.R14);
+            using (var ms = new MemoryStream())
+            {
+                drawing.Save(ms);
+            }
+
+            Assert.Null(drawing.ModelSpaceBlockRecord.Layout);
+            Assert.Empty((DwgDictionary)drawing.NamedObjectDictionary["ACAD_LAYOUT"]);
+            Assert.False(drawing.NamedObjectDictionary.ContainsKey("ACAD_PLOTSTYLENAME"));
+        }
+
+        [Fact]
+        public void R14FileCanBeResavedAsR2000()
+        {
+            var drawing = DwgDrawing.Load(Path.Combine("Drawings", "R14.dwg"));
+            var expectedTypes = drawing.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()).ToList();
+            var expectedLayers = drawing.Layers.Keys.OrderBy(k => k).ToList();
+            var rt = SaveAndLoadR2000(drawing);
+            Assert.Equal(expectedTypes, rt.ModelSpaceBlockRecord.Entities.Select(e => e.GetType()));
+            Assert.Equal(expectedLayers, rt.Layers.Keys.OrderBy(k => k));
+            Assert.NotNull(rt.ModelSpaceBlockRecord.Layout);
+            Assert.NotNull(rt.PaperSpaceBlockRecord.Layout);
+        }
+
         [Theory]
         [InlineData(1.0, 1.0, 1.0, 3)]
         [InlineData(2.0, 2.0, 2.0, 2)]

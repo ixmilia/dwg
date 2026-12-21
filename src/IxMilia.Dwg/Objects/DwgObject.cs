@@ -123,7 +123,7 @@ namespace IxMilia.Dwg.Objects
 
                     var className = theClass.DxfClassName;
                     var dynamicTypeCode = DwgObjectTypeExtensions.TypeCodeFromClassName(className);
-                    if (!dynamicTypeCode.HasValue)
+                    if (!dynamicTypeCode.HasValue || !((DwgObjectType)dynamicTypeCode.GetValueOrDefault()).IsSupportedInVersion(version))
                     {
                         // unknown dynamic object type
                         return null;

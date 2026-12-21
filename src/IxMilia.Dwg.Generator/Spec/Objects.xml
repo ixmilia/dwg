@@ -676,7 +676,7 @@
   Dictionary
 
   -->
-  <Object Name="Dictionary" Value="0x2A" IsEntity="false">
+  <Object Name="Dictionary" Value="0x2A" IsEntity="false" BaseClass="DwgDictionaryBase">
     <Property Name="_entityCount" Type="short" BinaryType="BS" R2000BinaryType="BL" DefaultValue="0" ReadConverter="(short){0}" SkipCreation="true" />
     <Property Name="_unknown" Type="byte" BinaryType="RC" DefaultValue="0" Accessibility="private" ReadCondition="version == DwgVersionId.R14" WriteCondition="version == DwgVersionId.R14" />
     <Property Name="DuplicateRecordCloning" Type="short" BinaryType="BS" DefaultValue="1" MinVersion="R2000" />
@@ -1641,5 +1641,93 @@
     <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
     <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
     <Property Name="_objectIdHandles" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" ReadCount="_dataSize" />
+  </Object>
+  <!--
+
+  Dictionary with default
+
+  -->
+  <Object Name="DictionaryWithDefault" Value="515" MinVersion="R2000" IsEntity="false" ClassName="ACDBDICTIONARYWDFLT" CppClassName="AcDbDictionaryWithDefault" BaseClass="DwgDictionaryBase">
+    <Property Name="_entityCount" Type="short" BinaryType="BL" DefaultValue="0" ReadConverter="(short){0}" SkipCreation="true" />
+    <Property Name="DuplicateRecordCloning" Type="short" BinaryType="BS" DefaultValue="1" />
+    <Property Name="IsHardOwner" Type="bool" BinaryType="RC" DefaultValue="false" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" />
+    <Property Name="_names" Type="string" BinaryType="T" DefaultValue="new List&lt;string&gt;()" Accessibility="internal" ReadCount="_entityCount" />
+    <ObjectSizeEnd />
+
+    <!-- handles -->
+    <Property Name="_parentHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" />
+    <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
+    <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
+    <Property Name="_entityHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_entityCount" />
+    <Property Name="_defaultEntryHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" Accessibility="internal" />
+  </Object>
+  <!--
+
+  Place holder
+
+  -->
+  <Object Name="PlaceHolder" Value="516" MinVersion="R2000" IsEntity="false" ClassName="ACDBPLACEHOLDER" CppClassName="AcDbPlaceHolder">
+    <ObjectSizeEnd />
+
+    <!-- handles -->
+    <Property Name="_parentHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" />
+    <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
+    <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
+  </Object>
+  <!--
+
+  Layout
+
+  -->
+  <Object Name="Layout" Value="517" MinVersion="R2000" IsEntity="false" ClassName="LAYOUT" CppClassName="AcDbLayout">
+    <!-- plot settings -->
+    <Property Name="PageSetupName" Type="string" BinaryType="T" DefaultValue="string.Empty" />
+    <Property Name="PrinterOrConfigurationFile" Type="string" BinaryType="T" DefaultValue="&quot;none_device&quot;" />
+    <Property Name="PlotLayoutFlags" Type="short" BinaryType="BS" DefaultValue="688" />
+    <Property Name="LeftMargin" Type="double" BinaryType="BD" DefaultValue="0.0" Comment="Left margin in millimeters." />
+    <Property Name="BottomMargin" Type="double" BinaryType="BD" DefaultValue="0.0" Comment="Bottom margin in millimeters." />
+    <Property Name="RightMargin" Type="double" BinaryType="BD" DefaultValue="0.0" Comment="Right margin in millimeters." />
+    <Property Name="TopMargin" Type="double" BinaryType="BD" DefaultValue="0.0" Comment="Top margin in millimeters." />
+    <Property Name="PaperWidth" Type="double" BinaryType="BD" DefaultValue="297.0" Comment="Paper width in millimeters." />
+    <Property Name="PaperHeight" Type="double" BinaryType="BD" DefaultValue="210.0" Comment="Paper height in millimeters." />
+    <Property Name="PaperSize" Type="string" BinaryType="T" DefaultValue="&quot;ISO_A4_(210.00_x_297.00_MM)&quot;" />
+    <Property Name="PlotOrigin" Type="DwgPoint" BinaryType="2BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" Comment="Plot origin offset in millimeters." />
+    <Property Name="PaperUnits" Type="short" BinaryType="BS" DefaultValue="1" />
+    <Property Name="PlotRotation" Type="short" BinaryType="BS" DefaultValue="0" />
+    <Property Name="PlotType" Type="short" BinaryType="BS" DefaultValue="5" />
+    <Property Name="WindowMinimum" Type="DwgPoint" BinaryType="2BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="WindowMaximum" Type="DwgPoint" BinaryType="2BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="PlotViewName" Type="string" BinaryType="T" DefaultValue="string.Empty" />
+    <Property Name="RealWorldUnits" Type="double" BinaryType="BD" DefaultValue="1.0" Comment="Numerator of the custom print scale." />
+    <Property Name="DrawingUnits" Type="double" BinaryType="BD" DefaultValue="1.0" Comment="Denominator of the custom print scale." />
+    <Property Name="CurrentStyleSheet" Type="string" BinaryType="T" DefaultValue="string.Empty" />
+    <Property Name="ScaleType" Type="short" BinaryType="BS" DefaultValue="16" />
+    <Property Name="ScaleFactor" Type="double" BinaryType="BD" DefaultValue="1.0" />
+    <Property Name="PaperImageOrigin" Type="DwgPoint" BinaryType="2BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+
+    <!-- layout -->
+    <Property Name="Name" Type="string" BinaryType="T" DefaultValue="string.Empty" />
+    <Property Name="TabOrder" Type="short" BinaryType="BS" DefaultValue="0" />
+    <Property Name="LayoutFlags" Type="short" BinaryType="BS" DefaultValue="1" />
+    <Property Name="UCSOrigin" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="MinimumLimits" Type="DwgPoint" BinaryType="2RD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="MaximumLimits" Type="DwgPoint" BinaryType="2RD" DefaultValue="new DwgPoint(12.0, 9.0, 0.0)" ReadConverter="Converters.DoublePoint({0})" WriteConverter="Converters.DoublePoint({0})" />
+    <Property Name="InsertionBasePoint" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="UCSXAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.XAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="UCSYAxis" Type="DwgVector" BinaryType="3BD" DefaultValue="DwgVector.YAxis" ReadConverter="Converters.TripleVector({0})" WriteConverter="Converters.TripleVector({0})" />
+    <Property Name="Elevation" Type="double" BinaryType="BD" DefaultValue="0.0" />
+    <Property Name="OrthographicViewType" Type="short" BinaryType="BS" DefaultValue="0" />
+    <Property Name="MinimumExtents" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <Property Name="MaximumExtents" Type="DwgPoint" BinaryType="3BD" DefaultValue="DwgPoint.Origin" ReadConverter="Converters.TriplePoint({0})" WriteConverter="Converters.TriplePoint({0})" />
+    <ObjectSizeEnd />
+
+    <!-- handles -->
+    <Property Name="_parentHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" />
+    <Property Name="_reactorHandleReferences" Type="DwgHandleReference" BinaryType="H" DefaultValue="new List&lt;DwgHandleReference&gt;()" SkipCreation="true" ReadCount="_reactorCount" />
+    <Property Name="_xDictionaryObjectHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(3, 0)" SkipCreation="true" />
+    <Property Name="_blockHeaderHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" />
+    <Property Name="_lastActiveViewPortHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(4, 0)" Accessibility="internal" />
+    <Property Name="BaseUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" Accessibility="internal" />
+    <Property Name="NamedUCSHandleReference" Type="DwgHandleReference" BinaryType="H" DefaultValue="new DwgHandleReference(5, 0)" Accessibility="internal" />
   </Object>
 </Objects>

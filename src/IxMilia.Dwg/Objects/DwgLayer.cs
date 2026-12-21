@@ -17,6 +17,11 @@ namespace IxMilia.Dwg.Objects
         /// </summary>
         public DwgLineWeight LineWeight { get; set; } = DwgLineWeight.Default;
 
+        /// <summary>
+        /// The layer plot style, usually a <see cref="DwgPlaceHolder"/> from the plot style name dictionary (R2000+).
+        /// </summary>
+        public DwgObject? PlotStyle { get; set; }
+
         private void ReadR2000Values(BitReader reader, DwgVersionId version)
         {
             var values = reader.Read_BS();
@@ -73,6 +78,7 @@ namespace IxMilia.Dwg.Objects
         {
             base.OnBeforeObjectWrite(version);
             _lineTypeHandleReference = LineType.MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
+            PlotStyleHandleReference = (PlotStyle?.Handle ?? default(DwgHandle)).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
         }
 
         internal override void OnAfterObjectRead(BitReader reader, DwgObjectCache objectCache, DwgVersionId version)
@@ -85,6 +91,10 @@ namespace IxMilia.Dwg.Objects
             }
 
             LineType = objectCache.GetObject<DwgLineType>(reader, ResolveHandleReference(_lineTypeHandleReference));
+            if (version >= DwgVersionId.R2000)
+            {
+                PlotStyle = objectCache.GetObjectOrDefault<DwgObject>(reader, ResolveHandleReference(PlotStyleHandleReference));
+            }
         }
     }
 }

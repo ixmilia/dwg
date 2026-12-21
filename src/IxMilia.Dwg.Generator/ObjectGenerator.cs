@@ -102,6 +102,26 @@ namespace IxMilia.Dwg.Generator
             DecreaseIndent();
             AppendLine("}");
 
+            AppendLine();
+
+            AppendLine("internal static bool IsSupportedInVersion(this DwgObjectType type, DwgVersionId version)");
+            AppendLine("{");
+            IncreaseIndent();
+            AppendLine("switch (type)");
+            AppendLine("{");
+            IncreaseIndent();
+            foreach (var o in _objects.Where(o => MinVersion(o) != null))
+            {
+                AppendLine($"case DwgObjectType.{Name(o)}:");
+                AppendLine($"    return version >= DwgVersionId.{MinVersion(o)};");
+            }
+            AppendLine("default:");
+            AppendLine("    return true;");
+            DecreaseIndent();
+            AppendLine("}");
+            DecreaseIndent();
+            AppendLine("}");
+
             DecreaseIndent();
             AppendLine("}");
             DecreaseIndent();

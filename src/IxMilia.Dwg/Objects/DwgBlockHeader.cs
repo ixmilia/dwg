@@ -28,6 +28,11 @@ namespace IxMilia.Dwg.Objects
 
         internal int _insertCount;
 
+        /// <summary>
+        /// The layout associated with this block (R2000+).
+        /// </summary>
+        public DwgLayout? Layout { get; set; }
+
         private void ReadR2000BlockData(BitReader reader, DwgVersionId version)
         {
             _insertCount = 0;
@@ -94,6 +99,7 @@ namespace IxMilia.Dwg.Objects
             base.OnBeforeObjectWrite(version);
             BlockEntityHandleReference = Block.MakeHandleReference(DwgHandleReferenceCode.SoftPointer);
             EndBlockEntityHandleReference = EndBlock.MakeHandleReference(DwgHandleReferenceCode.SoftPointer);
+            LayoutHandleReference = (Layout?.Handle ?? default(DwgHandle)).MakeHandleReference(DwgHandleReferenceCode.SoftOwner);
             if (Entities.Count == 0)
             {
                 _firstEntityHandleReference = new DwgHandleReference(DwgHandleReferenceCode.HardPointer, 0);
@@ -168,6 +174,15 @@ namespace IxMilia.Dwg.Objects
             Block = objectCache.GetObject<DwgBlock>(reader, ResolveHandleReference(BlockEntityHandleReference));
             EndBlock = objectCache.GetObject<DwgEndBlock>(reader, ResolveHandleReference(EndBlockEntityHandleReference));
             LoadEntities(reader, objectCache);
+            if (version >= DwgVersionId.R2000)
+            {
+                // the layout refers back to this block header, so it's resolved once everything has been read
+                var layoutHandle = ResolveHandleReference(LayoutHandleReference);
+                if (!layoutHandle.IsNull)
+                {
+                    objectCache.GetObjectLazy(layoutHandle, layout => Layout = layout as DwgLayout, allowNull: true);
+                }
+            }
         }
 
         private void LoadEntities(BitReader reader, DwgObjectCache objectCache)

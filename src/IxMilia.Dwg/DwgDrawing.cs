@@ -245,6 +245,7 @@ namespace IxMilia.Dwg
         public void Save(Stream stream)
         {
             EnsureObjectMemberships();
+            EnsureR2000Objects();
             EnsureClasses();
 
             var objectMap = new DwgObjectMap();
@@ -410,6 +411,81 @@ namespace IxMilia.Dwg
             foreach (var entity in ModelSpaceBlockRecord.Entities)
             {
                 EnsureClassesFromObject(entity, classNames);
+            }
+
+            if (FileHeader.Version >= DwgVersionId.R2000)
+            {
+                EnsureClassesFromObject(NamedObjectDictionary, classNames);
+            }
+        }
+
+        private void EnsureR2000Objects()
+        {
+            if (FileHeader.Version < DwgVersionId.R2000)
+            {
+                return;
+            }
+
+            // every model and paper space block needs a layout
+            var layouts = GetOrAddNamedObjectDictionary("ACAD_LAYOUT");
+            EnsureLayout(layouts, ModelSpaceBlockRecord, DwgLayout.ModelLayoutName, tabOrder: 0);
+            EnsureLayout(layouts, PaperSpaceBlockRecord, DwgLayout.DefaultPaperLayoutName, tabOrder: 1);
+
+            // layers reference the default plot style
+            DwgDictionaryBase plotStyleNames;
+            if (NamedObjectDictionary.TryGetValue("ACAD_PLOTSTYLENAME", out var plotStyleNamesObject) && plotStyleNamesObject is DwgDictionaryBase existingPlotStyleNames)
+            {
+                plotStyleNames = existingPlotStyleNames;
+            }
+            else
+            {
+                var normalPlotStyle = new DwgPlaceHolder();
+                plotStyleNames = new DwgDictionaryWithDefault()
+                {
+                    { "Normal", normalPlotStyle }
+                };
+                ((DwgDictionaryWithDefault)plotStyleNames).DefaultEntry = normalPlotStyle;
+                NamedObjectDictionary["ACAD_PLOTSTYLENAME"] = plotStyleNames;
+            }
+
+            var defaultPlotStyle = (plotStyleNames as DwgDictionaryWithDefault)?.DefaultEntry
+                ?? (plotStyleNames.TryGetValue("Normal", out var normal) ? normal : null);
+            foreach (var layer in Layers.Values)
+            {
+                layer.PlotStyle ??= defaultPlotStyle;
+            }
+        }
+
+        private DwgDictionary GetOrAddNamedObjectDictionary(string name)
+        {
+            if (NamedObjectDictionary.TryGetValue(name, out var existing) && existing is DwgDictionary dictionary)
+            {
+                return dictionary;
+            }
+
+            dictionary = new DwgDictionary();
+            NamedObjectDictionary[name] = dictionary;
+            return dictionary;
+        }
+
+        private static void EnsureLayout(DwgDictionary layouts, DwgBlockHeader blockHeader, string defaultName, short tabOrder)
+        {
+            var layout = blockHeader.Layout ?? layouts.Values.OfType<DwgLayout>().FirstOrDefault(l => ReferenceEquals(l.BlockHeader, blockHeader));
+            if (layout is null)
+            {
+                layout = new DwgLayout(defaultName, blockHeader) { TabOrder = tabOrder };
+                if (blockHeader.IsModelSpaceBlock)
+                {
+                    // plot the current display
+                    layout.PlotType = 0;
+                }
+            }
+
+            blockHeader.Layout = layout;
+            layout.BlockHeader = blockHeader;
+            if (!layouts.Values.Any(l => ReferenceEquals(l, layout)))
+            {
+                layouts[layout.Name] = layout;
             }
         }
 
