@@ -421,12 +421,12 @@ namespace IxMilia.Dwg.Test
         [Fact]
         public void LayerRoundTrip()
         {
-            var layer = new DwgLayer() { Name = "layer", IsFrozen = true, IsOn = false, IsLocked = true, IsPlotted = false, LineWeight = DwgLineWeight.W035, Color = DwgColor.FromIndex(3) };
+            var layer = new DwgLayer() { Name = "layer", IsFrozen = true, IsOff = true, IsLocked = true, IsPlotted = false, LineWeight = DwgLineWeight.W035, Color = DwgColor.FromIndex(3) };
             layer.PlotStyleHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x0F);
             var rt = RoundTripObject(layer);
             Assert.Equal("layer", rt.Name);
             Assert.True(rt.IsFrozen);
-            Assert.False(rt.IsOn);
+            Assert.True(rt.IsOff);
             Assert.False(rt.IsFrozenInNew);
             Assert.True(rt.IsLocked);
             Assert.False(rt.IsPlotted);
