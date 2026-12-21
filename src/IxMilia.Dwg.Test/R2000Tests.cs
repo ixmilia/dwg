@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using IxMilia.Dwg.Objects;
 using Xunit;
 
@@ -562,6 +563,88 @@ namespace IxMilia.Dwg.Test
             var r14 = ParseRaw<DwgDimStyle>(WriteRaw(dimStyle, DwgVersionId.R14), DwgVersionId.R14);
             Assert.Equal(0, r14.AngularDimensionZeroSuppression);
             Assert.Equal(DwgLineWeight.ByBlock, r14.DimensionLineWeight);
+        }
+
+        private static T RoundTripClassObject<T>(T obj, string className) where T : DwgObject
+        {
+            obj.Handle = new DwgHandle(0x42);
+            if (obj is DwgEntity entity)
+            {
+                entity.LayerHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftOwner, 0x10);
+            }
+
+            byte[] bytes;
+            using (var ms = new MemoryStream())
+            {
+                var writer = new BitWriter(ms);
+                obj.PrepareCommonValues();
+                obj.WriteCoreRaw(writer, DwgVersionId.R2000, new Dictionary<string, short>() { { className, 500 } }, new Dictionary<string, DwgHandle>());
+                bytes = writer.AsBytes();
+            }
+
+            var classes = new DwgClassDefinition?[] { new DwgClassDefinition(500, 0, "", "", className, false, obj is DwgEntity) };
+            return Assert.IsType<T>(DwgObject.ParseRaw(new BitReader(bytes), DwgVersionId.R2000, classes));
+        }
+
+        [Fact]
+        public void DictionaryRoundTrip()
+        {
+            var dictionary = new DwgDictionary() { DuplicateRecordCloning = 3, IsHardOwner = true };
+            var rt = RoundTripObject(dictionary);
+            Assert.Equal(3, rt.DuplicateRecordCloning);
+            Assert.True(rt.IsHardOwner);
+        }
+
+        [Fact]
+        public void LwPolylineRoundTrip()
+        {
+            var poly = new DwgLwPolyline(new[]
+            {
+                new DwgLwPolylineVertex(1.0, 2.0, 0.0, 0.0, 0.0),
+                new DwgLwPolylineVertex(1.0, 5.5, 0.0, 0.0, 0.5),
+                new DwgLwPolylineVertex(-3.25, 5.5, 0.0, 0.0, 0.0),
+            });
+            poly.OnBeforeEntityWrite(DwgVersionId.R2000);
+            var rt = RoundTripClassObject(poly, "LWPOLYLINE");
+            rt.BindVertices();
+            Assert.Equal(3, rt.Vertices.Count);
+            Assert.Equal(new[] { 1.0, 1.0, -3.25 }, rt.Vertices.Select(v => v.X));
+            Assert.Equal(new[] { 2.0, 5.5, 5.5 }, rt.Vertices.Select(v => v.Y));
+            Assert.Equal(0.5, rt.Vertices[1].Bulge);
+        }
+
+        [Fact]
+        public void Ole2FrameRoundTrip()
+        {
+            var frame = new DwgOle2Frame() { Flags = 2, Mode = 1, IsAspectRatioLocked = true };
+            frame.Data.AddRange(new byte[] { 1, 2, 3 });
+            frame._dataLength = frame.Data.Count;
+            var rt = RoundTripClassObject(frame, "OLE2FRAME");
+            Assert.Equal(2, rt.Flags);
+            Assert.Equal(1, rt.Mode);
+            Assert.Equal(new byte[] { 1, 2, 3 }, rt.Data);
+            Assert.True(rt.IsAspectRatioLocked);
+        }
+
+        [Fact]
+        public void ProxyRoundTrip()
+        {
+            var proxy = new DwgProxy() { ClassId = 501, ObjectDrawingFormat = 0x0015, IsOriginallyFromDxf = true, RawData = new byte[] { 0xAB, 0xCD } };
+            proxy._parentHandleReference = new DwgHandleReference(DwgHandleReferenceCode.SoftPointer, 0x0C);
+            var rt = RoundTripClassObject(proxy, "PROXY");
+            Assert.Equal(501, rt.ClassId);
+            Assert.Equal(0x0015, rt.ObjectDrawingFormat);
+            Assert.True(rt.IsOriginallyFromDxf);
+            Assert.Equal(new byte[] { 0xAB, 0xCD }, rt.RawData);
+        }
+
+        [Fact]
+        public void XRecordRoundTrip()
+        {
+            var xrecord = new DwgXRecord() { RawXRecordData = new byte[] { 1, 0, 2 }, DuplicateRecordCloning = 2 };
+            var rt = RoundTripClassObject(xrecord, "XRECORD");
+            Assert.Equal(new byte[] { 1, 0, 2 }, rt.RawXRecordData);
+            Assert.Equal(2, rt.DuplicateRecordCloning);
         }
 
         [Theory]

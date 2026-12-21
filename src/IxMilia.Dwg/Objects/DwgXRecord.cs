@@ -12,6 +12,11 @@ namespace IxMilia.Dwg.Objects
         {
             _dataSize = reader.Read_BL();
             RawXRecordData = reader.ReadBytes(_dataSize);
+            if (version >= DwgVersionId.R2000)
+            {
+                DuplicateRecordCloning = reader.Read_BS();
+            }
+
             var newReader = new BitReader(RawXRecordData);
             // TODO: actually read the XRecord
             //ReadXData(newReader);
@@ -50,6 +55,11 @@ namespace IxMilia.Dwg.Objects
             _dataSize = RawXRecordData.Length;
             writer.Write_BL(_dataSize);
             writer.WriteBytes(RawXRecordData);
+            if (version >= DwgVersionId.R2000)
+            {
+                writer.Write_BS(DuplicateRecordCloning);
+            }
+
             _objectSize = writer.BitCount;
 
             // handles

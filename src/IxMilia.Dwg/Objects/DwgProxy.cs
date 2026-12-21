@@ -12,6 +12,13 @@ namespace IxMilia.Dwg.Objects
 
         internal override void ParseSpecific(BitReader reader, int objectBitOffsetStart, DwgVersionId version)
         {
+            if (version >= DwgVersionId.R2000)
+            {
+                ClassId = reader.Read_BL();
+                ObjectDrawingFormat = reader.Read_BL();
+                IsOriginallyFromDxf = reader.Read_B();
+            }
+
             var consumedBits = reader.BitOffset - objectBitOffsetStart;
             var totalRemainingBits = _objectSize - consumedBits;
             var remainingBytes = totalRemainingBits / 8;
@@ -50,6 +57,13 @@ namespace IxMilia.Dwg.Objects
 
         internal override void WriteSpecific(BitWriter writer, DwgVersionId version)
         {
+            if (version >= DwgVersionId.R2000)
+            {
+                writer.Write_BL(ClassId);
+                writer.Write_BL(ObjectDrawingFormat);
+                writer.Write_B(IsOriginallyFromDxf);
+            }
+
             writer.WriteBytes(RawData);
             writer.WriteBits(TrailingBits, TrailingBitCount);
             _objectSize = writer.BitCount;

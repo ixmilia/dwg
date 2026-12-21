@@ -24,6 +24,44 @@ namespace IxMilia.Dwg.Objects
             DeconstructVertices();
         }
 
+        private void ReadR2000Points(BitReader reader, DwgVersionId version)
+        {
+            _points.Clear();
+            if (_pointCount == 0)
+            {
+                return;
+            }
+
+            var previousX = reader.Read_RD();
+            var previousY = reader.Read_RD();
+            _points.Add(Tuple.Create(previousX, previousY));
+            for (int i = 1; i < _pointCount; i++)
+            {
+                previousX = reader.Read_DD(previousX);
+                previousY = reader.Read_DD(previousY);
+                _points.Add(Tuple.Create(previousX, previousY));
+            }
+        }
+
+        private void WriteR2000Points(BitWriter writer, DwgVersionId version)
+        {
+            for (int i = 0; i < _points.Count; i++)
+            {
+                var point = _points[i];
+                if (i == 0)
+                {
+                    writer.Write_RD(point.Item1);
+                    writer.Write_RD(point.Item2);
+                }
+                else
+                {
+                    var previous = _points[i - 1];
+                    writer.Write_DD(point.Item1, previous.Item1);
+                    writer.Write_DD(point.Item2, previous.Item2);
+                }
+            }
+        }
+
         internal void BindVertices()
         {
             Vertices.Clear();

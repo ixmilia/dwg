@@ -677,8 +677,10 @@
 
   -->
   <Object Name="Dictionary" Value="0x2A" IsEntity="false">
-    <Property Name="_entityCount" Type="short" BinaryType="BS" DefaultValue="0" SkipCreation="true" />
+    <Property Name="_entityCount" Type="short" BinaryType="BS" R2000BinaryType="BL" DefaultValue="0" ReadConverter="(short){0}" SkipCreation="true" />
     <Property Name="_unknown" Type="byte" BinaryType="RC" DefaultValue="0" Accessibility="private" ReadCondition="version == DwgVersionId.R14" WriteCondition="version == DwgVersionId.R14" />
+    <Property Name="DuplicateRecordCloning" Type="short" BinaryType="BS" DefaultValue="1" MinVersion="R2000" />
+    <Property Name="IsHardOwner" Type="bool" BinaryType="RC" DefaultValue="false" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" MinVersion="R2000" />
     <Property Name="_names" Type="string" BinaryType="T" DefaultValue="new List&lt;string&gt;()" Accessibility="internal" ReadCount="_entityCount" />
     <ObjectSizeEnd />
 
@@ -1523,7 +1525,8 @@
     <Property Name="_pointCount" Type="int" BinaryType="BL" DefaultValue="0" Accessibility="internal" />
     <Property Name="_bulgeCount" Type="int" BinaryType="BL" DefaultValue="0" ReadCondition="HasBulges" WriteCondition="HasBulges" Accessibility="internal" />
     <Property Name="_widthCount" Type="int" BinaryType="BL" DefaultValue="0" ReadCondition="HasWidths" WriteCondition="HasWidths" Accessibility="internal" />
-    <Property Name="_points" Type="Tuple&lt;double, double&gt;" BinaryType="2RD" DefaultValue="new List&lt;Tuple&lt;double, double&gt;&gt;()" ReadCount="_pointCount" Accessibility="internal" />
+    <Property Name="_points" Type="Tuple&lt;double, double&gt;" BinaryType="2RD" DefaultValue="new List&lt;Tuple&lt;double, double&gt;&gt;()" ReadCount="_pointCount" MaxVersion="R14" Accessibility="internal" />
+    <Custom Name="R2000Points" MinVersion="R2000" />
     <Property Name="_bulges" Type="double" BinaryType="BD" DefaultValue="new List&lt;double&gt;()" ReadCount="_bulgeCount" Accessibility="internal" />
     <Property Name="_widths" Type="Tuple&lt;double, double&gt;" BinaryType="2BD" DefaultValue="new List&lt;Tuple&lt;double, double&gt;&gt;()" ReadCount="_widthCount" Accessibility="internal" />
     <ObjectSizeEnd />
@@ -1535,8 +1538,10 @@
   -->
   <Object Name="Ole2Frame" Value="508" IsEntity="true" ClassName="OLE2FRAME" CppClassName="AcDbOle2Frame">
     <Property Name="Flags" Type="int" BinaryType="BS" DefaultValue="0" WriteConverter="(short){0}" />
+    <Property Name="Mode" Type="short" BinaryType="BS" DefaultValue="0" MinVersion="R2000" Comment="0 = model space, 1 = paper space" />
     <Property Name="_dataLength" Type="int" BinaryType="BL" DefaultValue="0" Accessibility="internal" />
     <Property Name="Data" Type="byte" BinaryType="RC" DefaultValue="new List&lt;byte&gt;()" ReadCount="_dataLength" />
+    <Property Name="IsAspectRatioLocked" Type="bool" BinaryType="RC" DefaultValue="false" ReadConverter="Converters.BoolByte({0})" WriteConverter="Converters.BoolByte({0})" MinVersion="R2000" />
     <ObjectSizeEnd />
   </Object>
   <!--
@@ -1545,7 +1550,10 @@
 
   -->
   <Object Name="Proxy" Value="509" IsEntity="false" ClassName="PROXY" CppClassName="AcDbProxyObject" CustomReader="true" CustomWriter="true">
-    <!-- consists entirely of unknown bits -->
+    <Property Name="ClassId" Type="int" BinaryType="BL" DefaultValue="0" MinVersion="R2000" />
+    <Property Name="ObjectDrawingFormat" Type="int" BinaryType="BL" DefaultValue="0" MinVersion="R2000" />
+    <Property Name="IsOriginallyFromDxf" Type="bool" BinaryType="B" DefaultValue="false" MinVersion="R2000" />
+    <!-- the remainder consists entirely of unknown bits -->
     <ObjectSizeEnd />
 
     <!-- handles -->
@@ -1625,6 +1633,7 @@
   -->
   <Object Name="XRecord" Value="514" IsEntity="false" ClassName="XRECORD" CppClassName="AcDbXrecord" CustomReader="true" CustomWriter="true">
     <Property Name="_dataSize" Type="int" BinaryType="BL" DefaultValue="0" Accessibility="internal" />
+    <Property Name="DuplicateRecordCloning" Type="short" BinaryType="BS" DefaultValue="1" MinVersion="R2000" />
     <ObjectSizeEnd />
 
     <!-- handles -->
