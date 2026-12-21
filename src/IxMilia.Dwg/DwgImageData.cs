@@ -141,7 +141,6 @@ namespace IxMilia.Dwg
 
         internal void Write(BitWriter writer, int offsetAdjustment)
         {
-            var startOffset = writer.Position;
             writer.WriteBytes(StartSentinel);
 
             var imageCount = 0;
@@ -171,23 +170,41 @@ namespace IxMilia.Dwg
             writer.Write_RL(overallSize);
 
             writer.Write_RC((byte)imageCount);
+            var dataStart = offsetAdjustment + StartSentinel.Length + 4 + imageControlByteCount;
             if ((HeaderData?.Length ?? 0) > 0)
             {
                 writer.Write_RC(1);
-                writer.Write_RL(writer.Position - startOffset + offsetAdjustment); // start
+                writer.Write_RL(dataStart);
                 writer.Write_RL(HeaderData!.Length);
+                dataStart += HeaderData.Length;
             }
             if ((BmpData?.Length ?? 0) > 0)
             {
                 writer.Write_RC(2);
-                writer.Write_RL(writer.Position - startOffset + offsetAdjustment); // start
+                writer.Write_RL(dataStart);
                 writer.Write_RL(BmpData!.Length);
+                dataStart += BmpData.Length;
             }
             if ((WmfData?.Length ?? 0) > 0)
             {
                 writer.Write_RC(3);
-                writer.Write_RL(writer.Position - startOffset + offsetAdjustment); // start
+                writer.Write_RL(dataStart);
                 writer.Write_RL(WmfData!.Length);
+            }
+
+            if ((HeaderData?.Length ?? 0) > 0)
+            {
+                writer.WriteBytes(HeaderData!);
+            }
+
+            if ((BmpData?.Length ?? 0) > 0)
+            {
+                writer.WriteBytes(BmpData!);
+            }
+
+            if ((WmfData?.Length ?? 0) > 0)
+            {
+                writer.WriteBytes(WmfData!);
             }
 
             writer.WriteBytes(EndSentinel);
