@@ -15,6 +15,7 @@ namespace IxMilia.Dwg.Test
         [Theory]
         [InlineData(DwgVersionId.R13)]
         [InlineData(DwgVersionId.R14)]
+        [InlineData(DwgVersionId.R2000)]
         public void DefaultDrawingSnapshot(DwgVersionId version)
         {
             var drawing = new DwgDrawing();
@@ -25,6 +26,7 @@ namespace IxMilia.Dwg.Test
         [Theory]
         [InlineData(DwgVersionId.R13)]
         [InlineData(DwgVersionId.R14)]
+        [InlineData(DwgVersionId.R2000)]
         public void PopulatedDrawingSnapshot(DwgVersionId version)
         {
             var drawing = CreatePopulatedDrawing();
@@ -44,6 +46,8 @@ namespace IxMilia.Dwg.Test
             drawing.FileHeader.Version = version;
             drawing.Variables.CreationDate = new DateTime(2000, 1, 2, 3, 4, 5);
             drawing.Variables.UpdateDate = new DateTime(2001, 2, 3, 4, 5, 6);
+            drawing.Variables.FingerprintGuid = "{00000000-0000-0000-0000-000000000001}";
+            drawing.Variables.VersionGuid = "{00000000-0000-0000-0000-000000000002}";
         }
 
         internal static DwgDrawing CreatePopulatedDrawing()

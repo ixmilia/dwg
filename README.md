@@ -3,6 +3,8 @@
 
 A portable .NET library for reading and writing DWG files.
 
+Supported file versions are R13 (AC1012), R14 (AC1014), and R2000 (AC1015).
+
 ### Building Locally
 
 This repo requires the following to build:
