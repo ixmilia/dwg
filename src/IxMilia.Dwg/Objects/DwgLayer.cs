@@ -26,7 +26,7 @@ namespace IxMilia.Dwg.Objects
         {
             var values = reader.Read_BS();
             IsFrozen = (values & 0x01) != 0;
-            IsOn = (values & 0x02) != 0;
+            IsOn = (values & 0x02) == 0;
             IsFrozenInNew = (values & 0x04) != 0;
             IsLocked = (values & 0x08) != 0;
             IsPlotted = (values & 0x10) != 0;
@@ -37,7 +37,7 @@ namespace IxMilia.Dwg.Objects
         {
             var values = 0;
             if (IsFrozen) values |= 0x01;
-            if (IsOn) values |= 0x02;
+            if (!IsOn) values |= 0x02;
             if (IsFrozenInNew) values |= 0x04;
             if (IsLocked) values |= 0x08;
             if (IsPlotted) values |= 0x10;

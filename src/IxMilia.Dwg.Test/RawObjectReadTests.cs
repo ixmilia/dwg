@@ -1583,7 +1583,7 @@ namespace IxMilia.Dwg.Test
             Assert.Equal(0, l._xrefIndex);
             Assert.False(l._isDependentOnXRef);
             Assert.False(l.IsFrozen);
-            Assert.False(l.IsOn);
+            Assert.True(l.IsOn);
             Assert.False(l.IsFrozenInNew);
             Assert.False(l.IsLocked);
             Assert.Equal(0x07, l.Color.RawValue);

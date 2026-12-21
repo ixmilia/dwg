@@ -849,7 +849,7 @@
     <Property Name="_xrefIndex" Type="short" BinaryType="BS" DefaultValue="0" Accessibility="internal" />
     <Property Name="_isDependentOnXRef" Type="bool" BinaryType="B" DefaultValue="false" Accessibility="internal" />
     <Property Name="IsFrozen" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
-    <Property Name="IsOn" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
+    <Property Name="IsOn" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="true" ReadConverter="!{0}" WriteConverter="!{0}" Comment="Whether the layer is visible; stored in the file as an &quot;off&quot; flag." />
     <Property Name="IsFrozenInNew" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
     <Property Name="IsLocked" Type="bool" BinaryType="B" MaxVersion="R14" DefaultValue="false" />
     <Custom Name="R2000Values" MinVersion="R2000" />
